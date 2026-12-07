@@ -90,19 +90,15 @@ const why=$('#why'); watch(why);
 const fds=$('#fds'), fdList=$$('.fd',fds);
 const desktopFd=()=>root.clientWidth>900;
 let hoverUsed=false, closeT=null;
-fds.classList.add('hinting');
+
 function openFd(fd,on){
   if(on){ fdList.forEach(o=>{if(o!==fd)setFd(o,false)}); }
   setFd(fd,on);
 }
 function setFd(fd,on){fd.classList.toggle('on',on);$('.fd-art',fd).setAttribute('aria-expanded',on)}
-function stopHint(){ if(!hoverUsed){hoverUsed=true;fds.classList.remove('hinting');} }
+function stopHint(){ if(!hoverUsed){hoverUsed=true;fds.classList.add('used');} }
 fdList.forEach(fd=>{
   const art=$('.fd-art',fd);
-  let openT; fd.addEventListener('mouseenter',()=>{ if(!desktopFd())return; clearTimeout(closeT); stopHint(); if(fdList.some(f=>f.classList.contains('on'))) return openFd(fd,true); openT=setTimeout(()=>openFd(fd,true),650); });
-  fd.addEventListener('mouseleave',()=>clearTimeout(openT));
-  art.addEventListener('click',()=>clearTimeout(openT));
-  fd.addEventListener('mouseleave',()=>{ if(!desktopFd())return; closeT=setTimeout(()=>{ if(!fd.contains(document.activeElement)||document.activeElement===art) setFd(fd,false); },320); });
   art.addEventListener('click',()=>{ stopHint(); if(!desktopFd()){ openFd(fd,true); return; } openFd(fd,!fd.classList.contains('on')); });
 });
 document.addEventListener('pointerdown',e=>{ if(desktopFd() && !e.target.closest('.fd')) fdList.forEach(f=>setFd(f,false)); });
@@ -194,7 +190,7 @@ flow.addEventListener('reveal',()=>setTimeout(drawFlow,200)); watch(flow);
 const stack=$('#stack'), cap=$('#stackcap');
 TYPES.forEach((t,i)=>{
   const b=document.createElement('button');
-  b.type='button';b.className='sf';b.dataset.cur='Открыть';b.setAttribute('role','listitem');b.dataset.i=i;
+  b.type='button';b.className='sf';b.setAttribute('role','listitem');b.dataset.i=i;
   b.setAttribute('aria-label',`${t.n}, ${t.p}. Открыть папку`);
   b.innerHTML=`<img class="sf-back" src="assets/folder.png" alt=""><span class="sf-sheet"><b>${t.n}</b><span>${t.p} · ${t.t}</span></span><span class="sf-front"><img src="assets/folder.png" alt=""><span class="sf-num">${String(i+1).padStart(2,'0')}</span><span class="sf-name">${t.sh}</span></span>`;
   stack.appendChild(b);
@@ -390,19 +386,6 @@ watch(chain);
 $$('#terms [data-reveal]').forEach(watch);
 const cnt=$('[data-count]');
 cnt.closest('.stat').addEventListener('reveal',()=>{ if(reduce) return; const end=+cnt.dataset.count, t0=performance.now(); const f=n=>{const k=Math.min((n-t0)/1200,1);cnt.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);}; requestAnimationFrame(f); });
-
-/* ---------- курсор «Открыть» (только мышь) ---------- */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
-  root.classList.add('has-cur');
-  const cur=$('#cur'), ct=$('#curtxt'); let x=-200,y=-200,tx=-200,ty=-200;
-  addEventListener('mousemove',e=>{ tx=e.clientX; ty=e.clientY;
-    const z=e.target.closest('[data-cur]'), fd=e.target.closest('.fd');
-    const on=z && !(fd && fd.classList.contains('on')) && !e.target.closest('.pop') && ov.hidden;
-    if(on) ct.textContent=z.dataset.cur; cur.classList.toggle('show',!!on);
-  },{passive:true});
-  document.addEventListener('mouseleave',()=>cur.classList.remove('show'));
-  (function loop(){ x+=(tx-x)*.22; y+=(ty-y)*.22; cur.style.transform=`translate3d(${x}px,${y}px,0)`; requestAnimationFrame(loop); })();
-}
 
 /* ---------- прочие появления ---------- */
 $$('[data-reveal]').forEach(el=>{ if(!el.classList.contains('in')) watch(el); });
