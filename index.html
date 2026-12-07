@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка сайтов</title>
+<meta name="description" content="Визитки, лендинги, корпоративные сайты, каталоги и интернет-магазины под ключ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..600&display=swap">
+<style>
+/* VOICE: restrained, official, quiet luxury — the client's own dark "noise" style
+   IDEA: a studio price sheet printed on black glass; liquid metal as the only ornament
+   PICTURE: black chrome blobs + thin crosshair marks; schematic wireframes of each site type
+   COLOUR and TYPE: near-black #08080A, light ink, one blue accent #6CB4FF; Montserrat 200–500
+   LAYOUT: full-width dark bands, 1200px content, hero centred over metal, cards and tables below */
+:root{color-scheme:dark;--bg:#08080A;--bg2:#0D0D10;--ink:#EDEDEF;--hi:#F4F4F6;--soft:#A6A6AD;--mute:#8C8C93;--dim:#6E6E75;--line:#2A2A2F;--line2:#34343A;--acc:#6CB4FF;--acc2:#8CC4FF;--accl:#2E4A6B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 'Montserrat',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{position:relative;padding:clamp(64px,9vw,128px) 0;border-top:1px solid #141417}
+.lq{position:absolute;pointer-events:none;z-index:0;opacity:.5;filter:brightness(.7)}
+.band>.wrap{position:relative;z-index:1}
+.eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:400;margin-bottom:20px}
+.h2{font-size:clamp(30px,4vw,48px);font-weight:300;line-height:1.1;letter-spacing:-.01em;color:var(--hi);text-wrap:balance;max-width:820px}
+.lead{font-size:18px;color:var(--soft);margin-top:20px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font:400 15px 'Montserrat',Arial,sans-serif;letter-spacing:.06em;text-decoration:none;border:1px solid var(--acc);transition:background .2s,color .2s}
+.btn.pri{background:var(--acc);color:#08080A}
+.btn.pri:hover{background:var(--acc2)}
+.btn.sec{color:var(--ink);border-color:var(--line2)}
+.btn.sec:hover{border-color:var(--acc)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(8,8,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid #141417}
+.hdr .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-size:15px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;font-weight:400;white-space:nowrap}
+.logo b{color:var(--acc);font-weight:400}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:14px;color:var(--mute)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
+.hdr .btn{min-height:40px;padding:0 18px;font-size:13px}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero .lq{opacity:.6;filter:brightness(.75)}
+.hero .h1{left:-8%;top:-14%;width:min(52vw,760px)}
+.hero .h2b{right:-10%;bottom:-18%;width:min(58vw,860px)}
+.hero .h3{right:6%;top:6%;width:min(14vw,200px);opacity:.2;filter:brightness(.6);transform:rotate(-28deg)}
+.hero .h4{left:5%;bottom:4%;width:min(10vw,130px);opacity:.16;filter:brightness(.6);transform:rotate(64deg)}
+.marks{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:96px 16px}
+.hero-in::before{content:"";position:absolute;inset:-10% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,10,.8),rgba(8,8,10,.45) 60%,rgba(8,8,10,0))}
+.hero h1{font-size:clamp(48px,9vw,120px);font-weight:200;line-height:1.02;letter-spacing:-.02em;color:var(--hi)}
+.hero .sub{margin-top:24px;font-size:clamp(15px,1.6vw,20px);color:var(--soft);letter-spacing:.04em}
+.hero .acts{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* why */
+.state{font-size:clamp(28px,4vw,52px);font-weight:200;line-height:1.18;color:var(--hi);max-width:1000px;text-wrap:balance}
+.state b{font-weight:400}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:72px;border-top:1px solid var(--line);padding-top:32px}
+.trio h3,.cell h3,.step h3{font-size:22px;font-weight:400;color:var(--hi);margin-bottom:10px}
+.trio p,.cell p,.step p{font-size:15px;color:var(--mute);line-height:1.55}
+
+/* flow */
+.flow{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1.2fr) 56px minmax(0,1fr) 56px minmax(0,.9fr);align-items:center;margin-top:64px}
+.srcs{display:grid;gap:16px}
+.node{border:1px solid var(--accl);background:var(--bg2);padding:20px 22px}
+.node h3{font-size:18px;font-weight:400;color:var(--hi);margin-bottom:4px}
+.node p{font-size:14px;color:var(--mute);line-height:1.45}
+.node.main{border-color:var(--acc);padding:28px}
+.node.main h3{font-size:24px}
+.ic{width:40px;height:40px;margin-bottom:14px;stroke:var(--acc);stroke-width:2;fill:none}
+.arw{width:100%;height:24px;stroke:var(--acc);stroke-width:2;fill:none}
+.fan{width:100%;height:300px;stroke:var(--acc);stroke-width:2;fill:none}
+
+/* types */
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.gh{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);padding-bottom:16px;border-bottom:1px solid var(--accl)}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.it .nm{font-size:18px;color:var(--hi);font-weight:400}
+.it .tm{display:block;font-size:13px;color:var(--dim);font-weight:300;margin-top:2px}
+.it .pr{font-size:16px;color:var(--acc2);white-space:nowrap}
+.note{font-size:14px;color:var(--dim);margin-top:28px}
+
+/* format rows */
+.fmt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.fmt.rev .txt{order:2}
+.rows{margin-top:32px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+.row .v{font-size:16px;color:#DCDCE0}
+.row .v.p{color:var(--acc2);font-size:18px}
+.tiers{margin-top:32px;border-top:1px solid var(--accl)}
+.tier{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tier .nm{font-size:18px;color:var(--hi);font-weight:400}
+.tier .ds{font-size:14px;color:var(--mute);margin-top:4px}
+.tier .pr{font-size:17px;color:var(--acc2);white-space:nowrap}
+
+/* wireframe mock */
+.mock{border:1px solid var(--line2);background:var(--bg2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;background:#3A3A40}
+.url{flex:1;height:18px;margin-left:12px;background:#18181C}
+.wire{padding:24px;display:flex;flex-direction:column;gap:12px}
+.ln{height:10px;background:#26262B}.ln.hi{background:#4A4A52}
+.blk{background:#141418;border:1px solid #232328}
+.wbtn{height:36px;width:150px;background:var(--acc)}
+.r{display:flex;gap:12px}
+.f1{flex:1}
+.col{display:flex;flex-direction:column;gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal i{height:30px;background:#141418;border:1px solid #232328}
+.cal i.on{background:var(--acc);border-color:var(--acc)}
+.cal i.off{background:transparent;border-color:#1A1A1E}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots i{width:72px;height:30px;border:1px solid var(--line2)}
+.slots i.on{background:var(--accl);border-color:var(--acc)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.tag.a{color:var(--acc)}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:48px}
+th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:400;text-align:left;padding:0 20px 16px 0;border-bottom:1px solid var(--accl);white-space:nowrap}
+td{font-size:15px;color:#B9B9BF;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.k{color:var(--dim)}
+.pk th:not(:first-child){font-size:18px;letter-spacing:.06em;text-transform:none;color:var(--hi)}
+.pk tr.price td{font-size:18px;color:var(--acc2);border-bottom:none;padding-top:20px;white-space:nowrap}
+.ch td{font-size:17px;color:#DCDCE0;padding:18px 20px 18px 0}
+.ch td.f{color:var(--acc2);white-space:nowrap;width:34%}
+
+/* included */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:56px}
+.cell{border-top:1px solid var(--line2);padding-top:28px}
+.cell .ic{width:44px;height:44px;margin-bottom:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:72px;border-top:1px solid #3A3A40}
+.step{padding-right:24px}
+.pt{width:12px;height:12px;background:var(--acc);margin:-7px 0 28px}
+.step .n{font-size:13px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px}
+.callout{margin-top:56px;padding:24px 28px;border:1px solid var(--accl);background:var(--bg2);color:var(--soft);font-size:17px}
+
+/* terms */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px}
+.stat{border-top:1px solid var(--accl);padding-top:28px}
+.num{font-size:clamp(56px,7vw,96px);font-weight:200;line-height:1;color:var(--acc2);letter-spacing:-.02em;white-space:nowrap}
+.lbl{font-size:18px;color:#DCDCE0;margin:16px 0 6px}
+.cap{font-size:15px;color:var(--mute)}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:56px}
+.chip{border:1px solid var(--line);background:var(--bg2);padding:14px 18px;font-size:14px;color:#DCDCE0;white-space:nowrap}
+.chip.a{border-color:var(--acc);color:var(--acc2)}
+.chain svg{width:28px;height:14px;stroke:var(--acc);stroke-width:2;fill:none;flex:none}
+
+/* contact */
+.contact{text-align:center;overflow:hidden}
+.contact .big{font-size:clamp(40px,7vw,96px);font-weight:200;line-height:1.05;color:var(--hi)}
+.contact .lead{margin:24px auto 0}
+.contact .acts{margin-top:40px;display:flex;justify-content:center}
+.tg{margin-top:20px;font-size:15px;color:var(--mute);letter-spacing:.04em}
+.foot{border-top:1px solid #141417;padding:28px 0;font-size:13px;color:var(--dim)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:960px){
+.nav{display:none}
+.flow{grid-template-columns:minmax(0,1fr);gap:0}
+.flow .arw,.fan{display:none}
+.flow>*:not(svg){margin-bottom:14px}
+.groups,.trio{grid-template-columns:minmax(0,1fr)}
+.fmt{grid-template-columns:minmax(0,1fr)}
+.fmt.rev .txt{order:0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:minmax(0,1fr);border-top:none;border-left:1px solid #3A3A40;gap:28px;padding-left:24px}
+.pt{margin:6px 0 12px -31px}
+.stats{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.hdr .btn{display:none}
+.grid{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:minmax(0,1fr);gap:4px}
+.pair{grid-template-columns:minmax(0,1fr)}
+.pair>div:first-child{display:none}
+.chain svg{display:none}
+.tier{flex-direction:column;gap:6px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:2px 0;width:auto!important}
+.stack td::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero .lq.h1,.hero .lq.h2b{animation:float 14s ease-in-out infinite alternate}
+.hero .lq.h2b{animation-duration:18s}
+@keyframes float{to{translate:0 -18px}}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="wrap">
+<a class="logo" href="#top">веб<b>/</b>разработка</a>
+<nav class="nav" aria-label="Разделы"><a href="#types">Форматы</a><a href="#formats">Подробнее</a><a href="#process">Процесс</a><a href="#terms">Условия</a></nav>
+<a class="btn pri" href="https://t.me/sscod2010fr">Написать в Telegram</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<img class="lq h1" src="img/black-a.png" alt="">
+<img class="lq h2b" src="img/black-b.png" alt="">
+<img class="lq h3" src="img/silver-a.png" alt="">
+<img class="lq h4" src="img/silver-b.png" alt="">
+<svg class="marks" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="#8d8d93" stroke-width="1" fill="none"><path d="M263 90 V196"/><path d="M257 100 L263 90 L269 100"/><path d="M72 230 H232"/><path d="M1190 610 H1376"/><path d="M1150 650 V770"/><path d="M1144 760 L1150 770 L1156 760"/></g>
+<g stroke="#6CB4FF" stroke-width="1"><path d="M248 230 H278 M263 215 V245"/><path d="M1135 610 H1165 M1150 595 V625"/></g>
+<g fill="#6CB4FF"><circle cx="232" cy="230" r="3"/><circle cx="1190" cy="610" r="3"/></g>
+</svg>
+<div class="hero-in">
+<p class="eyebrow">Коммерческое предложение</p>
+<h1>разработка сайтов</h1>
+<p class="sub">визитки · лендинги · корпоративные сайты · каталоги · магазины</p>
+<div class="acts"><a class="btn pri" href="https://t.me/sscod2010fr">Обсудить проект</a><a class="btn sec" href="#types">Смотреть форматы</a></div>
+</div>
+</section>
+
+<section class="band" id="why">
+<img class="lq" src="img/black-a.png" alt="" style="right:-180px;top:-200px;width:460px;transform:rotate(12deg)">
+<div class="wrap">
+<p class="eyebrow">Зачем бизнесу сайт</p>
+<p class="state">Соцсети — это витрина на чужой площадке. <b>Сайт — ваш собственный адрес</b>, который работает на продажи круглосуточно.</p>
+<div class="trio">
+<div><h3>Доверие</h3><p>Клиент видит компанию, услуги, цены и отзывы в одном месте — и принимает решение быстрее.</p></div>
+<div><h3>Поиск</h3><p>Вас находят в Яндексе, Google и на картах — а не только через подписчиков.</p></div>
+<div><h3>Заявки</h3><p>Форма на сайте приносит обращения сразу в Telegram или на почту — даже ночью.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="flow">
+<div class="wrap">
+<p class="eyebrow">Как это работает</p>
+<h2 class="h2">Путь клиента: от интереса до заявки</h2>
+<div class="flow">
+<div class="srcs">
+<div class="node"><h3>Соцсети</h3><p>Ссылка в профиле и постах</p></div>
+<div class="node"><h3>Поиск и карты</h3><p>Яндекс, Google, 2ГИС</p></div>
+<div class="node"><h3>Реклама</h3><p>Таргет, контекст, QR-код</p></div>
+</div>
+<svg class="fan" viewBox="0 0 70 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C35 50 35 150 64 150"/><path d="M0 150 H64"/><path d="M0 250 C35 250 35 150 64 150"/><path d="M58 144 L66 150 L58 156"/></svg>
+<div class="node main"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="32"/><path d="M3 15 H45 M16 45 H32 M24 39 V45"/></svg><h3>Ваш сайт</h3><p>Отвечает на вопросы, показывает цены и примеры работ, вызывает доверие</p></div>
+<svg class="arw" viewBox="0 0 56 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12 H48 M42 6 L50 12 L42 18"/></svg>
+<div class="node"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 L44 6 L36 42 L22 30 Z M22 30 L44 6"/></svg><h3>Заявка</h3><p>Сразу в Telegram, на почту или в CRM</p></div>
+<svg class="arw" viewBox="0 0 56 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12 H48 M42 6 L50 12 L42 18"/></svg>
+<div class="node"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="9"/><path d="M7 44 C9 32 39 32 41 44"/></svg><h3>Клиент</h3><p>Вы связываетесь и продаёте</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="types">
+<img class="lq" src="img/black-b.png" alt="" style="left:-220px;bottom:-160px;width:560px;transform:rotate(-18deg)">
+<div class="wrap">
+<p class="eyebrow">Виды сайтов</p>
+<h2 class="h2">Виды сайтов и стоимость</h2>
+<div class="groups" id="groups"></div>
+<p class="note">Цены — ориентиры для стандартной комплектации. Точная смета — после брифа.</p>
+</div>
+</section>
+
+<section class="band" id="formats">
+<div class="wrap">
+<div class="fmt">
+<div class="txt">
+<p class="eyebrow">Формат · Визитка</p>
+<h2 class="h2">Аккуратное присутствие в интернете</h2>
+<p class="lead">Быстрый старт: кто вы, что предлагаете и как связаться.</p>
+<div class="rows">
+<div class="row"><span class="k">Для кого</span><span class="v">Специалисты, мастера, небольшие компании</span></div>
+<div class="row"><span class="k">Внутри</span><span class="v">1–3 страницы: услуги, контакты, форма заявки, адаптив</span></div>
+<div class="row"><span class="k">Срок</span><span class="v">1–2 недели</span></div>
+<div class="row"><span class="k">Стоимость</span><span class="v p">от 40&nbsp;000&nbsp;₽</span></div>
+</div>
+</div>
+<div class="mock" aria-hidden="true"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire">
+<div class="r" style="justify-content:space-between"><div class="ln hi" style="width:80px;height:16px"></div><div class="r"><div class="ln" style="width:50px"></div><div class="ln" style="width:50px"></div><div class="ln" style="width:50px"></div></div></div>
+<div class="r" style="margin-top:16px;align-items:center;gap:24px"><div class="blk" style="width:140px;height:140px;flex:none"></div><div class="col f1"><div class="ln hi" style="width:85%;height:20px"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:55%"></div><div class="wbtn" style="margin-top:8px"></div></div></div>
+<div class="ln" style="width:30%;margin-top:16px"></div>
+<div class="blk" style="height:44px"></div><div class="blk" style="height:44px"></div><div class="blk" style="height:44px"></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="landing">
+<img class="lq" src="img/black-a.png" alt="" style="right:-200px;top:-180px;width:440px;transform:rotate(30deg)">
+<div class="wrap">
+<p class="eyebrow">Формат · Лендинг</p>
+<h2 class="h2">Три пакета лендинга под разные цели</h2>
+<div class="scroll"><table class="pk">
+<thead><tr><th>Параметр</th><th>Basic</th><th>Business</th><th>Premium</th></tr></thead>
+<tbody>
+<tr><td class="k">Цель</td><td>Проверить спрос</td><td>Получать заявки</td><td>Имидж и конверсия</td></tr>
+<tr><td class="k">Блоки</td><td>5–8</td><td>7–12</td><td>10–15</td></tr>
+<tr><td class="k">Дизайн</td><td>Адаптация шаблона</td><td>Индивидуальный дизайн</td><td>Арт-дирекшн и дизайн-система</td></tr>
+<tr><td class="k">Тексты</td><td>Текст клиента</td><td>Редактура и тексты по брифу</td><td>Проработка оффера и полный текст</td></tr>
+<tr><td class="k">Формы и CRM</td><td>1 форма</td><td>До 3 форм, 1 интеграция</td><td>До 5 форм, 1 интеграция</td></tr>
+<tr><td class="k">Правки</td><td>1 круг</td><td>2 круга</td><td>3 круга</td></tr>
+<tr><td class="k">Срок</td><td>1–2 недели</td><td>2–3 недели</td><td>3–5 недель</td></tr>
+<tr class="price"><td class="k">Стоимость</td><td>от 60&nbsp;000&nbsp;₽</td><td>от 90&nbsp;000&nbsp;₽</td><td>от 150&nbsp;000&nbsp;₽</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="company">
+<div class="wrap"><div class="fmt rev">
+<div class="txt">
+<p class="eyebrow">Формат · Сайт компании</p>
+<h2 class="h2">Полное представление о вашем бизнесе</h2>
+<div class="tiers">
+<div class="tier"><div><p class="nm">Многостраничный сайт</p><p class="ds">До 7 страниц, услуги, CMS · 3–5 недель</p></div><p class="pr">от 100&nbsp;000&nbsp;₽</p></div>
+<div class="tier"><div><p class="nm">Корпоративный сайт</p><p class="ds">До 15 страниц: кейсы, команда, новости · 4–6 недель</p></div><p class="pr">от 150&nbsp;000&nbsp;₽</p></div>
+<div class="tier"><div><p class="nm">Премиальный корпоративный</p><p class="ds">Своя дизайн-система, анимации · 6–10 недель</p></div><p class="pr">от 250&nbsp;000&nbsp;₽</p></div>
+</div>
+<p class="lead">Вы сами обновляете тексты, услуги и новости через удобную панель управления.</p>
+</div>
+<div class="mock" aria-hidden="true"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire">
+<div class="r" style="justify-content:space-between"><div class="ln hi" style="width:80px;height:16px"></div><div class="r"><div class="ln" style="width:50px"></div><div class="ln" style="width:50px"></div><div class="ln" style="width:50px"></div><div class="ln" style="width:50px"></div></div></div>
+<div class="r" style="margin-top:10px"><div class="col f1" style="padding-top:20px;gap:12px"><div class="ln hi" style="width:90%;height:18px"></div><div class="ln hi" style="width:70%;height:18px"></div><div class="ln" style="width:80%"></div><div class="wbtn" style="width:130px;margin-top:8px"></div></div><div class="blk f1" style="height:180px"></div></div>
+<div class="r"><div class="blk f1" style="height:76px"></div><div class="blk f1" style="height:76px"></div></div>
+<div class="r"><div class="blk f1" style="height:76px"></div><div class="blk f1" style="height:76px"></div></div>
+</div></div>
+</div></div>
+</section>
+
+<section class="band" id="catalog">
+<img class="lq" src="img/black-b.png" alt="" style="right:-240px;bottom:-140px;width:560px;transform:rotate(-30deg)">
+<div class="wrap"><div class="fmt">
+<div class="txt">
+<p class="eyebrow">Формат · Сайт-каталог</p>
+<h2 class="h2">Ассортимент, в котором легко выбрать</h2>
+<p class="lead">Покупатель сам находит позицию и отправляет запрос.</p>
+<div class="rows">
+<div class="row"><span class="k">Для чего</span><span class="v">Мебель, стройматериалы, оборудование, опт</span></div>
+<div class="row"><span class="k">Внутри</span><span class="v">Категории, карточки, фильтры, поиск, запрос КП</span></div>
+<div class="row"><span class="k">Срок</span><span class="v">4–7 недель</span></div>
+<div class="row"><span class="k">Стоимость</span><span class="v p">от 150&nbsp;000&nbsp;₽</span></div>
+</div>
+</div>
+<div class="mock" aria-hidden="true"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire" style="flex-direction:row;gap:18px">
+<div class="col" style="width:110px;flex:none;gap:12px"><div class="ln hi" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="ln hi" style="width:80%;margin-top:14px"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+<div class="col f1" style="gap:14px"><div class="blk" style="height:32px"></div><div class="r" id="cards1"></div><div class="r" id="cards2"></div></div>
+</div></div>
+</div></div>
+</section>
+
+<section class="band" id="booking">
+<div class="wrap"><div class="fmt rev">
+<div class="txt">
+<p class="eyebrow">Формат · Сайт с бронированием</p>
+<h2 class="h2">Запись и бронь без звонков</h2>
+<p class="lead">Клиент сам выбирает услугу, дату и время.</p>
+<div class="rows">
+<div class="row"><span class="k">Для кого</span><span class="v">Салоны, клиники, студии, отели, аренда</span></div>
+<div class="row"><span class="k">Внутри</span><span class="v">Каталог услуг или номеров, онлайн-запись через готовый сервис</span></div>
+<div class="row"><span class="k">Срок</span><span class="v">4–7 недель</span></div>
+<div class="row"><span class="k">Стоимость</span><span class="v p">от 150&nbsp;000&nbsp;₽</span></div>
+</div>
+</div>
+<div class="mock" aria-hidden="true"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire">
+<div class="ln hi" style="width:45%;height:18px"></div>
+<div class="r" style="gap:8px"><div class="blk f1" style="height:40px"></div><div class="blk f1" style="height:40px"></div><div class="blk f1" style="height:40px"></div></div>
+<div class="cal" id="cal"></div>
+<div class="slots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="wbtn" style="width:100%;height:44px"></div>
+</div></div>
+</div></div>
+</section>
+
+<section class="band" id="shop">
+<img class="lq" src="img/black-a.png" alt="" style="left:-220px;top:-160px;width:460px;transform:rotate(-20deg)">
+<div class="wrap"><div class="fmt">
+<div class="txt">
+<p class="eyebrow">Формат · Интернет-магазин</p>
+<h2 class="h2">Продажи онлайн — от корзины до доставки</h2>
+<p class="lead">Клиент выбирает, оплачивает и отслеживает заказ сам.</p>
+<div class="rows">
+<div class="row"><span class="k">Внутри</span><span class="v">Каталог, корзина, оплата, доставка, заказы, CMS</span></div>
+<div class="row"><span class="k">Срок</span><span class="v">5–9 недель</span></div>
+<div class="row"><span class="k">Стоимость</span><span class="v p">от 250&nbsp;000&nbsp;₽</span></div>
+<div class="row"><span class="k">С 1С / CRM</span><span class="v">Остатки, логистика, обмен заказами — от&nbsp;400&nbsp;000&nbsp;₽</span></div>
+</div>
+</div>
+<div class="mock" aria-hidden="true"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire">
+<div class="r" style="justify-content:space-between;align-items:center"><div class="ln hi" style="width:80px;height:16px"></div><div class="r" style="align-items:center"><div class="ln" style="width:44px"></div><div class="ln" style="width:44px"></div><div class="blk" style="width:24px;height:24px"></div></div></div>
+<div class="r" style="margin-top:10px;gap:22px">
+<div class="col f1"><div class="blk" style="height:240px"></div><div class="r" style="gap:8px"><div class="blk f1" style="height:52px"></div><div class="blk f1" style="height:52px"></div><div class="blk f1" style="height:52px"></div></div></div>
+<div class="col f1" style="gap:12px;padding-top:6px"><div class="ln" style="width:40%"></div><div class="ln hi" style="width:90%;height:18px"></div><div class="ln hi" style="width:40%;height:22px;margin-top:6px"></div>
+<div class="r" style="gap:8px;margin-top:8px"><div class="blk" style="width:34px;height:34px"></div><div class="blk" style="width:34px;height:34px"></div><div class="blk" style="width:34px;height:34px"></div><div class="blk" style="width:34px;height:34px"></div></div>
+<div class="wbtn" style="width:100%;height:44px;margin-top:8px"></div><div class="ln" style="width:85%;margin-top:6px"></div><div class="ln" style="width:70%"></div></div>
+</div>
+</div></div>
+</div></div>
+</section>
+
+<section class="band" id="redesign">
+<div class="wrap"><div class="fmt rev">
+<div class="txt">
+<p class="eyebrow">Формат · Редизайн</p>
+<h2 class="h2">Новая жизнь действующего сайта</h2>
+<p class="lead">Когда сайт есть, но выглядит устаревшим и не приносит заявок.</p>
+<div class="rows">
+<div class="row"><span class="k">Признаки</span><span class="v">Старый дизайн, неудобно с телефона, мало обращений</span></div>
+<div class="row"><span class="k">Внутри</span><span class="v">Аудит, новый интерфейс, перенос согласованных страниц</span></div>
+<div class="row"><span class="k">Срок</span><span class="v">3–7 недель</span></div>
+<div class="row"><span class="k">Стоимость</span><span class="v p">от 80&nbsp;000&nbsp;₽</span></div>
+</div>
+</div>
+<div class="pair" aria-hidden="true">
+<div><p class="tag">До</p><div class="mock"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire" style="gap:8px;padding:16px"><div class="ln" style="height:16px"></div><div class="r" style="gap:6px"><div class="ln f1"></div><div class="ln f1"></div><div class="ln f1"></div><div class="ln f1"></div></div><div class="blk" style="height:64px"></div><div class="ln" style="width:95%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:94%"></div><div class="r" style="gap:6px"><div class="blk f1" style="height:48px"></div><div class="blk f1" style="height:48px"></div><div class="blk f1" style="height:48px"></div></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div></div></div></div>
+<div><p class="tag a">После</p><div class="mock"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="url"></i></div>
+<div class="wire" style="gap:12px;padding:16px"><div class="ln hi" style="width:40%;height:12px"></div><div class="ln hi" style="width:85%;height:18px;margin-top:20px"></div><div class="ln hi" style="width:60%;height:18px"></div><div class="ln" style="width:70%"></div><div class="wbtn" style="width:110px;height:32px;margin:6px 0 14px"></div><div class="blk" style="height:100px"></div><div class="r" style="gap:10px"><div class="blk f1" style="height:48px"></div><div class="blk f1" style="height:48px"></div></div></div></div></div>
+</div>
+</div></div>
+</section>
+
+<section class="band" id="choose">
+<img class="lq" src="img/black-b.png" alt="" style="right:-260px;top:-120px;width:560px;transform:rotate(-24deg)">
+<div class="wrap">
+<p class="eyebrow">Выбор формата</p>
+<h2 class="h2">Какой формат выбрать</h2>
+<table class="ch stack">
+<thead><tr><th>Ваша задача</th><th>Подходящий формат</th></tr></thead>
+<tbody id="choose-rows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="included">
+<div class="wrap">
+<p class="eyebrow">В каждом проекте</p>
+<h2 class="h2">Что входит в стоимость</h2>
+<div class="grid" id="inc"></div>
+</div>
+</section>
+
+<section class="band" id="process">
+<img class="lq" src="img/black-a.png" alt="" style="left:-200px;bottom:-220px;width:440px;transform:rotate(160deg)">
+<div class="wrap">
+<p class="eyebrow">Процесс работы</p>
+<h2 class="h2">Пять шагов от идеи до запуска</h2>
+<div class="steps" id="steps"></div>
+<p class="callout">Общение — в мессенджере или по почте. Все договорённости, этапы и правки фиксируются письменно.</p>
+</div>
+</section>
+
+<section class="band" id="terms">
+<div class="wrap">
+<p class="eyebrow">Условия</p>
+<h2 class="h2">Прозрачные условия сотрудничества</h2>
+<div class="stats">
+<div class="stat"><p class="num">50%</p><p class="lbl">аванс</p><p class="cap">Работа начинается после аванса и получения материалов.</p></div>
+<div class="stat"><p class="num">1–3</p><p class="lbl">круга правок</p><p class="cap">В зависимости от пакета. Круг — список правок одним сообщением.</p></div>
+<div class="stat"><p class="num">14–30</p><p class="lbl">дней гарантии</p><p class="cap">Бесплатно исправляю ошибки после запуска сайта.</p></div>
+</div>
+<div class="chain" id="chain"></div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<img class="lq" src="img/black-a.png" alt="" style="left:-160px;top:-120px;width:520px">
+<img class="lq" src="img/black-b.png" alt="" style="right:-200px;bottom:-200px;width:640px">
+<div class="wrap">
+<p class="eyebrow">Следующий шаг</p>
+<h2 class="big">обсудим ваш сайт</h2>
+<p class="lead">Пришлите ссылку на Instagram или текущий сайт — в ответ предложу структуру и точную смету. Бесплатно и без обязательств.</p>
+<div class="acts"><a class="btn pri" href="https://t.me/sscod2010fr">Написать в Telegram</a></div>
+<p class="tg">Telegram: @sscod2010fr · отвечаю в течение дня</p>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Разработка сайтов под ключ</span><span>Цены — ориентиры, не являются офертой</span></div></footer>
+
+<script>
+{
+const R=' ₽';
+const G=[['Рассказать о себе',[['Визитка','40 000','1–2 недели'],['Лендинг','60 000','1–5 недель'],['Многостраничный сайт','100 000','3–5 недель']]],
+['Компания и бренд',[['Корпоративный сайт','150 000','4–6 недель'],['Премиальный корпоративный','250 000','6–10 недель'],['Редизайн сайта','80 000','3–7 недель']]],
+['Продажи и запись',[['Сайт-каталог','150 000','4–7 недель'],['Сайт с бронированием','150 000','4–7 недель'],['Интернет-магазин','250 000','5–9 недель'],['Магазин с интеграциями','400 000','8–14 недель']]]];
+document.getElementById('groups').innerHTML=G.map(([h,items])=>'<div><p class="gh">'+h+'</p>'+items.map(([n,p,t])=>'<div class="it"><span class="nm">'+n+'<span class="tm">'+t+'</span></span><span class="pr">от '+p.replace(' ',' ')+R+'</span></div>').join('')+'</div>').join('');
+
+const card='<div class="col f1"><div class="blk" style="height:90px"></div><div class="ln hi" style="width:80%"></div><div class="ln" style="width:50%"></div></div>';
+document.getElementById('cards1').innerHTML=card.repeat(3);
+document.getElementById('cards2').innerHTML=card.repeat(3);
+const cal=['off','off','','','','','','','','','on','','','','','','','','','','','','','','','off','off','off'];
+document.getElementById('cal').innerHTML=cal.map(c=>'<i class="'+c+'"></i>').join('');
+
+const C=[['Коротко рассказать о себе и услугах','Визитка'],['Запустить рекламу одной услуги или товара','Лендинг'],['Показать компанию, услуги, кейсы и команду','Корпоративный сайт'],['Показать ассортимент и принимать заявки','Сайт-каталог'],['Принимать онлайн-запись и бронирования','Сайт с бронированием'],['Продавать онлайн с оплатой и доставкой','Интернет-магазин'],['Обновить устаревший сайт','Редизайн']];
+document.getElementById('choose-rows').innerHTML=C.map(([a,b])=>'<tr><td>'+a+'</td><td class="f">'+b+'</td></tr>').join('');
+
+const I=[['M6 6 H50 V50 H6 Z M14 20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M6 42 L22 28 L32 36 L40 30 L50 38','Продуманный дизайн','От адаптации шаблона до индивидуальной концепции — по выбранному пакету.'],
+['M4 8 H38 V32 H4 Z M14 38 H28 M40 18 H52 V42 H40 Z','Адаптация под все устройства','Сайт корректно выглядит на смартфонах, планшетах, ноутбуках и больших мониторах.'],
+['M6 26 L50 8 L42 48 L26 36 Z M26 36 L50 8','Формы заявок','Обращения приходят на почту, в мессенджер или CRM, с защитой от спама.'],
+['M9 24 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0 M35 35 L50 50','SEO-основа','Метаданные, структура заголовков и карта сайта для поисковых систем.'],
+['M6 50 H50 M12 44 V30 M24 44 V18 M36 44 V26 M48 44 V10','Аналитика','Яндекс Метрика: видно, откуда приходят клиенты и что они делают.'],
+['M8 28 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 M28 28 H50 M44 28 V36 M38 28 V34','Передача доступов','Сайт и все доступы остаются у вас, плюс инструкция по правкам.']];
+document.getElementById('inc').innerHTML=I.map(([d,h,p])=>'<div class="cell"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="'+d+'"/></svg><h3>'+h+'</h3><p>'+p+'</p></div>').join('');
+
+const S=[['Бриф','Вы рассказываете о задаче и присылаете сайты-референсы, которые нравятся.'],['Структура','Предлагаю план страниц и смету с учётом ваших пожеланий.'],['Дизайн','Показываю макет и вношу правки по вашим комментариям.'],['Разработка','Собираю сайт, подключаю формы и аналитику.'],['Запуск','Публикую сайт и передаю все доступы.']];
+document.getElementById('steps').innerHTML=S.map(([h,p],i)=>'<div class="step"><div class="pt"></div><p class="n">Шаг '+(i+1)+'</p><h3>'+h+'</h3><p>'+p+'</p></div>').join('');
+
+const arrow='<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M2 7 H24 M19 2 L25 7 L19 12"/></svg>';
+const K=[['Договор и смета',0],['Аванс 50%',1],['Дизайн и разработка',0],['Приёмка',0],['Остаток 50%',1],['Запуск',0]];
+document.getElementById('chain').innerHTML=K.map(([t,a])=>'<span class="chip'+(a?' a':'')+'">'+t+'</span>').join(arrow);
+
+for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+</script>
+</body>
+</html>
