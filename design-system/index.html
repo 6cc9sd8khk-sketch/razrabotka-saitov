@@ -6,18 +6,19 @@
 <title>noise — дизайн-система</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&display=swap">
 <style>
 /* VOICE: quiet, monochrome, precise — a studio's own brand book
    IDEA: a specimen sheet printed on black glass; every token shown as the thing itself
    PICTURE: black liquid metal, fractal-glass stripes, hairlines with crosshairs and dots
-   COLOUR and TYPE: pure monochrome scale from #000 to #FFF, one optional signal blue; Montserrat 200–500
+   COLOUR and TYPE: pure monochrome scale from #000 to #FFF, one pale sky accent #82C4ED; Montserrat 100–700
    LAYOUT: 1920 canvas, 12 columns, 120 margins, 24 gutters; every section = one Figma frame (flex → auto layout) */
 :root{
   color-scheme:dark;
   /* primitives */
   --gray-1000:#000000;--gray-950:#08080A;--gray-900:#0D0D10;--gray-850:#141417;--gray-800:#1F1F23;--gray-700:#2A2A2F;--gray-600:#3A3A40;--gray-500:#5F5F66;--gray-400:#8C8C93;--gray-300:#A6A6AD;--gray-200:#C9C9CE;--gray-100:#E4E4E7;--gray-50:#F4F4F6;--gray-0:#FFFFFF;
-  --signal-500:#6CB4FF;--signal-300:#A9D2FF;--signal-900:#1C2E45;
+  --sky-50:#EEF8FE;--sky-100:#D9EFFD;--sky-200:#BEE3FC;--sky-300:#A0D8FB;--sky-400:#82C4ED;--sky-500:#5FA8D6;--sky-700:#2F5D7A;--sky-900:#13232E;
+  --accent:var(--sky-400);--accent-hover:var(--sky-300);--accent-pressed:var(--sky-500);--accent-subtle:var(--sky-900);--accent-on:var(--gray-1000);
   --red-500:#E5484D;--green-500:#46A758;
   /* semantic */
   --bg-base:var(--gray-1000);--bg-surface:var(--gray-950);--bg-raised:var(--gray-900);--bg-overlay:rgba(8,8,10,.72);
@@ -76,6 +77,7 @@ a{color:inherit}
 .sw .t{padding:16px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line-subtle);background:var(--bg-surface)}
 .sw .t b{font-weight:400;font-size:14px}
 .sem{display:flex;gap:24px;flex-wrap:wrap;margin-top:64px}
+.exp .meta b{font-size:15px}
 .sem-g{flex:1 1 360px;display:flex;flex-direction:column;gap:12px}
 .sem-r{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-subtle)}
 .chip{width:40px;height:40px;flex:none;border:1px solid var(--line-default)}
@@ -157,11 +159,21 @@ a{color:inherit}
 .btn.gh .ar{width:40px;height:1px;background:var(--gray-50);position:relative}
 .btn.gh .ar i{position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--gray-50);border-right:1px solid var(--gray-50);transform:rotate(45deg)}
 .btn.ds{background:var(--gray-800);color:var(--gray-500)}
-.btn.fc{outline:1px solid var(--gray-50);outline-offset:4px}
+.btn.fc{outline:1px solid var(--accent);outline-offset:4px}
+.btn.ac{background:var(--accent);color:var(--accent-on)}
+.btn.ac.hv{background:var(--accent-hover)}
+.btn.ac.pr{background:var(--accent-pressed)}
+.lnk{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.skys{display:flex;flex-wrap:wrap;border:1px solid var(--line-subtle);margin-top:64px}
+.t-exp{font-size:200px;line-height:180px;letter-spacing:-.03em;text-transform:uppercase}
+.exp{display:flex;flex-direction:column;padding:48px 0;border-bottom:1px solid var(--line-subtle)}
+.exp .l1{font-weight:100;color:var(--gray-500)}
+.exp .l2{font-weight:400;color:var(--gray-400);text-transform:none;margin:-40px 0 0 22%}
+.exp .l3{font-weight:700;color:var(--gray-100);margin-top:-48px}
 
 .field{width:360px;display:flex;flex-direction:column;gap:10px}
 .field .in{height:52px;display:flex;align-items:center;border-bottom:1px solid var(--gray-600);font-size:16px;color:var(--text-tertiary)}
-.field.f .in{border-color:var(--gray-50);color:var(--text-primary)}
+.field.f .in{border-color:var(--accent);color:var(--text-primary)}
 .field.e .in{border-color:var(--red-500);color:var(--text-primary)}
 .field .h{font-size:13px;color:var(--text-tertiary)}
 .field.e .h{color:var(--red-500)}
@@ -171,7 +183,8 @@ a{color:inherit}
 .tags{display:flex;gap:12px;flex-wrap:wrap}
 .tg{height:32px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--gray-700);font-size:13px;color:var(--text-secondary);white-space:nowrap}
 .tg.on{border-color:var(--gray-50);color:var(--gray-50)}
-.tg.sg{border-color:var(--signal-500);color:var(--signal-300)}
+.tg.sg{border-color:var(--accent);color:var(--accent)}
+.tg.sb{background:var(--accent-subtle);border-color:var(--sky-700);color:var(--sky-200)}
 
 .navx{width:100%;display:flex;align-items:center;gap:40px;height:72px;padding:0 32px;border:1px solid var(--line-subtle);background:var(--bg-overlay)}
 .navx .wm{font-size:24px}
@@ -200,7 +213,7 @@ a{color:inherit}
 
 .steps{width:100%;display:flex;border-top:1px solid var(--line-strong)}
 .st{flex:1;padding-right:24px;display:flex;flex-direction:column;gap:8px}
-.st .pt{width:9px;height:9px;background:var(--gray-50);margin:-5px 0 24px}
+.st .pt{width:9px;height:9px;background:var(--accent);margin:-5px 0 24px}
 .st .k{font-size:12px;letter-spacing:.2em;color:var(--text-disabled)}
 .st b{font-weight:400;font-size:20px}
 .st p{font-size:14px;line-height:22px;color:var(--text-secondary)}
@@ -244,7 +257,7 @@ a{color:inherit}
 @media(max-width:900px){
 .sec{padding:72px 0}.sec-h h2{font-size:40px;line-height:44px}
 .t-display{font-size:120px;line-height:110px}.t-h1{font-size:72px;line-height:72px}
-.ty .s{white-space:normal}
+.ty .s{white-space:normal}.t-exp{font-size:80px;line-height:76px}.exp .l2{margin:-16px 0 0 18%}.exp .l3{margin-top:-20px}
 .hx .in{left:24px}.hx .word{font-size:120px;line-height:110px}.hx .side,.hx .note{display:none}
 .top nav{display:none}
 .steps{flex-direction:column;gap:24px;border-top:0}
@@ -284,13 +297,13 @@ a{color:inherit}
 <div class="pc"><span class="k">A</span><h3>Тишина вместо шума</h3><p>Чёрный фон, монохром, много воздуха. Яркость — только у одного элемента на экране.</p></div>
 <div class="pc"><span class="k">B</span><h3>Материал как акцент</h3><p>Жидкий металл и цветы — единственная декорация. Они живут по краям и не спорят с текстом.</p></div>
 <div class="pc"><span class="k">C</span><h3>Тонкая точность</h3><p>Линии в 1 px, перекрестья и точки задают ритм и указывают на главное, как разметка чертежа.</p></div>
-<div class="pc"><span class="k">D</span><h3>Крупно и легко</h3><p>Большие заголовки тонким начертанием. Контраст размера, а не жирности.</p></div>
+<div class="pc"><span class="k">D</span><h3>Крупно и контрастно</h3><p>Большие заголовки тонким начертанием. Один раз на экран — игра весов: от Thin до Bold в одной фразе.</p></div>
 </div>
 </div></section>
 
 <!-- COLOR -->
 <section class="sec" id="color"><div class="wrap">
-<div class="sec-h"><div class="l"><p class="over">Цвет</p><h2>Монохромная палитра</h2><p class="d">Система строится на шкале серого от чистого чёрного до белого. Цвет появляется только в состояниях и точечно — как сигнал.</p></div><span class="n">02</span></div>
+<div class="sec-h"><div class="l"><p class="over">Цвет</p><h2>Монохромная палитра</h2><p class="d">Система строится на шкале серого от чистого чёрного до белого. Единственный цвет — нежный бледно-голубой sky: появляется точечно, как свет на металле.</p></div><span class="n">02</span></div>
 <p class="lbl" style="margin-bottom:16px">Primitives · gray</p>
 <div class="scale">
 <div class="sw"><div class="c" style="background:#000000"></div><div class="t"><b>gray-1000</b><span class="mono">#000000</span></div></div>
@@ -311,6 +324,8 @@ a{color:inherit}
 <div class="sw"><div class="c" style="background:#FFFFFF"></div><div class="t"><b>gray-0</b><span class="mono">#FFFFFF</span></div></div>
 </div>
 
+<p class="lbl" style="margin:64px 0 16px">Primitives · sky (accent)</p>
+<div class="scale"><div class="sw"><div class="c" style="background:#EEF8FE"></div><div class="t"><b>sky-50</b><span class="mono">#EEF8FE</span></div></div><div class="sw"><div class="c" style="background:#D9EFFD"></div><div class="t"><b>sky-100</b><span class="mono">#D9EFFD</span></div></div><div class="sw"><div class="c" style="background:#BEE3FC"></div><div class="t"><b>sky-200</b><span class="mono">#BEE3FC</span></div></div><div class="sw"><div class="c" style="background:#A0D8FB"></div><div class="t"><b>sky-300</b><span class="mono">#A0D8FB</span></div></div><div class="sw"><div class="c" style="background:#82C4ED"></div><div class="t"><b>sky-400</b><span class="mono">#82C4ED · accent</span></div></div><div class="sw"><div class="c" style="background:#5FA8D6"></div><div class="t"><b>sky-500</b><span class="mono">#5FA8D6</span></div></div><div class="sw"><div class="c" style="background:#2F5D7A"></div><div class="t"><b>sky-700</b><span class="mono">#2F5D7A</span></div></div><div class="sw"><div class="c" style="background:#13232E"></div><div class="t"><b>sky-900</b><span class="mono">#13232E</span></div></div></div>
 <div class="sem">
 <div class="sem-g"><p class="lbl">Semantic · background</p>
 <div class="sem-r"><span class="chip" style="background:#000"></span><span class="nm">bg/base</span><span class="tok">gray-1000</span></div>
@@ -328,29 +343,29 @@ a{color:inherit}
 <div class="sem-r"><span class="chip" style="background:#141417"></span><span class="nm">line/subtle</span><span class="tok">gray-850</span></div>
 <div class="sem-r"><span class="chip" style="background:#2A2A2F"></span><span class="nm">line/default</span><span class="tok">gray-700</span></div>
 <div class="sem-r"><span class="chip" style="background:#5F5F66"></span><span class="nm">line/strong</span><span class="tok">gray-500</span></div>
-<div class="sem-r"><span class="chip" style="background:#F4F4F6"></span><span class="nm">line/focus</span><span class="tok">gray-50</span></div>
+<div class="sem-r"><span class="chip" style="background:#82C4ED"></span><span class="nm">line/focus</span><span class="tok">sky-400</span></div>
 </div>
 </div>
 
 <div class="acc">
-<div class="acc-c"><p class="lbl">Signal · опционально</p>
-<div class="bar"><div style="background:#1C2E45"></div><div style="background:#6CB4FF"></div><div style="background:#A9D2FF"></div></div>
-<div class="row" style="justify-content:space-between"><span class="tok">signal-900 #1C2E45</span><span class="tok">signal-500 #6CB4FF</span><span class="tok">signal-300 #A9D2FF</span></div>
-<p class="tok">Единственный цвет бренда. Не больше 5% площади экрана: цена, активная метка, ссылка в тексте. Не для фона и не для кнопок.</p></div>
+<div class="acc-c"><p class="lbl">Accent · sky</p>
+<div class="bar"><div style="background:#13232E"></div><div style="background:#82C4ED"></div><div style="background:#A0D8FB"></div></div>
+<div class="row" style="justify-content:space-between"><span class="tok">subtle #13232E</span><span class="tok">accent #82C4ED</span><span class="tok">hover #A0D8FB</span></div>
+<p class="tok">Нежный бледно-голубой — единственный цвет бренда. До 5% площади экрана: ссылки, фокус, активные состояния, цены, одно выделенное слово.</p></div>
 <div class="acc-c"><p class="lbl">Status</p>
 <div class="bar"><div style="background:#E5484D"></div><div style="background:#46A758"></div></div>
 <div class="row" style="justify-content:space-between"><span class="tok">red-500 #E5484D · ошибка</span><span class="tok">green-500 #46A758 · успех</span></div>
 <p class="tok">Только для состояний форм и уведомлений. В декоре не используются.</p></div>
 <div class="acc-c"><p class="lbl">Пропорция на экране</p>
-<div class="ratio"><div style="flex:70;background:#000;border:1px solid #2A2A2F"></div><div style="flex:20;background:#3A3A40"></div><div style="flex:8;background:#F4F4F6"></div><div style="flex:2;background:#6CB4FF"></div></div>
-<div class="row" style="justify-content:space-between"><span class="tok">70 чёрный</span><span class="tok">20 серые</span><span class="tok">8 светлый текст</span><span class="tok">2 сигнал</span></div>
+<div class="ratio"><div style="flex:70;background:#000;border:1px solid #2A2A2F"></div><div style="flex:20;background:#3A3A40"></div><div style="flex:8;background:#F4F4F6"></div><div style="flex:2;background:#82C4ED"></div></div>
+<div class="row" style="justify-content:space-between"><span class="tok">70 чёрный</span><span class="tok">20 серые</span><span class="tok">8 светлый текст</span><span class="tok">2 акцент</span></div>
 <p class="tok">Контраст текста: gray-50 на чёрном — 19:1, gray-300 — 8.6:1, gray-400 — 6.2:1. Всё, что мельче 16 px, не темнее gray-400.</p></div>
 </div>
 </div></section>
 
 <!-- TYPOGRAPHY -->
 <section class="sec" id="type"><div class="wrap">
-<div class="sec-h"><div class="l"><p class="over">Типографика</p><h2>Montserrat, тонко и крупно</h2><p class="d">Одна гарнитура — Montserrat (Google Fonts, есть кириллица). Иерархия держится на размере и воздухе, жирность выше 500 не используется.</p></div><span class="n">03</span></div>
+<div class="sec-h"><div class="l"><p class="over">Типографика</p><h2>Montserrat, тонко и крупно</h2><p class="d">Одна гарнитура — Montserrat (Google Fonts, есть кириллица). Иерархия держится на размере и воздухе. Bold 700 — только в экспрессивном заголовке.</p></div><span class="n">03</span></div>
 <div class="ty"><div class="meta"><b>Display</b><span class="mono">240 / 216 · Light 300 · −4%</span><span class="mono">Логотип, главный экран</span></div><p class="s t-display">noise</p></div>
 <div class="ty"><div class="meta"><b>H1</b><span class="mono">120 / 120 · ExtraLight 200 · −3%</span><span class="mono">Заголовок страницы</span></div><p class="s t-h1">разработка сайтов</p></div>
 <div class="ty"><div class="meta"><b>H2</b><span class="mono">64 / 68 · ExtraLight 200 · −2%</span><span class="mono">Заголовок секции</span></div><p class="s t-h2">Виды сайтов и стоимость</p></div>
@@ -361,11 +376,13 @@ a{color:inherit}
 <div class="ty"><div class="meta"><b>Small</b><span class="mono">14 / 22 · Light 300 · 0</span><span class="mono">Описания в карточках</span></div><p class="s t-s">До 15 страниц: кейсы, команда, новости · 4–6 недель</p></div>
 <div class="ty"><div class="meta"><b>Caption</b><span class="mono">13 / 20 · Regular 400 · 0</span><span class="mono">Сноски, мета</span></div><p class="s t-cap" style="color:var(--text-tertiary)">Цены — ориентиры для стандартной комплектации.</p></div>
 <div class="ty"><div class="meta"><b>Overline</b><span class="mono">12 / 16 · Regular 400 · +20% · CAPS</span><span class="mono">Надзаголовок секции</span></div><p class="s t-over" style="color:var(--text-tertiary)">Коммерческое предложение</p></div>
+<div class="exp"><div class="meta" style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px"><b style="font-weight:400">Expressive</b><span class="mono">200 / 180 · CAPS · −3% · Thin 100 gray-500 → Regular 400 gray-400 → Bold 700 gray-100 · строки наезжают на −40…−48</span></div><p class="t-exp l1">Зачем</p><p class="t-exp l2">вам</p><p class="t-exp l3">сайт</p></div>
 <div class="weights">
 <div class="wt"><span class="a" style="font-weight:200">Аа</span><span class="tok">ExtraLight 200 — H1, H2, цифры</span></div>
 <div class="wt"><span class="a" style="font-weight:300">Аа</span><span class="tok">Light 300 — Display, H3, текст</span></div>
 <div class="wt"><span class="a" style="font-weight:400">Аа</span><span class="tok">Regular 400 — H4, кнопки, метки</span></div>
 <div class="wt"><span class="a" style="font-weight:500">Аа</span><span class="tok">Medium 500 — редкий акцент в тексте</span></div>
+<div class="wt"><span class="a" style="font-weight:700">Аа</span><span class="tok">Bold 700 — только Expressive</span></div>
 </div>
 </div></section>
 
@@ -445,10 +462,11 @@ a{color:inherit}
 <div class="sec-h"><div class="l"><p class="over">Компоненты</p><h2>Библиотека элементов</h2><p class="d">Каждый компонент показан в состояниях. В Figma — один фрейм = один компонент с вариантами.</p></div><span class="n">08</span></div>
 <div class="cmp">
 
-<div class="cg"><div class="cg-h"><h3>Button</h3><span class="tok">Primary · Secondary · Ghost · L 56 / M 48 / S 36</span></div>
+<div class="cg"><div class="cg-h"><h3>Button</h3><span class="tok">Primary · Secondary · Accent · Ghost · L 56 / M 48 / S 36</span></div>
 <div class="board">
 <div class="spec"><span class="lbl">Primary</span><a class="btn pri l" href="#">Обсудить проект</a><a class="btn pri hv" href="#">Hover</a><a class="btn pri fc" href="#">Focus</a><span class="btn ds">Disabled</span></div>
 <div class="spec"><span class="lbl">Secondary</span><a class="btn sec l" href="#">Смотреть форматы</a><a class="btn sec hv" href="#">Hover</a><a class="btn sec fc" href="#">Focus</a><span class="btn sec" style="color:var(--gray-600);border-color:var(--gray-800)">Disabled</span></div>
+<div class="spec"><span class="lbl">Accent</span><a class="btn ac l" href="#">Написать в Telegram</a><a class="btn ac hv" href="#">Hover</a><a class="btn ac pr" href="#">Pressed</a></div>
 <div class="spec"><span class="lbl">Ghost / link</span><a class="btn gh" href="#">Все работы <span class="ar"><i></i></span></a><a class="btn gh" href="#" style="color:var(--gray-400)">Подробнее <span class="ar" style="background:var(--gray-400)"><i style="border-color:var(--gray-400)"></i></span></a></div>
 <div class="spec"><span class="lbl">Sizes</span><a class="btn pri l" href="#">Large 56</a><a class="btn pri" href="#">Medium 48</a><a class="btn pri s" href="#">Small 36</a></div>
 </div></div>
@@ -464,7 +482,7 @@ a{color:inherit}
 
 <div class="cg"><div class="cg-h"><h3>Tag · Navigation</h3><span class="tok">Tag 32 · Header 72</span></div>
 <div class="board" style="flex-direction:column">
-<div class="tags"><span class="tg">Лендинг</span><span class="tg on">Корпоративный сайт</span><span class="tg">Каталог</span><span class="tg">Магазин</span><span class="tg sg">Новое</span></div>
+<div class="tags"><span class="tg">Лендинг</span><span class="tg on">Корпоративный сайт</span><span class="tg">Каталог</span><span class="tg">Магазин</span><span class="tg sg">Новое</span><span class="tg sb">Выбрано</span><a class="lnk" href="#" style="font-size:15px;align-self:center">Ссылка в тексте</a></div>
 <div class="navx"><span class="wm">noise</span><div class="lk"><span class="on">Услуги</span><span>Работы</span><span>Процесс</span><span>Цены</span></div><a class="btn pri s" href="#">Написать в Telegram</a></div>
 </div></div>
 
@@ -538,7 +556,12 @@ a{color:inherit}
 <tr><td>text/tertiary</td><td>#8C8C93</td><td>--text-tertiary</td><td>Метки, подписи, мета</td></tr>
 <tr><td>line/default</td><td>#2A2A2F</td><td>--line-default</td><td>Рамки карточек, поля</td></tr>
 <tr><td>line/strong</td><td>#5F5F66</td><td>--line-strong</td><td>Верх групп, таблиц</td></tr>
-<tr><td>signal/500</td><td>#6CB4FF</td><td>--signal-500</td><td>Точечный акцент, ≤ 5% экрана</td></tr>
+<tr><td>line/focus</td><td>#82C4ED</td><td>--accent</td><td>Фокус полей и кнопок</td></tr>
+<tr><td>accent/default</td><td>#82C4ED</td><td>--accent</td><td>Ссылки, фокус, активные состояния, акцентная кнопка</td></tr>
+<tr><td>accent/hover</td><td>#A0D8FB</td><td>--accent-hover</td><td>Наведение на акцентные элементы</td></tr>
+<tr><td>accent/pressed</td><td>#5FA8D6</td><td>--accent-pressed</td><td>Нажатие</td></tr>
+<tr><td>accent/subtle</td><td>#13232E</td><td>--accent-subtle</td><td>Фон выбранного тега, подсветка строки</td></tr>
+<tr><td>accent/on</td><td>#000000</td><td>--accent-on</td><td>Текст на голубом</td></tr>
 <tr><td>font/family</td><td>Montserrat</td><td>--font</td><td>Всё</td></tr>
 <tr><td>radius/none</td><td>0</td><td>—</td><td>Все элементы</td></tr>
 <tr><td>stroke/hairline</td><td>1 px</td><td>—</td><td>Линии, рамки, мотивы</td></tr>
