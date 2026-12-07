@@ -531,6 +531,17 @@ main{position:relative;overflow:clip}
 }
 .fd-sheet,.fd-back,.fd-front{backface-visibility:hidden}
 @media (max-width:900px){ .fd-open{display:none} .fd .fd-art .fd-back,.fd .fd-art .fd-front{transform:none!important} .fd.on .fd-art .fd-sheet{transform:translateY(-30%)!important} .fd:not(.on) .fd-art .fd-sheet{transform:none!important} .fd-art::before{display:none} }
+/* финальный блок на телефоне: декор в кадре */
+@media (max-width:760px){
+  .contact{padding:110px 0 120px}
+  .ct-art{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 88%,transparent)}
+  .ct-lq.a{right:-42%;top:2%;width:105%;opacity:.26}
+  .ct-lq.b{left:-45%;bottom:4%;width:110%;opacity:.16}
+  .ct-glow{right:-90%;bottom:-10%;width:240%;opacity:.45}
+  .ct-fl{right:-18%;top:6%;bottom:auto;width:190px;opacity:.3;transform:rotate(180deg)}
+  .ct-fl2{right:-22%;bottom:2%;width:220px;opacity:.34}
+  .ct-marks{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   [data-reveal],.why .why-h span,.why-p{opacity:1!important;transform:none!important;filter:none!important}
