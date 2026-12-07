@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noise — дизайн-система</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..600&display=swap">
+<style>
+/* VOICE: quiet, monochrome, precise — a studio's own brand book
+   IDEA: a specimen sheet printed on black glass; every token shown as the thing itself
+   PICTURE: black liquid metal, fractal-glass stripes, hairlines with crosshairs and dots
+   COLOUR and TYPE: pure monochrome scale from #000 to #FFF, one optional signal blue; Montserrat 200–500
+   LAYOUT: 1920 canvas, 12 columns, 120 margins, 24 gutters; every section = one Figma frame (flex → auto layout) */
+:root{
+  color-scheme:dark;
+  /* primitives */
+  --gray-1000:#000000;--gray-950:#08080A;--gray-900:#0D0D10;--gray-850:#141417;--gray-800:#1F1F23;--gray-700:#2A2A2F;--gray-600:#3A3A40;--gray-500:#5F5F66;--gray-400:#8C8C93;--gray-300:#A6A6AD;--gray-200:#C9C9CE;--gray-100:#E4E4E7;--gray-50:#F4F4F6;--gray-0:#FFFFFF;
+  --signal-500:#6CB4FF;--signal-300:#A9D2FF;--signal-900:#1C2E45;
+  --red-500:#E5484D;--green-500:#46A758;
+  /* semantic */
+  --bg-base:var(--gray-1000);--bg-surface:var(--gray-950);--bg-raised:var(--gray-900);--bg-overlay:rgba(8,8,10,.72);
+  --line-subtle:var(--gray-850);--line-default:var(--gray-700);--line-strong:var(--gray-500);
+  --text-primary:var(--gray-50);--text-secondary:var(--gray-300);--text-tertiary:var(--gray-400);--text-disabled:var(--gray-600);--text-inverse:var(--gray-1000);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg-base);color:var(--text-primary);font:300 16px/1.6 'Montserrat',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1920px;margin:0 auto;padding:0 clamp(16px,6.25vw,120px)}
+.sec{padding:128px 0;border-top:1px solid var(--line-subtle);position:relative}
+.sec-h{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:64px}
+.sec-h .l{max-width:900px}
+.over{font-size:12px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--text-tertiary)}
+.sec-h h2{font-size:64px;line-height:68px;font-weight:200;letter-spacing:-.02em;margin-top:16px}
+.sec-h p.d{font-size:18px;line-height:28px;color:var(--text-secondary);margin-top:16px;max-width:640px}
+.sec-h .n{font-size:12px;letter-spacing:.2em;color:var(--text-disabled)}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.lbl{font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-tertiary)}
+.mono{font-size:13px;line-height:20px;color:var(--text-tertiary);font-weight:400}
+.tok{font-size:13px;line-height:20px;color:var(--text-secondary);font-weight:400}
+
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:var(--bg-overlay);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-subtle)}
+.top .wrap{display:flex;align-items:center;gap:40px;height:64px}
+.wm{font-size:22px;font-weight:300;letter-spacing:-.02em;text-decoration:none}
+.top nav{display:flex;gap:28px;font-size:13px;color:var(--text-tertiary);flex-wrap:wrap;overflow-x:auto}
+.top nav a{text-decoration:none;white-space:nowrap}.top nav a:hover{color:var(--text-primary)}
+.ver{margin-left:auto;font-size:12px;color:var(--text-disabled);white-space:nowrap}
+
+/* cover */
+.cover{position:relative;height:1000px;overflow:hidden;background:#000}
+.cover .lq{position:absolute;pointer-events:none;filter:brightness(.8)}
+.glass{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,0) 2px 70px,rgba(0,0,0,.35) 70px 118px,rgba(255,255,255,.02) 118px 120px);mix-blend-mode:normal;pointer-events:none}
+.cover .in{position:absolute;left:clamp(16px,6.25vw,120px);bottom:180px;z-index:2}
+.cover .word{font-size:clamp(120px,15vw,288px);line-height:.86;font-weight:300;letter-spacing:-.04em;color:var(--gray-50)}
+.cover .tag{font-size:clamp(28px,2.6vw,48px);line-height:1.1;font-weight:200;color:var(--gray-200);margin-top:16px;letter-spacing:-.01em}
+.cover .meta{position:absolute;right:clamp(16px,6.25vw,120px);top:120px;width:360px;font-size:13px;line-height:20px;color:var(--text-tertiary);z-index:2}
+.cover .foot{position:absolute;left:clamp(16px,6.25vw,120px);right:clamp(16px,6.25vw,120px);bottom:64px;display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--line-default);padding-top:20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-tertiary);z-index:2;flex-wrap:wrap}
+.marks{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* principles */
+.cards{display:flex;gap:24px;flex-wrap:wrap}
+.pc{flex:1 1 300px;border-top:1px solid var(--line-strong);padding-top:28px}
+.pc .k{font-size:12px;letter-spacing:.2em;color:var(--text-disabled)}
+.pc h3{font-size:28px;line-height:36px;font-weight:300;margin:24px 0 12px}
+.pc p{font-size:15px;line-height:24px;color:var(--text-secondary)}
+
+/* colour */
+.scale{display:flex;flex-wrap:wrap;border:1px solid var(--line-subtle)}
+.sw{flex:1 1 120px;display:flex;flex-direction:column}
+.sw .c{height:200px}
+.sw .t{padding:16px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line-subtle);background:var(--bg-surface)}
+.sw .t b{font-weight:400;font-size:14px}
+.sem{display:flex;gap:24px;flex-wrap:wrap;margin-top:64px}
+.sem-g{flex:1 1 360px;display:flex;flex-direction:column;gap:12px}
+.sem-r{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-subtle)}
+.chip{width:40px;height:40px;flex:none;border:1px solid var(--line-default)}
+.sem-r .nm{flex:1;font-size:15px;font-weight:400}
+.acc{display:flex;gap:24px;flex-wrap:wrap;margin-top:64px}
+.acc-c{flex:1 1 360px;border:1px solid var(--line-default);padding:32px;display:flex;flex-direction:column;gap:20px}
+.bar{display:flex;height:72px}.bar div{flex:1}
+.ratio{display:flex;height:16px;margin-top:8px}
+
+/* type */
+.ty{display:flex;align-items:baseline;gap:48px;padding:32px 0;border-bottom:1px solid var(--line-subtle);flex-wrap:wrap}
+.ty .meta{width:280px;flex:none;display:flex;flex-direction:column;gap:4px}
+.ty .meta b{font-weight:400;font-size:15px}
+.ty .s{flex:1;color:var(--text-primary);overflow:hidden;white-space:nowrap;text-overflow:clip}
+.t-display{font-size:240px;line-height:216px;font-weight:300;letter-spacing:-.04em}
+.t-h1{font-size:120px;line-height:120px;font-weight:200;letter-spacing:-.03em}
+.t-h2{font-size:64px;line-height:68px;font-weight:200;letter-spacing:-.02em}
+.t-h3{font-size:40px;line-height:48px;font-weight:300;letter-spacing:-.01em}
+.t-h4{font-size:24px;line-height:32px;font-weight:400}
+.t-bl{font-size:20px;line-height:32px;font-weight:300}
+.t-b{font-size:16px;line-height:26px;font-weight:300}
+.t-s{font-size:14px;line-height:22px;font-weight:300}
+.t-cap{font-size:13px;line-height:20px;font-weight:400}
+.t-over{font-size:12px;line-height:16px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+.weights{display:flex;gap:24px;flex-wrap:wrap;margin-top:64px}
+.wt{flex:1 1 200px;border:1px solid var(--line-subtle);padding:28px;display:flex;flex-direction:column;gap:12px}
+.wt .a{font-size:88px;line-height:88px;letter-spacing:-.03em}
+
+/* grid */
+.gd{display:flex;flex-direction:column;gap:48px}
+.gv{border:1px solid var(--line-default);background:var(--bg-surface);padding:24px}
+.gv .cols{display:flex;height:160px}
+.gv .cols div{flex:1;background:rgba(229,72,77,.14);border-left:1px solid rgba(229,72,77,.35);border-right:1px solid rgba(229,72,77,.35)}
+.gtab{display:flex;flex-wrap:wrap;border-top:1px solid var(--line-default)}
+.gtab div{flex:1 1 160px;padding:16px 16px 16px 0;border-bottom:1px solid var(--line-subtle);display:flex;flex-direction:column;gap:4px}
+.gtab b{font-weight:400;font-size:18px}
+
+/* spacing */
+.sp{display:flex;align-items:center;gap:32px;padding:12px 0;border-bottom:1px solid var(--line-subtle)}
+.sp .k{width:120px;flex:none;font-size:14px;font-weight:400}
+.sp .v{width:80px;flex:none;font-size:13px;color:var(--text-tertiary)}
+.sp .b{height:16px;background:var(--gray-400)}
+.sp .u{font-size:13px;color:var(--text-tertiary)}
+
+/* lines & motifs */
+.mot{display:flex;gap:24px;flex-wrap:wrap}
+.mc{flex:1 1 300px;border:1px solid var(--line-subtle);background:var(--bg-surface);display:flex;flex-direction:column}
+.mc .art{height:260px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line-subtle);position:relative;overflow:hidden}
+.mc .tx{padding:24px;display:flex;flex-direction:column;gap:8px}
+.mc .tx b{font-weight:400;font-size:16px}
+.mc .tx p{font-size:14px;line-height:22px;color:var(--text-secondary)}
+.mc svg{width:220px;height:140px}
+
+/* imagery */
+.img-row{display:flex;gap:24px;flex-wrap:wrap}
+.im{flex:1 1 360px;display:flex;flex-direction:column;gap:16px}
+.im .ph{height:420px;background:#000;border:1px solid var(--line-subtle);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.im .ph img{width:70%;height:90%;object-fit:contain}
+.im p{font-size:14px;line-height:22px;color:var(--text-secondary)}
+.dd{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px}
+.dd>div{flex:1 1 400px;padding:28px;border:1px solid var(--line-default);display:flex;flex-direction:column;gap:12px}
+.dd ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--text-secondary)}
+
+/* components */
+.cmp{display:flex;flex-direction:column;gap:80px}
+.cg{display:flex;flex-direction:column;gap:24px}
+.cg-h{display:flex;justify-content:space-between;gap:24px;align-items:baseline;border-bottom:1px solid var(--line-default);padding-bottom:16px;flex-wrap:wrap}
+.cg-h h3{font-size:28px;line-height:36px;font-weight:300}
+.board{border:1px solid var(--line-subtle);background:var(--bg-surface);padding:48px;display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start}
+.spec{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:48px;padding:0 28px;font:400 15px/1 'Montserrat',Arial,sans-serif;letter-spacing:.02em;text-decoration:none;border:1px solid transparent;border-radius:0;cursor:pointer;white-space:nowrap}
+.btn.l{height:56px;padding:0 36px;font-size:16px}.btn.s{height:36px;padding:0 18px;font-size:13px}
+.btn.pri{background:var(--gray-50);color:var(--gray-1000)}
+.btn.pri.hv{background:var(--gray-0)}
+.btn.sec{border-color:var(--gray-600);color:var(--gray-50);background:transparent}
+.btn.sec.hv{border-color:var(--gray-50)}
+.btn.gh{padding:0;height:auto;color:var(--gray-50);border:0;background:none}
+.btn.gh .ar{width:40px;height:1px;background:var(--gray-50);position:relative}
+.btn.gh .ar i{position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--gray-50);border-right:1px solid var(--gray-50);transform:rotate(45deg)}
+.btn.ds{background:var(--gray-800);color:var(--gray-500)}
+.btn.fc{outline:1px solid var(--gray-50);outline-offset:4px}
+
+.field{width:360px;display:flex;flex-direction:column;gap:10px}
+.field .in{height:52px;display:flex;align-items:center;border-bottom:1px solid var(--gray-600);font-size:16px;color:var(--text-tertiary)}
+.field.f .in{border-color:var(--gray-50);color:var(--text-primary)}
+.field.e .in{border-color:var(--red-500);color:var(--text-primary)}
+.field .h{font-size:13px;color:var(--text-tertiary)}
+.field.e .h{color:var(--red-500)}
+.field.d{opacity:.4}
+.ta .in{height:120px;align-items:flex-start;padding-top:14px}
+
+.tags{display:flex;gap:12px;flex-wrap:wrap}
+.tg{height:32px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--gray-700);font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.tg.on{border-color:var(--gray-50);color:var(--gray-50)}
+.tg.sg{border-color:var(--signal-500);color:var(--signal-300)}
+
+.navx{width:100%;display:flex;align-items:center;gap:40px;height:72px;padding:0 32px;border:1px solid var(--line-subtle);background:var(--bg-overlay)}
+.navx .wm{font-size:24px}
+.navx .lk{display:flex;gap:32px;font-size:14px;color:var(--text-tertiary)}
+.navx .lk span.on{color:var(--text-primary);border-bottom:1px solid var(--gray-50);padding-bottom:4px}
+.navx .btn{margin-left:auto}
+
+.card{width:400px;border:1px solid var(--line-default);background:var(--bg-raised);padding:32px;display:flex;flex-direction:column;gap:16px}
+.card .k{font-size:12px;letter-spacing:.2em;color:var(--text-disabled)}
+.card h4{font-size:28px;line-height:36px;font-weight:300;margin-top:40px}
+.card p{font-size:14px;line-height:22px;color:var(--text-secondary)}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line-default);padding-top:20px;margin-top:8px}
+.card .pr b{font-weight:300;font-size:24px}
+.card.hv{border-color:var(--gray-500);background:var(--gray-850)}
+
+.list{width:560px;border-top:1px solid var(--line-strong)}
+.li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0;border-bottom:1px solid var(--line-subtle)}
+.li b{font-weight:400;font-size:17px}.li span{font-size:13px;color:var(--text-tertiary)}
+.li .p{font-size:16px;white-space:nowrap}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--text-tertiary);text-align:left;padding:0 24px 16px 0;border-bottom:1px solid var(--line-strong)}
+.tbl td{font-size:15px;color:var(--text-secondary);padding:16px 24px 16px 0;border-bottom:1px solid var(--line-subtle)}
+.tbl td:first-child{color:var(--text-tertiary)}
+.tbl tr.t td{color:var(--text-primary);font-size:17px;border-bottom:0}
+
+.steps{width:100%;display:flex;border-top:1px solid var(--line-strong)}
+.st{flex:1;padding-right:24px;display:flex;flex-direction:column;gap:8px}
+.st .pt{width:9px;height:9px;background:var(--gray-50);margin:-5px 0 24px}
+.st .k{font-size:12px;letter-spacing:.2em;color:var(--text-disabled)}
+.st b{font-weight:400;font-size:20px}
+.st p{font-size:14px;line-height:22px;color:var(--text-secondary)}
+
+.stat{width:300px;border-top:1px solid var(--line-strong);padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.stat .v{font-size:96px;line-height:96px;font-weight:200;letter-spacing:-.03em}
+.stat b{font-weight:400;font-size:16px}.stat p{font-size:14px;color:var(--text-secondary)}
+
+.sh{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+.sh h3{font-size:64px;line-height:68px;font-weight:200;letter-spacing:-.02em;margin-top:16px;max-width:900px}
+.sh p{font-size:16px;line-height:26px;color:var(--text-secondary);max-width:420px}
+
+.toast{width:420px;display:flex;gap:16px;align-items:flex-start;padding:20px 24px;background:var(--bg-overlay);border:1px solid var(--line-default)}
+.toast .dt{width:8px;height:8px;margin-top:8px;flex:none;background:var(--green-500)}
+.toast.err .dt{background:var(--red-500)}
+.toast b{font-weight:400;font-size:15px;display:block}.toast p{font-size:13px;color:var(--text-tertiary)}
+
+.ftr{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line-default);padding-top:32px}
+.ftr .wm{font-size:72px;line-height:72px;letter-spacing:-.04em}
+.ftr .c{display:flex;gap:48px;font-size:14px;color:var(--text-secondary);flex-wrap:wrap}
+
+/* hero example */
+.hx{position:relative;height:900px;overflow:hidden;background:#000;border:1px solid var(--line-subtle)}
+.hx .lq{position:absolute;pointer-events:none;filter:brightness(.75)}
+.hx .in{position:absolute;left:120px;top:200px;z-index:2}
+.hx .word{font-size:240px;line-height:216px;font-weight:300;letter-spacing:-.04em}
+.hx .tag{font-size:40px;line-height:48px;font-weight:200;color:var(--gray-200);margin-top:8px}
+.hx .acts{display:flex;gap:16px;margin-top:56px}
+.hx .note{position:absolute;left:120px;bottom:80px;width:420px;border-top:1px solid var(--gray-500);padding-top:16px;font-size:13px;line-height:20px;color:var(--text-tertiary);z-index:2}
+.hx .side{position:absolute;right:120px;top:96px;width:320px;font-size:12px;line-height:18px;color:var(--text-disabled);z-index:2}
+
+/* tokens table */
+.tk{width:100%;border-collapse:collapse}
+.tk th,.tk td{text-align:left;padding:12px 24px 12px 0;border-bottom:1px solid var(--line-subtle);font-size:14px}
+.tk th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--text-tertiary);border-bottom-color:var(--line-strong)}
+.tk td:nth-child(2),.tk td:nth-child(3){color:var(--text-secondary)}
+
+.end{padding:64px 0;border-top:1px solid var(--line-subtle);font-size:13px;color:var(--text-disabled)}
+.end .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+@media(max-width:900px){
+.sec{padding:72px 0}.sec-h h2{font-size:40px;line-height:44px}
+.t-display{font-size:120px;line-height:110px}.t-h1{font-size:72px;line-height:72px}
+.ty .s{white-space:normal}
+.hx .in{left:24px}.hx .word{font-size:120px;line-height:110px}.hx .side,.hx .note{display:none}
+.top nav{display:none}
+.steps{flex-direction:column;gap:24px;border-top:0}
+.card,.list,.field,.toast{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a class="wm" href="#cover">noise</a>
+<nav aria-label="Разделы"><a href="#principles">Принципы</a><a href="#color">Цвет</a><a href="#type">Типографика</a><a href="#grid">Сетка</a><a href="#spacing">Отступы</a><a href="#motifs">Линии и мотивы</a><a href="#imagery">Изображения</a><a href="#components">Компоненты</a><a href="#example">Пример</a><a href="#tokens">Токены</a></nav>
+<span class="ver">Design system · v1.0</span>
+</div></header>
+
+<main>
+<!-- COVER -->
+<section class="cover" id="cover">
+<img class="lq" src="img/black-a.png" alt="" style="left:-6%;top:-14%;width:52%;opacity:.85">
+<img class="lq" src="img/black-b.png" alt="" style="right:-8%;top:8%;width:56%;opacity:.8">
+<img class="lq" src="img/silver-a.png" alt="" style="right:14%;bottom:-16%;width:16%;opacity:.35;transform:rotate(-24deg)">
+<div class="glass"></div>
+<svg class="marks" viewBox="0 0 1920 1000" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="#8C8C93" stroke-width="1" fill="none"><path d="M300 96 V230"/><path d="M294 106 L300 96 L306 106"/><path d="M120 270 H270"/><path d="M1460 560 H1700"/><path d="M1420 600 V760"/><path d="M1414 750 L1420 760 L1426 750"/></g>
+<g stroke="#F4F4F6" stroke-width="1"><path d="M284 270 H316 M300 254 V286"/><path d="M1404 560 H1436 M1420 544 V576"/></g>
+<g fill="#F4F4F6"><circle cx="270" cy="270" r="3"/><circle cx="1460" cy="560" r="3"/></g>
+</svg>
+<p class="meta">Дизайн-система бренда noise: цвет, типографика, сетка, мотивы, изображения и компоненты для сайта и презентаций. С шума начинается настоящее творчество.</p>
+<div class="in"><h1 class="word">noise</h1><p class="tag">разработка сайтов</p></div>
+<div class="foot"><span>Design system</span><span>v1.0 · 2026</span><span>Desktop 1920 · 12 col</span></div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="sec" id="principles"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Основа</p><h2>Принципы</h2><p class="d">Четыре правила, по которым принимается любое дизайн-решение в системе.</p></div><span class="n">01</span></div>
+<div class="cards">
+<div class="pc"><span class="k">A</span><h3>Тишина вместо шума</h3><p>Чёрный фон, монохром, много воздуха. Яркость — только у одного элемента на экране.</p></div>
+<div class="pc"><span class="k">B</span><h3>Материал как акцент</h3><p>Жидкий металл и цветы — единственная декорация. Они живут по краям и не спорят с текстом.</p></div>
+<div class="pc"><span class="k">C</span><h3>Тонкая точность</h3><p>Линии в 1 px, перекрестья и точки задают ритм и указывают на главное, как разметка чертежа.</p></div>
+<div class="pc"><span class="k">D</span><h3>Крупно и легко</h3><p>Большие заголовки тонким начертанием. Контраст размера, а не жирности.</p></div>
+</div>
+</div></section>
+
+<!-- COLOR -->
+<section class="sec" id="color"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Цвет</p><h2>Монохромная палитра</h2><p class="d">Система строится на шкале серого от чистого чёрного до белого. Цвет появляется только в состояниях и точечно — как сигнал.</p></div><span class="n">02</span></div>
+<p class="lbl" style="margin-bottom:16px">Primitives · gray</p>
+<div class="scale">
+<div class="sw"><div class="c" style="background:#000000"></div><div class="t"><b>gray-1000</b><span class="mono">#000000</span></div></div>
+<div class="sw"><div class="c" style="background:#08080A"></div><div class="t"><b>gray-950</b><span class="mono">#08080A</span></div></div>
+<div class="sw"><div class="c" style="background:#0D0D10"></div><div class="t"><b>gray-900</b><span class="mono">#0D0D10</span></div></div>
+<div class="sw"><div class="c" style="background:#141417"></div><div class="t"><b>gray-850</b><span class="mono">#141417</span></div></div>
+<div class="sw"><div class="c" style="background:#1F1F23"></div><div class="t"><b>gray-800</b><span class="mono">#1F1F23</span></div></div>
+<div class="sw"><div class="c" style="background:#2A2A2F"></div><div class="t"><b>gray-700</b><span class="mono">#2A2A2F</span></div></div>
+<div class="sw"><div class="c" style="background:#3A3A40"></div><div class="t"><b>gray-600</b><span class="mono">#3A3A40</span></div></div>
+</div>
+<div class="scale" style="border-top:0">
+<div class="sw"><div class="c" style="background:#5F5F66"></div><div class="t"><b>gray-500</b><span class="mono">#5F5F66</span></div></div>
+<div class="sw"><div class="c" style="background:#8C8C93"></div><div class="t"><b>gray-400</b><span class="mono">#8C8C93</span></div></div>
+<div class="sw"><div class="c" style="background:#A6A6AD"></div><div class="t"><b>gray-300</b><span class="mono">#A6A6AD</span></div></div>
+<div class="sw"><div class="c" style="background:#C9C9CE"></div><div class="t"><b>gray-200</b><span class="mono">#C9C9CE</span></div></div>
+<div class="sw"><div class="c" style="background:#E4E4E7"></div><div class="t"><b>gray-100</b><span class="mono">#E4E4E7</span></div></div>
+<div class="sw"><div class="c" style="background:#F4F4F6"></div><div class="t"><b>gray-50</b><span class="mono">#F4F4F6</span></div></div>
+<div class="sw"><div class="c" style="background:#FFFFFF"></div><div class="t"><b>gray-0</b><span class="mono">#FFFFFF</span></div></div>
+</div>
+
+<div class="sem">
+<div class="sem-g"><p class="lbl">Semantic · background</p>
+<div class="sem-r"><span class="chip" style="background:#000"></span><span class="nm">bg/base</span><span class="tok">gray-1000</span></div>
+<div class="sem-r"><span class="chip" style="background:#08080A"></span><span class="nm">bg/surface</span><span class="tok">gray-950</span></div>
+<div class="sem-r"><span class="chip" style="background:#0D0D10"></span><span class="nm">bg/raised</span><span class="tok">gray-900</span></div>
+<div class="sem-r"><span class="chip" style="background:rgba(8,8,10,.72)"></span><span class="nm">bg/overlay</span><span class="tok">gray-950 · 72% + blur 12</span></div>
+</div>
+<div class="sem-g"><p class="lbl">Semantic · text</p>
+<div class="sem-r"><span class="chip" style="background:#F4F4F6"></span><span class="nm">text/primary</span><span class="tok">gray-50</span></div>
+<div class="sem-r"><span class="chip" style="background:#A6A6AD"></span><span class="nm">text/secondary</span><span class="tok">gray-300</span></div>
+<div class="sem-r"><span class="chip" style="background:#8C8C93"></span><span class="nm">text/tertiary</span><span class="tok">gray-400</span></div>
+<div class="sem-r"><span class="chip" style="background:#3A3A40"></span><span class="nm">text/disabled</span><span class="tok">gray-600</span></div>
+</div>
+<div class="sem-g"><p class="lbl">Semantic · line</p>
+<div class="sem-r"><span class="chip" style="background:#141417"></span><span class="nm">line/subtle</span><span class="tok">gray-850</span></div>
+<div class="sem-r"><span class="chip" style="background:#2A2A2F"></span><span class="nm">line/default</span><span class="tok">gray-700</span></div>
+<div class="sem-r"><span class="chip" style="background:#5F5F66"></span><span class="nm">line/strong</span><span class="tok">gray-500</span></div>
+<div class="sem-r"><span class="chip" style="background:#F4F4F6"></span><span class="nm">line/focus</span><span class="tok">gray-50</span></div>
+</div>
+</div>
+
+<div class="acc">
+<div class="acc-c"><p class="lbl">Signal · опционально</p>
+<div class="bar"><div style="background:#1C2E45"></div><div style="background:#6CB4FF"></div><div style="background:#A9D2FF"></div></div>
+<div class="row" style="justify-content:space-between"><span class="tok">signal-900 #1C2E45</span><span class="tok">signal-500 #6CB4FF</span><span class="tok">signal-300 #A9D2FF</span></div>
+<p class="tok">Единственный цвет бренда. Не больше 5% площади экрана: цена, активная метка, ссылка в тексте. Не для фона и не для кнопок.</p></div>
+<div class="acc-c"><p class="lbl">Status</p>
+<div class="bar"><div style="background:#E5484D"></div><div style="background:#46A758"></div></div>
+<div class="row" style="justify-content:space-between"><span class="tok">red-500 #E5484D · ошибка</span><span class="tok">green-500 #46A758 · успех</span></div>
+<p class="tok">Только для состояний форм и уведомлений. В декоре не используются.</p></div>
+<div class="acc-c"><p class="lbl">Пропорция на экране</p>
+<div class="ratio"><div style="flex:70;background:#000;border:1px solid #2A2A2F"></div><div style="flex:20;background:#3A3A40"></div><div style="flex:8;background:#F4F4F6"></div><div style="flex:2;background:#6CB4FF"></div></div>
+<div class="row" style="justify-content:space-between"><span class="tok">70 чёрный</span><span class="tok">20 серые</span><span class="tok">8 светлый текст</span><span class="tok">2 сигнал</span></div>
+<p class="tok">Контраст текста: gray-50 на чёрном — 19:1, gray-300 — 8.6:1, gray-400 — 6.2:1. Всё, что мельче 16 px, не темнее gray-400.</p></div>
+</div>
+</div></section>
+
+<!-- TYPOGRAPHY -->
+<section class="sec" id="type"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Типографика</p><h2>Montserrat, тонко и крупно</h2><p class="d">Одна гарнитура — Montserrat (Google Fonts, есть кириллица). Иерархия держится на размере и воздухе, жирность выше 500 не используется.</p></div><span class="n">03</span></div>
+<div class="ty"><div class="meta"><b>Display</b><span class="mono">240 / 216 · Light 300 · −4%</span><span class="mono">Логотип, главный экран</span></div><p class="s t-display">noise</p></div>
+<div class="ty"><div class="meta"><b>H1</b><span class="mono">120 / 120 · ExtraLight 200 · −3%</span><span class="mono">Заголовок страницы</span></div><p class="s t-h1">разработка сайтов</p></div>
+<div class="ty"><div class="meta"><b>H2</b><span class="mono">64 / 68 · ExtraLight 200 · −2%</span><span class="mono">Заголовок секции</span></div><p class="s t-h2">Виды сайтов и стоимость</p></div>
+<div class="ty"><div class="meta"><b>H3</b><span class="mono">40 / 48 · Light 300 · −1%</span><span class="mono">Подзаголовок, подпись к логотипу</span></div><p class="s t-h3">Путь клиента: от интереса до заявки</p></div>
+<div class="ty"><div class="meta"><b>H4</b><span class="mono">24 / 32 · Regular 400 · 0</span><span class="mono">Заголовок карточки</span></div><p class="s t-h4">Корпоративный сайт</p></div>
+<div class="ty"><div class="meta"><b>Body L</b><span class="mono">20 / 32 · Light 300 · 0</span><span class="mono">Лид-абзац</span></div><p class="s t-bl">Сайт отвечает на вопросы клиента до первого звонка и работает на продажи круглосуточно.</p></div>
+<div class="ty"><div class="meta"><b>Body</b><span class="mono">16 / 26 · Light 300 · 0</span><span class="mono">Основной текст</span></div><p class="s t-b">Клиент видит компанию, услуги, цены и отзывы в одном месте — и принимает решение быстрее.</p></div>
+<div class="ty"><div class="meta"><b>Small</b><span class="mono">14 / 22 · Light 300 · 0</span><span class="mono">Описания в карточках</span></div><p class="s t-s">До 15 страниц: кейсы, команда, новости · 4–6 недель</p></div>
+<div class="ty"><div class="meta"><b>Caption</b><span class="mono">13 / 20 · Regular 400 · 0</span><span class="mono">Сноски, мета</span></div><p class="s t-cap" style="color:var(--text-tertiary)">Цены — ориентиры для стандартной комплектации.</p></div>
+<div class="ty"><div class="meta"><b>Overline</b><span class="mono">12 / 16 · Regular 400 · +20% · CAPS</span><span class="mono">Надзаголовок секции</span></div><p class="s t-over" style="color:var(--text-tertiary)">Коммерческое предложение</p></div>
+<div class="weights">
+<div class="wt"><span class="a" style="font-weight:200">Аа</span><span class="tok">ExtraLight 200 — H1, H2, цифры</span></div>
+<div class="wt"><span class="a" style="font-weight:300">Аа</span><span class="tok">Light 300 — Display, H3, текст</span></div>
+<div class="wt"><span class="a" style="font-weight:400">Аа</span><span class="tok">Regular 400 — H4, кнопки, метки</span></div>
+<div class="wt"><span class="a" style="font-weight:500">Аа</span><span class="tok">Medium 500 — редкий акцент в тексте</span></div>
+</div>
+</div></section>
+
+<!-- GRID -->
+<section class="sec" id="grid"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Сетка</p><h2>12 колонок, широкие поля</h2><p class="d">Колоночная сетка со Stretch-типом. Текст занимает 6–8 колонок, карточки и таблицы — все 12, изображения могут уходить за поля до края.</p></div><span class="n">04</span></div>
+<div class="gd">
+<div class="gv"><p class="lbl" style="margin-bottom:16px">Desktop · 1920 · 12 col · margin 120 · gutter 24 · column 118</p><div class="cols" style="gap:12px;padding:0 6.25%"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="row">
+<div class="gv" style="flex:2 1 500px"><p class="lbl" style="margin-bottom:16px">Laptop · 1440 · 12 col · margin 80 · gutter 24</p><div class="cols" style="gap:10px;padding:0 5.5%"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="gv" style="flex:1 1 300px"><p class="lbl" style="margin-bottom:16px">Tablet · 768 · 8 col · margin 32 · gutter 24</p><div class="cols" style="gap:10px;padding:0 4%"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="gv" style="flex:0 1 220px"><p class="lbl" style="margin-bottom:16px">Mobile · 390 · 4 col · 16 · 16</p><div class="cols" style="gap:8px;padding:0 4%"><div></div><div></div><div></div><div></div></div></div>
+</div>
+<div class="gtab">
+<div><span class="lbl">Breakpoint</span><b>≥ 1920</b><b>1440</b><b>768</b><b>390</b></div>
+<div><span class="lbl">Columns</span><b>12</b><b>12</b><b>8</b><b>4</b></div>
+<div><span class="lbl">Margin</span><b>120</b><b>80</b><b>32</b><b>16</b></div>
+<div><span class="lbl">Gutter</span><b>24</b><b>24</b><b>24</b><b>16</b></div>
+<div><span class="lbl">Baseline</span><b>8</b><b>8</b><b>8</b><b>4</b></div>
+</div>
+</div>
+</div></section>
+
+<!-- SPACING -->
+<section class="sec" id="spacing"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Отступы</p><h2>Шаг 8 px</h2><p class="d">Все отступы и размеры кратны 8 (мелкие — 4). Между секциями — 128 px, внутри секции между заголовком и контентом — 64 px.</p></div><span class="n">05</span></div>
+<div class="sp"><span class="k">space-1</span><span class="v">4</span><span class="b" style="width:4px"></span><span class="u">иконка ↔ текст в метке</span></div>
+<div class="sp"><span class="k">space-2</span><span class="v">8</span><span class="b" style="width:8px"></span><span class="u">строки внутри метки</span></div>
+<div class="sp"><span class="k">space-3</span><span class="v">12</span><span class="b" style="width:12px"></span><span class="u">теги между собой</span></div>
+<div class="sp"><span class="k">space-4</span><span class="v">16</span><span class="b" style="width:16px"></span><span class="u">надзаголовок → заголовок</span></div>
+<div class="sp"><span class="k">space-5</span><span class="v">24</span><span class="b" style="width:24px"></span><span class="u">gutter, карточки между собой</span></div>
+<div class="sp"><span class="k">space-6</span><span class="v">32</span><span class="b" style="width:32px"></span><span class="u">padding карточки</span></div>
+<div class="sp"><span class="k">space-7</span><span class="v">48</span><span class="b" style="width:48px"></span><span class="u">группы внутри секции</span></div>
+<div class="sp"><span class="k">space-8</span><span class="v">64</span><span class="b" style="width:64px"></span><span class="u">заголовок секции → контент</span></div>
+<div class="sp"><span class="k">space-9</span><span class="v">96</span><span class="b" style="width:96px"></span><span class="u">крупные блоки</span></div>
+<div class="sp"><span class="k">space-10</span><span class="v">128</span><span class="b" style="width:128px"></span><span class="u">между секциями</span></div>
+<div class="sp"><span class="k">space-11</span><span class="v">240</span><span class="b" style="width:240px"></span><span class="u">воздух на главном экране</span></div>
+<div class="row" style="margin-top:48px">
+<div class="acc-c" style="flex:1 1 300px"><p class="lbl">Скругления</p><p class="t-h4">0 px везде</p><p class="tok">Острые углы — часть характера. Исключение: точки-маркеры (круг 6–8 px).</p></div>
+<div class="acc-c" style="flex:1 1 300px"><p class="lbl">Обводки</p><p class="t-h4">1 px</p><p class="tok">Только hairline. Толще 1 px — только фокус-кольцо (1 px со смещением 4 px).</p></div>
+<div class="acc-c" style="flex:1 1 300px"><p class="lbl">Тени и глубина</p><p class="t-h4">Без теней</p><p class="tok">Глубину дают слои: overlay 72% + blur 12 и сами изображения металла.</p></div>
+<div class="acc-c" style="flex:1 1 300px"><p class="lbl">Анимация</p><p class="t-h4">200 · 600 мс</p><p class="tok">200 мс ease-out — наведение. 600 мс — появление секций. Металл плавает медленно, 14–18 с.</p></div>
+</div>
+</div></section>
+
+<!-- MOTIFS -->
+<section class="sec" id="motifs"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Графика</p><h2>Линии и мотивы</h2><p class="d">Разметочная графика — подпись бренда. Тонкие линии, перекрестья и точки указывают на главное и задают направление взгляда.</p></div><span class="n">06</span></div>
+<div class="mot">
+<div class="mc"><div class="art"><svg viewBox="0 0 220 140" aria-label="Перекрестье"><g stroke="#F4F4F6" stroke-width="1"><path d="M90 70 H130 M110 50 V90"/></g></svg></div><div class="tx"><b>Перекрестье</b><p>Метка точки интереса. 32×32 px, линия 1 px, gray-50 или gray-400.</p></div></div>
+<div class="mc"><div class="art"><svg viewBox="0 0 220 140" aria-label="Линия с точкой"><path d="M30 70 H170" stroke="#8C8C93" stroke-width="1"/><circle cx="170" cy="70" r="3.5" fill="#F4F4F6"/><path d="M178 70 H210 M194 54 V86" stroke="#F4F4F6" stroke-width="1"/></svg></div><div class="tx"><b>Линия с точкой</b><p>Выноска: линия 120–240 px, точка 7 px на конце, рядом перекрестье.</p></div></div>
+<div class="mc"><div class="art"><svg viewBox="0 0 220 140" aria-label="Стрелка"><path d="M110 20 V120" stroke="#8C8C93" stroke-width="1"/><path d="M103 30 L110 20 L117 30" stroke="#8C8C93" stroke-width="1" fill="none"/></svg></div><div class="tx"><b>Стрелка-направление</b><p>Вертикальная линия 100–160 px с открытой головкой. Ведёт к следующему экрану.</p></div></div>
+<div class="mc"><div class="art"><svg viewBox="0 0 220 140" aria-label="Разделитель"><path d="M20 50 H200" stroke="#5F5F66" stroke-width="1"/><path d="M20 90 H200" stroke="#2A2A2F" stroke-width="1"/></svg></div><div class="tx"><b>Разделители</b><p>line/strong — над группой, line/subtle — между строками списка.</p></div></div>
+</div>
+<div class="mot" style="margin-top:24px">
+<div class="mc" style="flex:2 1 600px"><div class="art" style="height:320px;background:#000"><img src="img/black-b.png" alt="" style="width:80%;filter:brightness(.8)"><div class="glass"></div></div><div class="tx"><b>Fractal glass</b><p>Вертикальные полосы-преломления поверх изображения: шаг 120 px (= колонка + gutter), чередование светлой грани 2 px и тени 48 px. В Figma — плагин Fractal Glass / Open Fractal Effect.</p></div></div>
+<div class="mc"><div class="art" style="height:320px"><svg viewBox="0 0 220 140" aria-label="Иконки" style="width:260px"><g stroke="#F4F4F6" stroke-width="1.5" fill="none"><rect x="10" y="40" width="40" height="30"/><path d="M10 48 H50 M22 78 H38"/><path d="M80 58 L120 42 L112 78 L98 66 Z M98 66 L120 42"/><circle cx="160" cy="52" r="9"/><path d="M144 80 C146 68 174 68 176 80"/><circle cx="198" cy="56" r="10"/><path d="M205 63 L214 72"/></g></svg></div><div class="tx"><b>Иконки</b><p>Контурные, 24×24 (сетка 2 px поля), линия 1.5 px, без заливок и скруглённых концов.</p></div></div>
+</div>
+</div></section>
+
+<!-- IMAGERY -->
+<section class="sec" id="imagery"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Изображения</p><h2>Металл и цветы</h2><p class="d">Два источника декора: жидкий металл (чёрный хром, серебро) и монохромные цветы. Обрабатываются в ч/б, яркость приглушена.</p></div><span class="n">07</span></div>
+<div class="img-row">
+<div class="im"><div class="ph"><img src="img/black-a.png" alt="Чёрный хром, форма A" style="filter:brightness(.8)"></div><span class="lbl">liquid / black-a</span><p>Основной фон главного экрана. Яркость 75–80%, может уходить за край фрейма.</p></div>
+<div class="im"><div class="ph"><img src="img/black-b.png" alt="Чёрный хром, форма B" style="filter:brightness(.8)"></div><span class="lbl">liquid / black-b</span><p>Парная форма. Ставится по диагонали к black-a.</p></div>
+<div class="im"><div class="ph"><img src="img/silver-a.png" alt="Серебро, форма A" style="width:40%;opacity:.5"></div><span class="lbl">liquid / silver</span><p>Только мелкими акцентами в углах, прозрачность 15–35%.</p></div>
+</div>
+<div class="dd">
+<div><p class="lbl" style="color:var(--green-500)">Можно</p><ul><li>Обрезать металл краем экрана, оставляя видимой 50–70% формы</li><li>Класть цветы в противоположные углы, по диагонали</li><li>Накладывать fractal glass на главный экран</li><li>Затемнять изображения под текстом радиальным градиентом</li></ul></div>
+<div><p class="lbl" style="color:var(--red-500)">Нельзя</p><ul><li>Цветной металл (красный, золото) — только ч/б</li><li>Ставить металл под абзацы текста без затемнения</li><li>Больше двух крупных форм на одном экране</li><li>Тени, свечения и обводки вокруг изображений</li></ul></div>
+</div>
+</div></section>
+
+<!-- COMPONENTS -->
+<section class="sec" id="components"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Компоненты</p><h2>Библиотека элементов</h2><p class="d">Каждый компонент показан в состояниях. В Figma — один фрейм = один компонент с вариантами.</p></div><span class="n">08</span></div>
+<div class="cmp">
+
+<div class="cg"><div class="cg-h"><h3>Button</h3><span class="tok">Primary · Secondary · Ghost · L 56 / M 48 / S 36</span></div>
+<div class="board">
+<div class="spec"><span class="lbl">Primary</span><a class="btn pri l" href="#">Обсудить проект</a><a class="btn pri hv" href="#">Hover</a><a class="btn pri fc" href="#">Focus</a><span class="btn ds">Disabled</span></div>
+<div class="spec"><span class="lbl">Secondary</span><a class="btn sec l" href="#">Смотреть форматы</a><a class="btn sec hv" href="#">Hover</a><a class="btn sec fc" href="#">Focus</a><span class="btn sec" style="color:var(--gray-600);border-color:var(--gray-800)">Disabled</span></div>
+<div class="spec"><span class="lbl">Ghost / link</span><a class="btn gh" href="#">Все работы <span class="ar"><i></i></span></a><a class="btn gh" href="#" style="color:var(--gray-400)">Подробнее <span class="ar" style="background:var(--gray-400)"><i style="border-color:var(--gray-400)"></i></span></a></div>
+<div class="spec"><span class="lbl">Sizes</span><a class="btn pri l" href="#">Large 56</a><a class="btn pri" href="#">Medium 48</a><a class="btn pri s" href="#">Small 36</a></div>
+</div></div>
+
+<div class="cg"><div class="cg-h"><h3>Input</h3><span class="tok">Подчёркнутое поле · Default · Focus · Error · Disabled</span></div>
+<div class="board">
+<div class="field"><span class="lbl">Имя</span><div class="in">Как к вам обращаться</div><span class="h">Default</span></div>
+<div class="field f"><span class="lbl">Telegram</span><div class="in">@username</div><span class="h">Focus</span></div>
+<div class="field e"><span class="lbl">E-mail</span><div class="in">mail@</div><span class="h">Введите адрес полностью</span></div>
+<div class="field d"><span class="lbl">Бюджет</span><div class="in">—</div><span class="h">Disabled</span></div>
+<div class="field ta" style="width:520px"><span class="lbl">Задача</span><div class="in">Расскажите о проекте и пришлите сайты, которые нравятся</div><span class="h">Textarea · 120</span></div>
+</div></div>
+
+<div class="cg"><div class="cg-h"><h3>Tag · Navigation</h3><span class="tok">Tag 32 · Header 72</span></div>
+<div class="board" style="flex-direction:column">
+<div class="tags"><span class="tg">Лендинг</span><span class="tg on">Корпоративный сайт</span><span class="tg">Каталог</span><span class="tg">Магазин</span><span class="tg sg">Новое</span></div>
+<div class="navx"><span class="wm">noise</span><div class="lk"><span class="on">Услуги</span><span>Работы</span><span>Процесс</span><span>Цены</span></div><a class="btn pri s" href="#">Написать в Telegram</a></div>
+</div></div>
+
+<div class="cg"><div class="cg-h"><h3>Card · List</h3><span class="tok">Card 400 · Default / Hover · Price list</span></div>
+<div class="board">
+<div class="card"><span class="k">02</span><h4>Сайт компании</h4><p>Несколько страниц: о компании, услуги, цены, портфолио, контакты.</p><div class="pr"><b>от 100 000 ₽</b><span class="tok">3–5 недель</span></div></div>
+<div class="card hv"><span class="k">03 · hover</span><h4>Сайт-каталог</h4><p>Ассортимент с категориями и фильтрами. Продажа через заявку.</p><div class="pr"><b>от 150 000 ₽</b><span class="tok">4–7 недель</span></div></div>
+<div class="list">
+<div class="li"><div><b>Визитка</b><br><span>1–2 недели</span></div><span class="p">от 40 000 ₽</span></div>
+<div class="li"><div><b>Лендинг</b><br><span>1–5 недель</span></div><span class="p">от 60 000 ₽</span></div>
+<div class="li"><div><b>Интернет-магазин</b><br><span>5–9 недель</span></div><span class="p">от 250 000 ₽</span></div>
+</div>
+</div></div>
+
+<div class="cg"><div class="cg-h"><h3>Table</h3><span class="tok">Сравнение пакетов</span></div>
+<div class="board" style="display:block">
+<table class="tbl"><thead><tr><th>Параметр</th><th>Basic</th><th>Business</th><th>Premium</th></tr></thead>
+<tbody><tr><td>Блоки</td><td>5–8</td><td>7–12</td><td>10–15</td></tr><tr><td>Дизайн</td><td>Адаптация шаблона</td><td>Индивидуальный</td><td>Арт-дирекшн</td></tr><tr><td>Правки</td><td>1 круг</td><td>2 круга</td><td>3 круга</td></tr><tr class="t"><td>Стоимость</td><td>от 60 000 ₽</td><td>от 90 000 ₽</td><td>от 150 000 ₽</td></tr></tbody></table>
+</div></div>
+
+<div class="cg"><div class="cg-h"><h3>Steps · Stat · Toast</h3><span class="tok">Процесс · Цифры · Уведомления</span></div>
+<div class="board" style="flex-direction:column;gap:64px">
+<div class="steps">
+<div class="st"><span class="pt"></span><span class="k">Шаг 1</span><b>Бриф</b><p>Вы рассказываете о задаче и присылаете референсы.</p></div>
+<div class="st"><span class="pt"></span><span class="k">Шаг 2</span><b>Структура</b><p>План страниц и смета.</p></div>
+<div class="st"><span class="pt"></span><span class="k">Шаг 3</span><b>Дизайн</b><p>Макет и правки.</p></div>
+<div class="st"><span class="pt"></span><span class="k">Шаг 4</span><b>Разработка</b><p>Сборка, формы, аналитика.</p></div>
+<div class="st"><span class="pt"></span><span class="k">Шаг 5</span><b>Запуск</b><p>Публикация и доступы.</p></div>
+</div>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="stat"><span class="v">50%</span><b>аванс</b><p>Остаток — после приёмки.</p></div>
+<div class="stat"><span class="v">14–30</span><b>дней гарантии</b><p>Исправление ошибок после запуска.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="toast"><span class="dt"></span><div><b>Заявка отправлена</b><p>Отвечу в Telegram в течение дня.</p></div></div><div class="toast err"><span class="dt"></span><div><b>Не удалось отправить</b><p>Проверьте соединение и попробуйте ещё раз.</p></div></div></div>
+</div>
+</div></div>
+
+<div class="cg"><div class="cg-h"><h3>Section header · Footer</h3><span class="tok">Шапка секции · Подвал</span></div>
+<div class="board" style="flex-direction:column;gap:80px">
+<div class="sh"><div><p class="over">Процесс работы</p><h3>Пять шагов от идеи до запуска</h3></div><p>Описание секции — не длиннее трёх строк, справа от заголовка, выровнено по нижней линии.</p></div>
+<div class="ftr"><span class="wm">noise</span><div class="c"><span>Telegram @sscod2010fr</span><span>Разработка сайтов под ключ</span><span>© 2026</span></div></div>
+</div></div>
+
+</div>
+</div></section>
+
+<!-- EXAMPLE -->
+<section class="sec" id="example"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Пример</p><h2>Главный экран</h2><p class="d">Как всё работает вместе: Display-логотип слева по сетке, металл по диагонали, fractal glass, разметочные линии, две кнопки.</p></div><span class="n">09</span></div>
+<div class="hx">
+<img class="lq" src="img/black-a.png" alt="" style="right:-4%;top:-20%;width:48%;opacity:.9">
+<img class="lq" src="img/black-b.png" alt="" style="left:30%;bottom:-30%;width:50%;opacity:.7">
+<img class="lq" src="img/silver-b.png" alt="" style="right:6%;bottom:4%;width:8%;opacity:.3;transform:rotate(60deg)">
+<div class="glass"></div>
+<svg class="marks" viewBox="0 0 1680 900" preserveAspectRatio="none" aria-hidden="true"><g stroke="#8C8C93" stroke-width="1" fill="none"><path d="M1100 120 H1300"/><path d="M1340 160 V300"/><path d="M1334 290 L1340 300 L1346 290"/></g><g stroke="#F4F4F6" stroke-width="1"><path d="M1324 120 H1356 M1340 104 V136"/><path d="M104 160 H136 M120 144 V176"/></g><circle cx="1100" cy="120" r="3" fill="#F4F4F6"/></svg>
+<p class="side">Thinkers like Cécile Malaspina examine noise through information theory — such as Shannon and Weaver’s entropy.</p>
+<div class="in"><p class="word">noise</p><p class="tag">разработка сайтов</p><div class="acts"><a class="btn pri l" href="#">Обсудить проект</a><a class="btn sec l" href="#">Смотреть работы</a></div></div>
+<p class="note">Сайты для бизнеса: визитки, лендинги, корпоративные сайты, каталоги и интернет-магазины.</p>
+</div>
+</div></section>
+
+<!-- TOKENS -->
+<section class="sec" id="tokens"><div class="wrap">
+<div class="sec-h"><div class="l"><p class="over">Для Figma и кода</p><h2>Токены</h2><p class="d">Имена совпадают с переменными Figma (Variables) и CSS. Коллекции: Primitives → Semantic. В макетах используйте только Semantic.</p></div><span class="n">10</span></div>
+<table class="tk"><thead><tr><th>Токен</th><th>Значение</th><th>CSS</th><th>Где используется</th></tr></thead><tbody>
+<tr><td>bg/base</td><td>#000000</td><td>--bg-base</td><td>Фон страницы, главный экран</td></tr>
+<tr><td>bg/surface</td><td>#08080A</td><td>--bg-surface</td><td>Секции, подложки досок</td></tr>
+<tr><td>bg/raised</td><td>#0D0D10</td><td>--bg-raised</td><td>Карточки, мокапы</td></tr>
+<tr><td>bg/overlay</td><td>#08080A · 72%</td><td>--bg-overlay</td><td>Шапка, уведомления (+ blur 12)</td></tr>
+<tr><td>text/primary</td><td>#F4F4F6</td><td>--text-primary</td><td>Заголовки, основной текст</td></tr>
+<tr><td>text/secondary</td><td>#A6A6AD</td><td>--text-secondary</td><td>Описания, лид</td></tr>
+<tr><td>text/tertiary</td><td>#8C8C93</td><td>--text-tertiary</td><td>Метки, подписи, мета</td></tr>
+<tr><td>line/default</td><td>#2A2A2F</td><td>--line-default</td><td>Рамки карточек, поля</td></tr>
+<tr><td>line/strong</td><td>#5F5F66</td><td>--line-strong</td><td>Верх групп, таблиц</td></tr>
+<tr><td>signal/500</td><td>#6CB4FF</td><td>--signal-500</td><td>Точечный акцент, ≤ 5% экрана</td></tr>
+<tr><td>font/family</td><td>Montserrat</td><td>--font</td><td>Всё</td></tr>
+<tr><td>radius/none</td><td>0</td><td>—</td><td>Все элементы</td></tr>
+<tr><td>stroke/hairline</td><td>1 px</td><td>—</td><td>Линии, рамки, мотивы</td></tr>
+<tr><td>space/section</td><td>128</td><td>—</td><td>Между секциями</td></tr>
+</tbody></table>
+</div></section>
+</main>
+
+<footer class="end"><div class="wrap"><span>noise · дизайн-система v1.0</span><span>Montserrat · 12 col · 8 px</span></div></footer>
+</body>
+</html>
