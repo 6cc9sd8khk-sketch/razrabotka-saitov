@@ -531,16 +531,24 @@ main{position:relative;overflow:clip}
 }
 .fd-sheet,.fd-back,.fd-front{backface-visibility:hidden}
 @media (max-width:900px){ .fd-open{display:none} .fd .fd-art .fd-back,.fd .fd-art .fd-front{transform:none!important} .fd.on .fd-art .fd-sheet{transform:translateY(-30%)!important} .fd:not(.on) .fd-art .fd-sheet{transform:none!important} .fd-art::before{display:none} }
-/* финальный блок на телефоне: декор в кадре */
+/* телефон: фон — по одной спокойной форме металла на блок */
 @media (max-width:760px){
+  .pagebg{display:none}
+  .why::before,.flow-sec::before,#process::before{content:"";position:absolute;z-index:0;pointer-events:none;background:url(assets/liquid.png) no-repeat center/contain;filter:brightness(.8)}
+  .why::before{width:115vw;height:150vw;right:-58vw;top:4%;transform:rotate(28deg);opacity:.16}
+  .flow-sec::before{width:105vw;height:140vw;left:-62vw;top:-6%;transform:rotate(150deg);opacity:.12}
+  #process::before{width:105vw;height:140vw;right:-62vw;top:6%;transform:rotate(30deg);opacity:.11}
+  .why .cv2,.flow-sec .wrap,#process .wrap{position:relative;z-index:1}
+  .deco-lq{width:105%!important;opacity:.11!important}
+  #types .deco-lq{right:-55%!important;left:auto!important;top:2%!important}
+  #included .deco-lq{left:-55%!important;top:4%!important}
+  #terms .deco-lq{right:-55%!important;top:10%!important}
+  /* финальный блок: спокойнее */
   .contact{padding:110px 0 120px}
-  .ct-art{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 88%,transparent)}
-  .ct-lq.a{right:-42%;top:2%;width:105%;opacity:.26}
-  .ct-lq.b{left:-45%;bottom:4%;width:110%;opacity:.16}
-  .ct-glow{right:-90%;bottom:-10%;width:240%;opacity:.45}
-  .ct-fl{right:-18%;top:6%;bottom:auto;width:190px;opacity:.3;transform:rotate(180deg)}
-  .ct-fl2{right:-22%;bottom:2%;width:220px;opacity:.34}
-  .ct-marks{display:none}
+  .ct-lq.a{right:-55%;top:0;width:110%;opacity:.14}
+  .ct-lq.b,.ct-fl,.ct-marks{display:none}
+  .ct-glow{right:-110%;bottom:-25%;width:240%;opacity:.28}
+  .ct-fl2{right:-26%;bottom:-2%;width:190px;opacity:.2}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
