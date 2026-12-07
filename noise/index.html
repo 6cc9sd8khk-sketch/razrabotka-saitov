@@ -52,6 +52,10 @@
     <h1 class="abs logo">noise</h1>
     <p class="abs logo-sub">разработка сайтов</p>
   </div>
+  <div class="hero-cta">
+    <p class="hero-offer">Сайты для бизнеса под ключ — от&nbsp;40&nbsp;000&nbsp;₽ и&nbsp;от&nbsp;1&nbsp;недели</p>
+    <div class="hero-acts"><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a><a class="btn btn-ghost" href="#types">Смотреть цены</a></div>
+  </div>
   <img class="hero-mfl a" src="assets/flower-b.png" alt="" aria-hidden="true">
   <img class="hero-mfl b" src="assets/flower-b.png" alt="" aria-hidden="true">
 </section>
@@ -125,7 +129,7 @@
 <!-- 3. ПУТЬ КЛИЕНТА -->
 <section class="sec flow-sec" id="flow" aria-labelledby="flow-h">
   <div class="wrap">
-    <h2 class="h2" id="flow-h" data-reveal>Путь клиента: от<br>интереса до заявки</h2>
+    <h2 class="flow-over" id="flow-h" data-reveal><span>Путь клиента</span> от интереса до заявки</h2>
     <div class="flow" id="flowbox">
       <svg class="flow-svg" id="flowsvg" aria-hidden="true"></svg>
       <div class="fl-src">
@@ -148,18 +152,15 @@
 <section class="sec types-sec" id="types" aria-labelledby="types-h">
   <img class="deco-lq" src="assets/liquid.png" alt="" aria-hidden="true" style="right:-14%;top:-10%;width:46%;transform:rotate(146deg);opacity:.08">
   <div class="wrap">
-    <h2 class="h2 center" id="types-h" data-reveal>Виды сайтов и стоимость</h2>
-    <p class="types-sub" data-reveal>11 форматов. Наведите на папку, чтобы узнать, что внутри, и нажмите, чтобы открыть.</p>
+    <div class="sh" data-reveal><h2 class="h2" id="types-h">Какая у вас задача?</h2><p class="sh-d">Формат определяет задача, а не бюджет. Выберите свою — откроется подходящая папка с ценой и сроками.</p></div>
+    <div class="tasks" id="tasks"></div>
+    <h3 class="stack-h" data-reveal>Виды сайтов и стоимость</h3>
+    <p class="types-sub" data-reveal>Наведите на папку, чтобы узнать, что внутри, и нажмите, чтобы открыть.</p>
     <div class="stack" id="stack" role="list"></div>
     <div class="stack-cap" id="stackcap" aria-live="polite"><span class="cap-n">Наведите на папку</span><span class="cap-m"></span></div>
-  </div>
-</section>
-
-<!-- 5. КАКОЙ ФОРМАТ ВЫБРАТЬ -->
-<section class="sec" id="choose" aria-labelledby="choose-h">
-  <div class="wrap">
-    <div class="sh" data-reveal><h2 class="h2" id="choose-h">Какой формат выбрать?</h2><p class="sh-d">Формат определяет задача, а не бюджет. Нажмите на формат — откроется его папка.</p></div>
-    <ol class="choose" id="chooselist"></ol>
+    <div class="range" data-reveal><span>11 форматов</span><span class="dot"></span><span>от <b>40&nbsp;000</b> до <b>750&nbsp;000&nbsp;₽</b></span><span class="dot"></span><span>от 1 недели</span><button class="linkbtn" type="button" id="plToggle" aria-expanded="false" aria-controls="plist">Все цены списком</button></div>
+    <div class="plist" id="plist" hidden></div>
+    <div class="cta-row" data-reveal><p>Не уверены, какой формат нужен? Опишите задачу — подберу формат и посчитаю смету. Бесплатно.</p><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a></div>
   </div>
 </section>
 
@@ -202,12 +203,22 @@
     <img class="ct-lq b" src="assets/liquid.png" alt="">
     <div class="flower ct-fl"><img src="assets/flower-a1.png" alt=""><img src="assets/flower-a2.png" alt=""></div>
     <img class="ct-fl2" src="assets/flower-b.png" alt="">
-    <svg class="ct-marks" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g class="mk-line"><path d="M640 130 H800"/><path d="M836 166 V270"/><path d="M832 262 L836 270 L840 262"/></g><g class="mk-cross"><path d="M820 130 H852 M836 114 V146"/></g><g class="mk-dot"><circle cx="640" cy="130" r="2.7"/></g></svg>
+    <svg class="ct-marks" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g class="mk-line"><path d="M640 130 H800"/></g><g class="mk-cross"><path d="M820 130 H852 M836 114 V146"/></g><g class="mk-dot"><circle cx="640" cy="130" r="2.7"/></g></svg>
   </div>
   <div class="wrap ct-in">
-    <h2 class="ct-h" id="ct-h" data-reveal>обсудим<br>ваш сайт</h2>
-    <p class="ct-d" data-reveal>Пришлите ссылку на Instagram или текущий сайт — в ответ предложу структуру и точную смету. Бесплатно и без обязательств.</p>
-    <div class="ct-a" data-reveal><a class="btn btn-pri btn-l" href="https://t.me/sscod2010fr">Написать в Telegram</a><span class="ct-tg">@sscod2010fr · отвечаю в течение дня</span></div>
+    <div class="ct-main">
+      <h2 class="ct-h" id="ct-h" data-reveal>обсудим<br>ваш сайт</h2>
+      <p class="ct-d" data-reveal>Пришлите ссылку на Instagram или текущий сайт — в ответ предложу структуру и точную смету. Бесплатно и без обязательств.</p>
+      <div class="ct-a" data-reveal><a class="btn btn-pri btn-l" href="https://t.me/sscod2010fr">Написать в Telegram</a><span class="ct-tg">@sscod2010fr · отвечаю в течение дня</span></div>
+    </div>
+    <div class="faq-wrap" data-reveal>
+      <button class="faqf" type="button" id="faqf" aria-label="Частые вопросы — открыть папку">
+        <img class="faqf-back" src="assets/folder.png" alt="">
+        <span class="faqf-sheet" aria-hidden="true"><b>Что нужно от меня?</b><b>Смогу ли я менять сайт сам?</b><b>Что если не понравится?</b></span>
+        <span class="faqf-front"><img src="assets/folder.png" alt=""><span class="faqf-t">Частые вопросы</span><span class="faqf-n">9 ответов</span></span>
+      </button>
+      <p class="faqf-hint">Остались вопросы? Откройте папку</p>
+    </div>
   </div>
 </section>
 </main>
@@ -228,6 +239,7 @@
         <h3 class="ovp-t" id="ov-t"></h3>
         <p class="ovp-lead" id="ov-lead"></p>
         <dl class="ovp-rows" id="ov-rows"></dl>
+        <div class="ovp-faq" id="ov-faq"></div>
         <div class="ovp-cta"><a class="btn btn-pri" id="ov-cta" href="https://t.me/sscod2010fr">Обсудить этот формат</a><p class="ovp-note" id="ov-note"></p></div>
       </div>
       <div class="ovp-mock" id="ov-mock" aria-hidden="true"></div>
@@ -240,6 +252,8 @@
   </div>
   <button class="ov-x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
 </div>
+
+<a class="fab" id="fab" href="https://t.me/sscod2010fr" aria-label="Обсудить проект в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 L21 4 L17.5 20 L11.5 15.5 Z M11.5 15.5 L21 4"/></svg><span>Обсудить проект</span></a>
 
 <script src="app.js"></script>
 </body>

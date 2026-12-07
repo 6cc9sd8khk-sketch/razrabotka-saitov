@@ -200,6 +200,7 @@ function layoutStack(){
   const W=stack.parentElement.clientWidth - parseFloat(getComputedStyle(stack.parentElement).paddingLeft)*2;
   gridMode=root.clientWidth<760;
   stack.classList.toggle('grid',gridMode);
+  $('.cap-n',cap).textContent=gridMode?'Нажмите на папку, чтобы открыть':'Наведите на папку';
   if(gridMode){ stack.style.height='';stack.style.width=''; sfs.forEach(s=>{s.style.left='';s.style.zIndex='';}); return; }
   const w=Math.min(W,1704), fw=w*.36, fh=fw/1.2854, shift=fw*.52, step=(w-fw-shift)/10;
   stack.style.width=w+'px'; stack.style.height=(fh+fh*.08)+'px';
@@ -223,23 +224,48 @@ sfs.forEach((s,i)=>{
 });
 stack.addEventListener('mouseleave',()=>hoverStack(null));
 
-/* ---------- открытая папка ---------- */
+/* ---------- открытая папка (форматы и частые вопросы) ---------- */
 const ov=$('#ov'), ovBack=$('.ov-back',ov), ovFW=$('.ov-front-wrap',ov), ovFold=$('#ovfold'), panel=$('#ovpanel');
-let cur=-1, srcEl=null, busy=false, lastFocus=null;
+let cur=-1, mode='type', busy=false, lastFocus=null;
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const FAQ=[
+ ['Что нужно от меня для старта?','Короткий бриф: чем вы занимаетесь, кто ваши клиенты и какой результат нужен. Плюс ссылки на сайты, которые нравятся, логотип и фото, если они есть. Если текстов нет — помогу написать: в пакетах Business и Premium это входит, в остальных считается отдельно.'],
+ ['Сколько стоит содержание сайта после запуска?','Домен и хостинг оплачиваются напрямую сервисам, без наценки: обычно это от нескольких сотен до пары тысяч рублей в месяц — зависит от формата. Помогу выбрать и всё подключу.'],
+ ['Смогу ли я сам менять тексты и фото?','Да. На сайтах с панелью управления (CMS) — сами, через удобный редактор, я передам инструкцию. Для простых визиток внесу правки по запросу или подключу простой редактор.'],
+ ['Что если мне не понравится дизайн?','Сначала согласуем структуру, потом макет — и только после вашего «да» начинается разработка. В стоимость входят 1–3 круга правок в зависимости от пакета.'],
+ ['Как проходит оплата?','По договору: 50% аванс перед стартом, 50% после приёмки готового сайта. Состав работ, сроки и цена фиксируются в смете заранее — сумма не меняется без вашего согласия.'],
+ ['Сколько времени займёт проект?','От 1–2 недель для визитки до 3–6 месяцев для веб-платформы. Точный срок фиксируется в смете и отсчитывается с момента получения аванса и материалов.'],
+ ['Что будет после запуска?','14–30 дней бесплатно исправляю ошибки, если они найдутся. Дальше — по желанию: техническая поддержка от 10 000 ₽ в месяц или разовые доработки.'],
+ ['Сайт будет полностью моим?','Да. Домен, хостинг и все доступы оформляются на вас. Сайт — ваша собственность, вы ни от кого не зависите.'],
+ ['Нужно ли созваниваться?','Не обязательно. Всё можно обсудить в переписке — так удобнее фиксировать договорённости. Созвон — если вам так комфортнее.']
+];
 function fill(i){
-  const t=TYPES[i];
+  const t=TYPES[i]; mode='type'; ov.classList.remove('faq');
   $('#ov-o').textContent=`Формат ${String(i+1).padStart(2,'0')} / ${TYPES.length}`;
   $('#ov-t').textContent=t.n;
   $('#ov-lead').textContent=t.lead;
   $('#ov-rows').innerHTML=[['Для кого',t.who],['Внутри',t.in],['Срок',t.t]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+`<div><dt>Стоимость</dt><dd class="p">${t.p}</dd></div>`;
+  $('#ov-faq').innerHTML='';
   $('#ov-note').textContent=t.note;
+  $('#ov-cta').textContent='Обсудить этот формат';
   $('#ov-mock').innerHTML=mock(t.mk);
   $('#ovflabel').textContent=t.sh;
   $('#ovidx').textContent=`${String(i+1).padStart(2,'0')} / ${TYPES.length}`;
 }
+function fillFaq(){
+  mode='faq'; ov.classList.add('faq');
+  $('#ov-o').textContent='Частые вопросы';
+  $('#ov-t').textContent='Ответы на главные вопросы';
+  $('#ov-lead').textContent='Не нашли свой вопрос — напишите, отвечу в течение дня.';
+  $('#ov-rows').innerHTML=''; $('#ov-mock').innerHTML=''; $('#ov-note').textContent='';
+  $('#ov-cta').textContent='Задать свой вопрос';
+  $('#ovflabel').textContent='Вопросы';
+  $('#ov-faq').innerHTML=FAQ.map(([q,a],k)=>`<details class="fq"${k===0?' open':''}><summary><span>${q}</span><i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
+  // открыт только один вопрос
+  const ds=$$('.fq',ov); ds.forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) ds.forEach(o=>{if(o!==d)o.open=false}); }));
+}
 const setFold=(tr,dur)=>{[ovBack,ovFW].forEach(el=>{el.style.transition=dur?`transform ${dur}ms cubic-bezier(.16,1,.3,1)`:'none';el.style.transform=tr;});};
-function foldFrom(el){ // FLIP: из папки в стопке в позицию на сцене
+function foldFrom(el){ // FLIP: из исходной папки/кнопки в позицию на сцене
   const a=el.getBoundingClientRect(), b=ovFold.getBoundingClientRect();
   return `translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${a.width/b.width})`;
 }
@@ -248,11 +274,11 @@ function panelFromFold(){
   const ix=f.left+f.width*.5, iy=f.top+f.height*.52, s=(f.width*.8)/p.width;
   return `translate(${ix-(p.left+p.width/2)}px,${iy-(p.top+p.height/2)}px) scale(${s})`;
 }
-async function openType(i,el){
-  if(busy) return; busy=true; lastFocus=el; srcEl=el; cur=i;
-  if(!el.classList.contains('sf')) sfs[i].style.visibility='';
-  fill(i);
-  ov.hidden=false; document.body.style.overflow='hidden';
+async function openOv(el,fillFn){
+  if(busy) return; busy=true; lastFocus=el;
+  fillFn();
+  ov.hidden=false; document.body.style.overflow='hidden'; fab.classList.remove('show');
+  $('#ovstage').scrollTop=0;
   panel.style.transition='none'; panel.style.opacity=0;
   setFold(foldFrom(el),0); el.style.visibility='hidden';
   ov.offsetWidth;
@@ -265,49 +291,64 @@ async function openType(i,el){
   panel.style.opacity=1; panel.style.transform='none';
   await wait(500); busy=false; $('.ov-x',ov).focus({preventScroll:true});
 }
-async function closeType(){
+const openType=(i,el)=>{ cur=i; return openOv(el,()=>fill(i)); };
+const openFaq=el=>openOv(el,fillFaq);
+async function closeOv(){
   if(busy||ov.hidden) return; busy=true;
   panel.style.transition=reduce?'none':'transform .5s cubic-bezier(.7,0,.84,0), opacity .45s ease .1s';
   panel.style.transform=panelFromFold(); panel.style.opacity=0;
   await wait(380); ov.classList.remove('flap');
   await wait(300);
   const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
-  const target=(lastFocus&&inView(lastFocus))?lastFocus:sfs[cur];
+  const target=(lastFocus&&inView(lastFocus))?lastFocus:(mode==='type'?sfs[cur]:lastFocus);
+  $$('.sf,.task,.pl-row,#faqf').forEach(x=>x.style.visibility='');
   target.style.visibility='hidden';
   setFold(foldFrom(target),reduce?0:600); ov.classList.remove('open');
   await wait(560);
-  sfs.forEach(s=>s.style.visibility='');
   target.style.visibility=''; ov.hidden=true; document.body.style.overflow=''; busy=false;
-  (lastFocus||sfs[cur]).focus({preventScroll:true});
+  lastFocus.focus({preventScroll:true}); updateFab();
 }
 async function step(d){
-  if(busy) return; busy=true;
+  if(busy||mode!=='type') return; busy=true;
   const n=(cur+d+TYPES.length)%TYPES.length;
   panel.style.transition=reduce?'none':'transform .35s cubic-bezier(.7,0,.84,0), opacity .3s';
   panel.style.transform=panelFromFold(); panel.style.opacity=0;
   await wait(320); ov.classList.remove('flap');
-  sfs[cur].style.visibility=''; cur=n; sfs[cur].style.visibility='hidden'; lastFocus=sfs[cur];
+  lastFocus.style.visibility=''; cur=n; lastFocus=sfs[cur];
   fill(n); await wait(220); ov.classList.add('flap'); await wait(200);
   panel.style.transition=reduce?'none':'transform .75s cubic-bezier(.16,1,.3,1), opacity .3s';
   panel.style.opacity=1; panel.style.transform='none';
   await wait(420); busy=false;
 }
-$$('[data-close]',ov).forEach(b=>b.addEventListener('click',closeType));
+$$('[data-close]',ov).forEach(b=>b.addEventListener('click',closeOv));
 $('#ovprev').addEventListener('click',()=>step(-1));
 $('#ovnext').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{
   if(ov.hidden) return;
-  if(e.key==='Escape') closeType();
+  if(e.key==='Escape') closeOv();
   if(e.key==='ArrowRight') step(1);
   if(e.key==='ArrowLeft') step(-1);
-  if(e.key==='Tab'){ const f=$$('button,a[href],input',ov).filter(x=>x.offsetParent); const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();} }
+  if(e.key==='Tab'){ const f=$$('button,a[href],input,summary',ov).filter(x=>x.offsetParent); const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();} }
 });
 
-/* ================= 5. КАКОЙ ФОРМАТ ================= */
-const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Показать компанию, услуги, кейсы и команду',3],['Подчеркнуть уровень бренда',4],['Показать ассортимент и принимать заявки',5],['Принимать онлайн-запись и бронирования',6],['Продавать онлайн с оплатой и доставкой',7],['Связать магазин с 1С, складом и CRM',8],['Обновить устаревший сайт',9],['Дать клиентам личные кабинеты и сервис',10]];
-$('#chooselist').innerHTML=CH.map(([t,i],k)=>`<li data-reveal style="--i:${k}"><span class="tk">${t}</span><button class="fmt" type="button" data-open="${i}">${TYPES[i].n}<img src="assets/folder-small.png" alt=""></button></li>`).join('');
-$$('#chooselist [data-reveal]').forEach(watch);
-$$('#chooselist [data-open]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.open; openType(i,b);}));
+/* ================= «Какая у вас задача?» и список цен ================= */
+const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Описать компанию и несколько услуг',2],['Показать компанию, кейсы и команду',3],['Подчеркнуть уровень бренда',4],['Показать ассортимент и принимать заявки',5],['Принимать онлайн-запись и бронирования',6],['Продавать онлайн с оплатой и доставкой',7],['Связать магазин с 1С, складом и CRM',8],['Обновить устаревший сайт',9],['Дать клиентам личные кабинеты и сервис',10]];
+$('#tasks').innerHTML=CH.map(([t,i],k)=>`<button class="task" type="button" data-open="${i}" data-reveal style="--i:${k}"><span class="tk">${t}</span><span class="tf">${TYPES[i].n}<img src="assets/folder-small.png" alt=""></span></button>`).join('');
+$$('#tasks .task').forEach(b=>{watch(b);b.addEventListener('click',()=>openType(+b.dataset.open,b));});
+const plist=$('#plist'), plT=$('#plToggle');
+plist.innerHTML=TYPES.map((t,i)=>`<button class="pl-row" type="button" data-open="${i}"><span class="pl-n">${String(i+1).padStart(2,'0')}</span><span class="pl-nm">${t.n}<small>${t.t}</small></span><span class="pl-t">${t.t}</span><span class="pl-p">${t.p}</span></button>`).join('');
+$$('.pl-row',plist).forEach(b=>b.addEventListener('click',()=>openType(+b.dataset.open,b)));
+plT.addEventListener('click',()=>{const o=plist.hidden; plist.hidden=!o; plT.setAttribute('aria-expanded',o); plT.textContent=o?'Скрыть список':'Все цены списком'; if(o){plist.classList.remove('show');plist.offsetWidth;plist.classList.add('show');}});
+
+/* ================= Частые вопросы и плавающая кнопка ================= */
+const faqf=$('#faqf'); faqf.addEventListener('click',()=>openFaq(faqf));
+const fab=$('#fab'), heroEl=$('.hero'), contactEl=$('#contact');
+function updateFab(){
+  if(!ov.hidden){fab.classList.remove('show');return;}
+  const past=scrollY>heroEl.offsetHeight*.8, c=contactEl.getBoundingClientRect(), atEnd=c.top<innerHeight*.85;
+  fab.classList.toggle('show',past&&!atEnd);
+}
+addEventListener('scroll',updateFab,{passive:true}); updateFab();
 
 /* ================= 6. ЧТО ВХОДИТ ================= */
 const INC=[
