@@ -126,7 +126,7 @@ main{position:relative;overflow:clip}
 .pop-l li{display:flex;align-items:center;gap:12px;font-size:19px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
 .pop-l svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8}
 .srch{margin-top:20px;display:flex;flex-direction:column;gap:10px}
-.srch-q{display:flex;align-items:center;gap:12px;height:50px;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:18px;color:var(--text-2)}
+.srch-q{display:flex;align-items:center;gap:12px;height:50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:18px;color:var(--text-2)}
 .srch-q svg{width:20px;height:20px;fill:none;stroke:var(--text-3);stroke-width:1.6}
 .srch-r{padding:12px 18px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
 .srch-r b{font-weight:400;font-size:18px}.srch-r span{font-size:15px;color:var(--text-3)}
@@ -493,6 +493,34 @@ main{position:relative;overflow:clip}
   .fab span{display:inline}
 }
 
+
+/* ===== v3: листки в папках, вкладки на телефоне, курсор «Открыть» ===== */
+.fd-sheet{position:absolute;z-index:2;left:13%;width:74%;top:-22%;height:68%;padding:9% 10%;border-radius:7px;background:linear-gradient(180deg,#F3F5F7,#D6DBE2);box-shadow:0 -4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;transform-origin:50% 173%;transition:transform .6s var(--ease)}
+.fd-sheet b{font-size:15px;line-height:1.1;font-weight:500;color:#0B0B0D;white-space:nowrap}
+.fd-sheet i{display:block;height:3px;border-radius:2px;background:#B3BAC3}
+.fd-sheet i.s{width:60%}
+.fd-art:hover .fd-sheet{transform:translateY(-14%)}
+.fd.on .fd-sheet{transform:scale(1.49) translateY(-10%)}
+.fds.hinting .fd .fd-sheet{animation:hop 2.8s var(--ease) infinite}
+.fds.hinting .fd:nth-child(2) .fd-sheet{animation-delay:.18s}.fds.hinting .fd:nth-child(3) .fd-sheet{animation-delay:.36s}
+.fd-lbl{font-size:16px;color:var(--text-2)}
+.h-m{display:none}
+/* курсор */
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;will-change:transform}
+.cur-in{width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;display:grid;place-items:center;background:rgba(130,196,237,.14);border:1px solid rgba(130,196,237,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transform:scale(0);opacity:0;transition:transform .35s var(--ease),opacity .25s}
+.cur.show .cur-in{transform:scale(1);opacity:1}
+.has-cur [data-cur]{cursor:none}
+@media (max-width:900px){
+  .fd-sheet{border-radius:6px;padding:8% 9%;gap:4px}
+  .fd-sheet b{font-size:11px}
+  .fd-sheet i{height:2px}
+  .fd.on .fd-sheet{transform:scale(1.12) translateY(-12%)}
+  .fd.on .fd-lbl{color:var(--accent)}
+  .fd-lbl{padding-bottom:6px;border-bottom:1px solid transparent;justify-self:center}
+  .fd.on .fd-lbl{border-color:var(--accent)}
+  .fd:not(.on) .fd-art{opacity:.72}
+  .h-d{display:none}.h-m{display:inline}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   [data-reveal],.why .why-h span,.why-p{opacity:1!important;transform:none!important;filter:none!important}

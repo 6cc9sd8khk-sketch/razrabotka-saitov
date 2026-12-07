@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&family=MonteCarlo&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <main id="top">
@@ -68,9 +68,10 @@
 
     <div class="fds" id="fds">
       <div class="fd" style="--x:194">
-        <button class="fd-art" type="button" aria-expanded="false" aria-controls="pop-trust" aria-label="Доверие — открыть папку">
+        <button class="fd-art" type="button" data-cur="Открыть" aria-expanded="false" aria-controls="pop-trust" aria-label="Доверие — открыть папку">
           <img class="fd-glow" src="assets/glow-folder.svg" alt="">
           <img class="fd-back" src="assets/folder-small.png" alt="">
+          <span class="fd-sheet" aria-hidden="true"><b>Доверие</b><i></i><i></i><i class="s"></i></span>
           <img class="fd-front" src="assets/folder-small.png" alt="">
         </button>
         <span class="fd-lbl">Доверие</span>
@@ -86,9 +87,10 @@
         </div>
       </div>
       <div class="fd" style="--x:352">
-        <button class="fd-art" type="button" aria-expanded="false" aria-controls="pop-search" aria-label="Поиск — открыть папку">
+        <button class="fd-art" type="button" data-cur="Открыть" aria-expanded="false" aria-controls="pop-search" aria-label="Поиск — открыть папку">
           <img class="fd-glow" src="assets/glow-folder.svg" alt="">
           <img class="fd-back" src="assets/folder-small.png" alt="">
+          <span class="fd-sheet" aria-hidden="true"><b>Поиск</b><i></i><i></i><i class="s"></i></span>
           <img class="fd-front" src="assets/folder-small.png" alt="">
         </button>
         <span class="fd-lbl">Поиск</span>
@@ -104,9 +106,10 @@
         </div>
       </div>
       <div class="fd" style="--x:510">
-        <button class="fd-art" type="button" aria-expanded="false" aria-controls="pop-form" aria-label="Заявка — открыть папку">
+        <button class="fd-art" type="button" data-cur="Открыть" aria-expanded="false" aria-controls="pop-form" aria-label="Заявка — открыть папку">
           <img class="fd-glow" src="assets/glow-folder.svg" alt="">
           <img class="fd-back" src="assets/folder-small.png" alt="">
+          <span class="fd-sheet" aria-hidden="true"><b>Заявка</b><i></i><i></i><i class="s"></i></span>
           <img class="fd-front" src="assets/folder-small.png" alt="">
         </button>
         <span class="fd-lbl">Заявка</span>
@@ -121,7 +124,7 @@
           </form>
         </div>
       </div>
-      <p class="fd-hint" id="fd-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 V15 L11 12 L13.5 18 L15.5 17 L13 11 H17 Z"/></svg>наведите на папку</p>
+      <p class="fd-hint" id="fd-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 V15 L11 12 L13.5 18 L15.5 17 L13 11 H17 Z"/></svg><span class="h-d">наведите на папку</span><span class="h-m">переключайте папки</span></p>
     </div>
   </div>
 </section>
@@ -212,7 +215,7 @@
       <div class="ct-a" data-reveal><a class="btn btn-pri btn-l" href="https://t.me/sscod2010fr">Написать в Telegram</a><span class="ct-tg">@sscod2010fr · отвечаю в течение дня</span></div>
     </div>
     <div class="faq-wrap" data-reveal>
-      <button class="faqf" type="button" id="faqf" aria-label="Частые вопросы — открыть папку">
+      <button class="faqf" type="button" id="faqf" data-cur="Открыть" aria-label="Частые вопросы — открыть папку">
         <img class="faqf-back" src="assets/folder.png" alt="">
         <span class="faqf-sheet" aria-hidden="true"><b>Что нужно от меня?</b><b>Смогу ли я менять сайт сам?</b><b>Что если не понравится?</b></span>
         <span class="faqf-front"><img src="assets/folder.png" alt=""><span class="faqf-t">Частые вопросы</span><span class="faqf-n">9 ответов</span></span>
@@ -253,8 +256,9 @@
   <button class="ov-x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
 </div>
 
+<div class="cur" id="cur" aria-hidden="true"><div class="cur-in"><span id="curtxt">Открыть</span></div></div>
 <a class="fab" id="fab" href="https://t.me/sscod2010fr" aria-label="Обсудить проект в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 L21 4 L17.5 20 L11.5 15.5 Z M11.5 15.5 L21 4"/></svg><span>Обсудить проект</span></a>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
