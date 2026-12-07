@@ -499,7 +499,6 @@ main{position:relative;overflow:clip}
 .fd-sheet b{font-size:15px;line-height:1.1;font-weight:500;color:#0B0B0D;white-space:nowrap}
 .fd-sheet i{display:block;height:3px;border-radius:2px;background:#B3BAC3}
 .fd-sheet i.s{width:60%}
-.fd-art:hover .fd-sheet{transform:translateY(-14%)}
 .fd.on .fd-sheet{transform:scale(1.49) translateY(-10%)}
 
 
@@ -521,13 +520,17 @@ main{position:relative;overflow:clip}
 @media (min-width:901px){ .fds.used .fd-hint{opacity:0} }
 .fd-art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fd-open{position:absolute;z-index:4;left:50%;top:calc(100% + 12px);transform:translate(-50%,-4px);padding:7px 16px;border-radius:999px;background:#F4F4F6;color:#000;font-size:15px;letter-spacing:.06em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
-.fd-art:hover .fd-open,.fd-art:focus-visible .fd-open{opacity:1;transform:translate(-50%,0)}
-.fd-art:hover~.fd-lbl,.fd-art:focus-visible~.fd-lbl{opacity:0}
 .fd.on .fd-open{opacity:0!important}
-.fd-art:hover .fd-back,.fd-art:hover .fd-front{transform:translateY(-6px)}
-.fd.on .fd-art:hover .fd-back,.fd.on .fd-art:hover .fd-front{transform:scale(1.49)}
+@media (hover:hover) and (pointer:fine) and (min-width:901px){
+  .fd-art:hover .fd-sheet{transform:translateY(-14%)}
+  .fd-art:hover .fd-open,.fd-art:focus-visible .fd-open{opacity:1;transform:translate(-50%,0)}
+  .fd-art:hover~.fd-lbl,.fd-art:focus-visible~.fd-lbl{opacity:0}
+  .fd-art:hover .fd-back,.fd-art:hover .fd-front{transform:translateY(-6px)}
+  .fd.on .fd-art:hover .fd-back,.fd.on .fd-art:hover .fd-front{transform:scale(1.49)}
+  .fd.on .fd-art:hover .fd-sheet{transform:scale(1.49) translateY(-10%)}
+}
 .fd-sheet,.fd-back,.fd-front{backface-visibility:hidden}
-@media (max-width:900px){ .fd-open{display:none} .fd-art:hover .fd-back,.fd-art:hover .fd-front{transform:none} .fd.on .fd-art .fd-back,.fd.on .fd-art .fd-front{transform:scale(1.12)} }
+@media (max-width:900px){ .fd-open{display:none} .fd .fd-art .fd-back,.fd .fd-art .fd-front{transform:none!important} .fd.on .fd-art .fd-sheet{transform:translateY(-30%)!important} .fd:not(.on) .fd-art .fd-sheet{transform:none!important} .fd-art::before{display:none} }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   [data-reveal],.why .why-h span,.why-p{opacity:1!important;transform:none!important;filter:none!important}
