@@ -131,7 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cs.in{opacity:1}
 .cs-in{min-height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:center;max-width:1680px;margin:0 auto;padding:clamp(72px,6vw,96px) var(--m) clamp(48px,5vw,80px)}
 .cs-stage{position:relative}
-.cs-fold{position:absolute;left:50%;bottom:-14%;width:46%;aspect-ratio:360/283;transform:translateX(-50%) translateY(30%);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
+.cs-fold{display:none!important;position:absolute;left:50%;bottom:-14%;width:46%;aspect-ratio:360/283;transform:translateX(-50%) translateY(30%);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
 .cs-fold img{position:absolute;inset:0;width:100%;height:100%}
 .cs-fold .ff{clip-path:inset(19.2% .4% 0 .4% round 4% 4% 0 0)}
 .cs.in .cs-fold{transform:translateX(-50%) translateY(0);opacity:.4}
@@ -141,9 +141,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .brw-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
 .brw-url{margin-left:12px;flex:1;max-width:340px;height:20px;border-radius:6px;background:#111114;font-size:11px;line-height:20px;padding:0 10px;color:var(--g400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brw-v{aspect-ratio:16/10}
-.cs-thumbs{display:flex;gap:10px;margin-top:16px;position:relative;z-index:2;opacity:0;transition:opacity .5s .4s}
+.brw-v{cursor:pointer}
+.cs-cap{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px;color:var(--text-2)}
+.cs-cap #cscnt{color:var(--text-3);letter-spacing:.08em}
+.cs-thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;position:relative;z-index:2;opacity:0;transition:opacity .5s .4s}
 .cs.in .cs-thumbs{opacity:1}
-.cs-thumbs button{width:84px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.1);opacity:.5;transition:opacity .2s,border-color .2s}
+.cs-thumbs::-webkit-scrollbar{display:none}
+.cs-thumbs button{flex:none;width:84px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.1);opacity:.5;transition:opacity .2s,border-color .2s}
+.cs-thumbs button.tm{width:38px;aspect-ratio:9/19.5}
+.cs-thumbs button.tm .shot.mob img.real{padding:0;object-fit:cover;object-position:top}
 .cs-thumbs button.on{opacity:1;border-color:var(--accent)}
 .cs-thumbs .ph{width:100%;height:100%;display:grid;place-items:center;font-size:10px;color:var(--g400);background:#141417}
 .cs-info{opacity:0;transform:translateY(16px);transition:opacity .5s .25s,transform .8s var(--ease) .25s}
@@ -220,7 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="grid" id="grid"></div>
       <div class="dr-foot"><span>Хотите так же? Пришлите ссылку на ваш Instagram или сайт.</span><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a></div>
     </div>
-    <p class="note"><b>Как показывать неработающие сайты:</b> у каждой папки статус. «Работает» — с кнопкой «Открыть сайт». «Концепт» — честно: дизайн для себя или не запущенный проект. «Сайт закрыт» — проект был, клиент закрыл бизнес или сайт, остались скриншоты. Для каждой работы: 2 экрана с компьютера и 1 с телефона.</p>
+    <p class="note"><b>Как показывать неработающие сайты:</b> у каждой папки статус. «Работает» — с кнопкой «Открыть сайт». «Концепт» — честно: дизайн для себя или не запущенный проект. «Сайт закрыт» — проект был, клиент закрыл бизнес или сайт, остались скриншоты. Для каждой работы: 6–7 экранов с компьютера и 3 с телефона. Листаются стрелками, кликом по скриншоту или миниатюрами.</p>
   </div>
 </section>
 
@@ -231,6 +237,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="cs-stage">
       <div class="cs-fold" aria-hidden="true"><img src="../assets/folder-sm.png" alt=""><img class="ff" src="../assets/folder-sm.png" alt=""></div>
       <div class="brw"><div class="brw-bar"><i></i><i></i><i></i><span class="brw-url" id="csurl"></span></div><div class="brw-v" id="csshot"></div></div>
+      <div class="cs-cap"><span id="cscap"></span><span id="cscnt"></span></div>
       <div class="cs-thumbs" id="csthumbs"></div>
     </div>
     <div class="cs-info">
@@ -254,26 +261,31 @@ const P = [
    url:'scarecrowshop.netlify.app',href:'https://scarecrowshop.netlify.app',
    lead:'Магазин винтажной и брендовой одежды, который открывается прямо внутри Telegram. Покупатель листает каталог, кладёт вещи в корзину и оформляет заказ, не выходя из мессенджера.',
    area:'Одежда',
+   d:['Главная','Каталог','Фильтры','Карточка товара','Корзина и заказ','Каталог, страницы'],m:['Главная','Каталог','Карточка товара'],
    did:['Каталог с поиском, фильтрами и карточками товаров','Корзина и оформление заказа','Админка: заказы, товары, промокоды, статистика','Telegram-бот: уведомления о заказах и рассылки']},
   {id:'smth',name:'smth shop',title:'smth shop — интернет-магазин streetwear',cat:'shop',fmt:'Интернет-магазин',st:'live',
    url:'smth shop',href:'',
    lead:'Магазин уличной одежды: каталог по категориям, умный поиск, избранное, личный кабинет с отслеживанием заказа и своя админка.',
    area:'Одежда',
+   d:['Главная','Новинки','Каталог','Страница товара','Доставка и размеры','Журнал','Журнал на главной'],m:['Главная','Каталог','Страница товара'],
    did:['Умный поиск: понимает опечатки и неправильную раскладку','Корзина, оформление заказа и личный кабинет с трекингом','Админка: заказы, товары, фото, статусы доставки','SEO: страницы товаров готовы к Google и Яндексу']},
   {id:'noise2',name:'noise',title:'noise — сайт дизайнера',cat:'land',fmt:'Лендинг',st:'live',
    url:'noise-two-pi.vercel.app',href:'https://noise-two-pi.vercel.app',
    lead:'Личный сайт дизайнера: тёмная эстетика, жидкий металл, интерактивная обложка и рассказ об услугах — графика, сайты, айдентика.',
    area:'Дизайн',
+   d:['Первый экран','Интерактивная обложка','Услуги: графика','Услуги: сайты','Как это работает','О подходе','Контакты'],m:['Первый экран','Обложка','Как это работает'],
    did:['Атмосферный первый экран','Интерактивная обложка — открывается по нажатию','Блок услуг: графический дизайн, сайты, айдентика','Адаптив под телефон']}
 ];
 const CATS=[['all','Все'],['land','Лендинги'],['card','Визитки'],['corp','Сайты компаний'],['shop','Магазины'],['cpt','Концепты']];
 const ST={live:['live','Сайт работает'],cpt:['cpt','Концепт'],off:['off','Сайт закрыт, есть скриншоты']};
 const FOLD='../assets/folder-sm.png';
 
+function label(p,f){if(!p.d||f==='t')return '';return f[0]==='m'?'Телефон · '+p.m[f.slice(1)-1]:p.d[f.slice(1)-1]}
+function codes(p){return p.d?[...p.d.map((_,i)=>'d'+(i+1)),...p.m.map((_,i)=>'m'+(i+1))]:['d1']}
 function shot(p,variant){
   const s=p.s;
-  if(!p.s){const f=variant===2?'m':variant===1?'2':variant==='t'?'thumb':'1';
-    return `<div class="shot${variant===2?' mob':''}"><img class="real" src="${IMG}${p.id}/${f}.webp" alt="${variant===2?'Мобильная версия':'Экран сайта'} ${p.name}" loading="lazy"></div>`;}
+  if(!p.s){const f=variant==null?'d1':variant;const mob=f[0]==='m';
+    return `<div class="shot${mob?' mob':''}"><img class="real" src="${IMG}${p.id}/${f==='t'?'thumb':f}.webp" alt="${p.name}: ${label(p,f)}" loading="lazy"></div>`;}
   const st=`--bg:${s.bg};--fg:${s.fg};--ac:${s.ac};--im:${s.im};--hw:${s.hw||500};--br:${s.br||'99cqw'};--ir:${s.ir||'2cqw'}`;
   const hero = variant===1
     ? `<div class="s-row" style="padding-top:4cqw"><i></i><i></i><i></i></div><div class="s-row" style="padding-top:0"><i></i><i></i><i></i></div>`
@@ -313,12 +325,13 @@ tabs.addEventListener('click',e=>{
 
 // Кейс
 const cs=document.getElementById('cs'),$=id=>document.getElementById(id);
-let cur=0,list=P.map((_,i)=>i),lastFocus=null;
+let cur=0,scr=0,list=P.map((_,i)=>i),lastFocus=null;
 function render(i){
   const p=P[i];cur=i;
   $('csurl').textContent=p.url;
   $('csshot').innerHTML=shot(p);
-  $('csthumbs').innerHTML=[0,1,2].map(v=>`<button type="button" class="${v?'':'on'}" data-v="${v}" aria-label="${v===2?'Мобильная версия':'Экран '+(v+1)}">${shot(p,v)}</button>`).join('');
+  scr=0;$('csthumbs').innerHTML=codes(p).map((c,j)=>`<button type="button" class="${j?'':'on'}${c[0]==='m'?' tm':''}" data-v="${c}" aria-label="${label(p,c)}">${shot(p,c)}</button>`).join('');
+  $('cscap').textContent=label(p,'d1');$('cscnt').textContent='1 / '+codes(p).length;
   $('cs-o').textContent=p.fmt+(p.yr?' · '+p.yr:'');
   $('cs-t').textContent=p.title;
   $('cs-lead').textContent=p.lead;
@@ -346,9 +359,13 @@ function step(d){const k=list.indexOf(cur);render(list[(k+d+list.length)%list.le
 document.addEventListener('click',e=>{const f=e.target.closest('button.pf');if(f) openCase(+f.dataset.i,f)});
 $('csx').onclick=closeCase;$('csprev').onclick=()=>step(-1);$('csnext').onclick=()=>step(1);
 cs.addEventListener('click',e=>{if(e.target===cs||e.target.classList.contains('cs-in'))closeCase()});
-$('csthumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v==null)return;
-  $('csthumbs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('csshot').innerHTML=shot(P[cur],+b.dataset.v)});
-document.addEventListener('keydown',e=>{if(cs.hidden)return;if(e.key==='Escape')closeCase();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+function showScr(j){const p=P[cur],c=codes(p);scr=(j+c.length)%c.length;
+  const bs=$('csthumbs').querySelectorAll('button');bs.forEach((x,k)=>x.classList.toggle('on',k===scr));
+  bs[scr].scrollIntoView({block:'nearest',inline:'nearest'});
+  $('csshot').innerHTML=shot(p,c[scr]);$('cscap').textContent=label(p,c[scr]);$('cscnt').textContent=(scr+1)+' / '+c.length}
+$('csthumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showScr([...$('csthumbs').children].indexOf(b))});
+$('csshot').addEventListener('click',e=>{const r=$('csshot').getBoundingClientRect();showScr(scr+(e.clientX<r.left+r.width/3?-1:1))});
+document.addEventListener('keydown',e=>{if(cs.hidden)return;if(e.key==='Escape')closeCase();if(e.key==='ArrowRight')e.shiftKey?step(1):showScr(scr+1);if(e.key==='ArrowLeft')e.shiftKey?step(-1):showScr(scr-1)});
 </script>
 </body>
 </html>
