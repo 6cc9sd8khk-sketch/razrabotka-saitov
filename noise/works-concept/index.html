@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noise — концепт портфолио</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --g950:#08080A;--g900:#0D0D10;--g850:#141417;--g800:#1F1F23;--g700:#2A2A2F;--g600:#3A3A40;--g500:#5F5F66;--g400:#8C8C93;--g300:#A6A6AD;--g50:#F4F4F6;
+  --accent:#82C4ED;--accent-p:#5FA8D6;
+  --text:#F4F4F6;--text-2:#A6A6AD;--text-3:#8C8C93;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --m:clamp(16px,5.625vw,108px);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:var(--text);font:300 17px/1.6 'Montserrat',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.wrap{max-width:1920px;margin:0 auto;padding:0 var(--m);position:relative;z-index:1}
+.h2{font-size:clamp(32px,2.5vw,48px);line-height:1.1;font-weight:300;letter-spacing:-.01em;text-wrap:balance}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;flex-wrap:wrap;margin-bottom:clamp(40px,4vw,72px)}
+.sh-d{max-width:460px;font-size:16px;line-height:26px;color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:999px;font:400 15px/1 'Montserrat',Arial,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s,border-color .2s}
+.btn-pri{background:var(--g50);color:#000}.btn-pri:hover{background:#fff}
+.btn-gh{border:1px solid rgba(255,255,255,.18);color:var(--text)}.btn-gh:hover{border-color:rgba(255,255,255,.4)}
+
+/* служебная плашка концепта */
+.cbar{position:sticky;top:0;z-index:20;background:rgba(8,8,10,.92);border-bottom:1px solid rgba(255,255,255,.07)}
+.cbar .wrap{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:13px;color:var(--text-3)}
+.cbar b{font-weight:500;color:var(--text)}
+.cbar nav{display:flex;gap:6px;margin-left:auto}
+.cbar nav a{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);text-decoration:none;color:var(--text-2)}
+.cbar nav a:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.vlabel{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.vlabel::before{content:"";width:28px;height:1px;background:var(--accent)}
+.note{margin-top:clamp(40px,4vw,64px);padding:20px 24px;border-left:1px solid var(--accent);background:linear-gradient(90deg,rgba(130,196,237,.06),transparent);font-size:14px;line-height:1.7;color:var(--text-2);max-width:880px}
+.note b{color:var(--text);font-weight:500}
+
+/* ===== ПАПКА-ПРОЕКТ (общая для обоих вариантов) ===== */
+.pf{position:relative;display:block;width:100%;text-decoration:none}
+.pf-art{position:relative;display:block;width:100%;aspect-ratio:360/283}
+.pf-art>img,.pf-front,.pf-front img{position:absolute;inset:0;width:100%;height:100%}
+.pf-back{z-index:1}
+.pf-front{z-index:3;transition:transform .55s var(--ease)}
+.pf-front img{clip-path:inset(19.2% .4% 0 .4% round 4% 4% 0 0)}
+.pf-sheet{position:absolute;z-index:2;left:8%;right:8%;top:8%;height:72%;border-radius:8px;overflow:hidden;box-shadow:0 -8px 24px rgba(0,0,0,.45);transform:translateY(2%);transition:transform .6s var(--ease)}
+.pf-tag{position:absolute;z-index:4;left:7%;bottom:10%;font-size:clamp(10px,.62vw,12px);letter-spacing:.16em;text-transform:uppercase;color:var(--g400);transition:color .3s}
+.pf-yr{position:absolute;z-index:4;right:7%;bottom:10%;font-size:clamp(10px,.62vw,12px);letter-spacing:.1em;color:var(--g500)}
+.pf-cap{display:flex;flex-direction:column;gap:2px;margin-top:16px}
+.pf-n{font-size:clamp(15px,1vw,18px);font-weight:400;color:var(--text);line-height:1.3}
+.pf-m{font-size:13px;color:var(--text-3)}
+.pf-st{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--text-3)}
+.pf-st i{width:6px;height:6px;border-radius:50%;background:var(--g500)}
+.pf-st.live i{background:#6FD29A}
+.pf-st.cpt i{background:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  .pf:hover .pf-sheet{transform:translateY(-26%)}
+  .pf:hover .pf-front{transform:translateY(3%)}
+  .pf:hover .pf-tag{color:var(--accent)}
+}
+
+/* мини-скриншот (заглушка вместо настоящего скрина) */
+.shot{container-type:inline-size;position:relative;width:100%;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:'Montserrat',Arial,sans-serif}
+.shot img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.s-nav{display:flex;align-items:center;gap:3cqw;padding:3.2cqw 5cqw}
+.s-logo{font-size:3.4cqw;font-weight:600;letter-spacing:.02em;margin-right:auto;white-space:nowrap}
+.s-nav i{width:6cqw;height:.9cqw;border-radius:1cqw;background:currentColor;opacity:.35}
+.s-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:4cqw;padding:3cqw 5cqw 0}
+.s-h{font-size:6.6cqw;line-height:1.02;font-weight:var(--hw,500);letter-spacing:-.02em;text-wrap:balance}
+.s-p{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.3cqw}
+.s-p i{height:1cqw;border-radius:1cqw;background:currentColor;opacity:.25}
+.s-p i:nth-child(2){width:80%}
+.s-b{display:inline-block;margin-top:3.4cqw;padding:1.8cqw 4cqw;border-radius:var(--br,99cqw);background:var(--ac);color:var(--bg);font-size:2.2cqw;font-weight:500;white-space:nowrap}
+.s-img{border-radius:var(--ir,2cqw);background:var(--im);aspect-ratio:1/1.05}
+.s-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;padding:5cqw 5cqw 4cqw}
+.s-row i{aspect-ratio:1.3;border-radius:var(--ir,2cqw);background:currentColor;opacity:.08}
+
+/* ===== ВАРИАНТ A: блок на главной ===== */
+.va{padding:clamp(72px,7vw,140px) 0}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,40px);align-items:end}
+.pf-all .pf-art{display:block}
+.pf-all .pf-stack{position:absolute;inset:0}
+.pf-all .pf-stack img{position:absolute;inset:0;width:100%;height:100%}
+.pf-all .pf-stack img:nth-child(1){transform:translate(10%,-12%) scale(.9);filter:brightness(.45)}
+.pf-all .pf-stack img:nth-child(2){transform:translate(5%,-6%) scale(.95);filter:brightness(.65)}
+.pf-all .pf-cnt{position:absolute;z-index:4;left:8%;bottom:12%;display:flex;flex-direction:column;gap:2px}
+.pf-all .pf-cnt b{font-size:clamp(26px,2.4vw,46px);font-weight:200;line-height:1;color:#fff}
+.pf-all .pf-cnt span{font-size:clamp(10px,.62vw,12px);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pf-all .pf-stack img{transition:transform .55s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .pf-all:hover .pf-stack img:nth-child(1){transform:translate(16%,-20%) scale(.9)}
+  .pf-all:hover .pf-stack img:nth-child(2){transform:translate(8%,-10%) scale(.95)}
+}
+.shelf-line{height:1px;margin-top:-1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 20%,rgba(255,255,255,.14) 80%,transparent)}
+
+/* ===== ВАРИАНТ B: страница /works/ ===== */
+.vb{padding:clamp(72px,7vw,140px) 0;border-top:1px solid rgba(255,255,255,.06);background:radial-gradient(1200px 500px at 80% 0,rgba(130,196,237,.05),transparent)}
+.wk-h{font-size:clamp(48px,6.5vw,124px);line-height:.95;font-weight:200;letter-spacing:-.03em}
+.wk-h span{color:var(--g500)}
+.wk-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;flex-wrap:wrap;margin-bottom:clamp(40px,4vw,64px)}
+/* фильтры — как вкладки папок */
+.tabs{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px;position:relative;z-index:2}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;padding:12px 26px 11px;font-size:14px;color:var(--text-3);background:var(--g900);border:1px solid rgba(255,255,255,.07);border-bottom:0;border-radius:14px 14px 0 0;transition:color .25s,background .25s}
+.tab sup{font-size:10px;margin-left:4px;color:var(--g500)}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;background:linear-gradient(180deg,#1b1b1f,#111114)}
+.tab.on sup{color:var(--accent)}
+.drawer{position:relative;border:1px solid rgba(255,255,255,.07);border-radius:0 18px 18px 18px;background:linear-gradient(180deg,#111114,#09090b 60%);padding:clamp(28px,3.4vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,3.4vw,64px) clamp(16px,2vw,40px)}
+.grid .pf{transition:opacity .35s,transform .5s var(--ease)}
+.grid .pf.hide{display:none}
+.grid .pf.enter{opacity:0;transform:translateY(16px)}
+.dr-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,4vw,64px);padding-top:28px;border-top:1px solid rgba(255,255,255,.07);font-size:14px;color:var(--text-3)}
+
+/* ===== ОТКРЫТЫЙ КЕЙС ===== */
+.cs{position:fixed;inset:0;z-index:50;background:#030304;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .35s}
+.cs[hidden]{display:none}
+.cs.in{opacity:1}
+.cs-in{min-height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:center;max-width:1680px;margin:0 auto;padding:clamp(72px,6vw,96px) var(--m) clamp(48px,5vw,80px)}
+.cs-stage{position:relative}
+.cs-fold{position:absolute;left:50%;bottom:-14%;width:46%;aspect-ratio:360/283;transform:translateX(-50%) translateY(30%);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
+.cs-fold img{position:absolute;inset:0;width:100%;height:100%}
+.cs-fold .ff{clip-path:inset(19.2% .4% 0 .4% round 4% 4% 0 0)}
+.cs.in .cs-fold{transform:translateX(-50%) translateY(0);opacity:.4}
+.brw{position:relative;z-index:2;border-radius:14px;overflow:hidden;background:#16161a;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(34%) scale(.42);opacity:0;transition:transform .85s var(--ease) .08s,opacity .35s .08s}
+.cs.in .brw{transform:none;opacity:1}
+.brw-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#1c1c20;border-bottom:1px solid rgba(255,255,255,.06)}
+.brw-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
+.brw-url{margin-left:12px;flex:1;max-width:340px;height:20px;border-radius:6px;background:#111114;font-size:11px;line-height:20px;padding:0 10px;color:var(--g400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brw-v{aspect-ratio:16/10}
+.cs-thumbs{display:flex;gap:10px;margin-top:16px;position:relative;z-index:2;opacity:0;transition:opacity .5s .4s}
+.cs.in .cs-thumbs{opacity:1}
+.cs-thumbs button{width:84px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.1);opacity:.5;transition:opacity .2s,border-color .2s}
+.cs-thumbs button.on{opacity:1;border-color:var(--accent)}
+.cs-thumbs .ph{width:100%;height:100%;display:grid;place-items:center;font-size:10px;color:var(--g400);background:#141417}
+.cs-info{opacity:0;transform:translateY(16px);transition:opacity .5s .25s,transform .8s var(--ease) .25s}
+.cs.in .cs-info{opacity:1;transform:none}
+.cs-o{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.cs-t{margin-top:10px;font-size:clamp(30px,2.6vw,50px);line-height:1.08;font-weight:300;letter-spacing:-.01em}
+.cs-lead{margin-top:18px;font-size:16px;line-height:1.7;color:var(--text-2)}
+.cs-rows{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:12px 28px;font-size:15px}
+.cs-rows dt{color:var(--text-3)}
+.cs-rows dd{color:var(--text)}
+.cs-did{margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--text-2)}
+.cs-did li{display:flex;gap:12px}
+.cs-did li::before{content:"";flex:none;width:14px;height:1px;margin-top:12px;background:var(--accent)}
+.cs-st{margin-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,.12);color:var(--text-2)}
+.badge i{width:7px;height:7px;border-radius:50%}
+.badge.live i{background:#6FD29A}.badge.cpt i{background:var(--accent)}.badge.off i{background:var(--g500)}
+.cs-x{position:fixed;top:18px;right:18px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;background:#0d0d10}
+.cs-x:hover{border-color:rgba(255,255,255,.4)}
+.cs-x svg,.cs-nav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.3}
+.cs-navs{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;padding:6px;border-radius:999px;background:#0d0d10;border:1px solid rgba(255,255,255,.1)}
+.cs-nav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.cs-nav:hover{background:#1f1f23}
+.cs-idx{font-size:13px;letter-spacing:.1em;color:var(--text-3);min-width:52px;text-align:center}
+
+/* ===== адаптив ===== */
+@media (max-width:1200px){
+  .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shelf .pf:nth-child(4){display:none}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(var(--m) * -1);padding:0 var(--m) 8px;scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .shelf .pf{flex:none;width:62vw;max-width:280px;scroll-snap-align:start}
+  .shelf .pf:nth-child(4){display:block}
+  .shelf-line{display:none}
+  .pf-sheet{transform:translateY(-12%)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+  .grid .pf-n{font-size:14px}.grid .pf-m{font-size:12px}
+  .grid .pf-yr{display:none}.grid .pf-tag{font-size:9px;letter-spacing:.12em;right:7%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drawer{padding:22px 14px;border-radius:0 14px 14px 14px}
+  .tab{padding:10px 16px 9px;font-size:13px}
+  .cs-in{grid-template-columns:1fr;padding-top:76px;padding-bottom:110px;align-items:start}
+  .cs-fold{display:none}
+  .cs-thumbs button{width:64px}
+  .cbar nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="cbar"><div class="wrap"><span><b>noise</b> · концепт портфолио</span><span>Проекты — заглушки, кроме самого noise</span><nav><a href="#va">A · блок на главной</a><a href="#vb">B · страница /works/</a></nav></div></div>
+
+<!-- ВАРИАНТ A -->
+<section class="va" id="va">
+  <div class="wrap">
+    <p class="vlabel">Вариант A · секция на главной</p>
+    <div class="sh"><h2 class="h2">Работы студии</h2><p class="sh-d">Каждый проект — в своей папке. Наведите, чтобы заглянуть внутрь, нажмите — откроется кейс: задача, что сделали, сроки.</p></div>
+    <div class="shelf" id="shelf"></div>
+    <div class="shelf-line"></div>
+    <p class="note"><b>Где на главной:</b> сразу после «Какая у вас задача?» — человек увидел форматы и цены и тут же видит, как это выглядит вживую. Показываем 4 лучших проекта, пятая папка-стопка ведёт на страницу всех работ. На телефоне — горизонтальная лента со свайпом.</p>
+  </div>
+</section>
+
+<!-- ВАРИАНТ B -->
+<section class="vb" id="vb">
+  <div class="wrap">
+    <p class="vlabel">Вариант B · отдельная страница noise/works/</p>
+    <div class="wk-top">
+      <h2 class="wk-h">Архив<br><span>проектов</span></h2>
+      <p class="sh-d">Как ящик картотеки: вкладки сверху — это фильтры по форматам. Внутри папки проектов, у каждой — статус: работает, концепт или сайт закрыт.</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="drawer">
+      <div class="grid" id="grid"></div>
+      <div class="dr-foot"><span>Хотите так же? Пришлите ссылку на ваш Instagram или сайт.</span><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a></div>
+    </div>
+    <p class="note"><b>Как показывать неработающие сайты:</b> у каждой папки статус. «Работает» — с кнопкой «Открыть сайт». «Концепт» — честно: дизайн для себя или не запущенный проект. «Сайт закрыт» — проект был, клиент закрыл бизнес или сайт, остались скриншоты. Скриншоты вставляются на место цветных заглушек (1 главный + 2–3 доп. экрана, включая мобильный).</p>
+  </div>
+</section>
+
+<!-- ОТКРЫТЫЙ КЕЙС -->
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-t" hidden>
+  <button class="cs-x" id="csx" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
+  <div class="cs-in">
+    <div class="cs-stage">
+      <div class="cs-fold" aria-hidden="true"><img src="../assets/folder-sm.png" alt=""><img class="ff" src="../assets/folder-sm.png" alt=""></div>
+      <div class="brw"><div class="brw-bar"><i></i><i></i><i></i><span class="brw-url" id="csurl"></span></div><div class="brw-v" id="csshot"></div></div>
+      <div class="cs-thumbs" id="csthumbs"></div>
+    </div>
+    <div class="cs-info">
+      <p class="cs-o" id="cs-o"></p>
+      <h3 class="cs-t" id="cs-t"></h3>
+      <p class="cs-lead" id="cs-lead"></p>
+      <dl class="cs-rows" id="cs-rows"></dl>
+      <ul class="cs-did" id="cs-did"></ul>
+      <div class="cs-st" id="cs-st"></div>
+    </div>
+  </div>
+  <div class="cs-navs"><button class="cs-nav" id="csprev" type="button" aria-label="Предыдущий проект"><svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19"/></svg></button><span class="cs-idx" id="csidx"></span><button class="cs-nav" id="csnext" type="button" aria-label="Следующий проект"><svg viewBox="0 0 24 24"><path d="M9 5 L16 12 L9 19"/></svg></button></div>
+</div>
+
+<script>
+// Данные проектов. Всё, кроме noise, — заглушки для концепта.
+// Для реального проекта: shot: 'works/имя/1.webp' — картинка встанет вместо цветной заглушки.
+const P = [
+  {id:'noise',name:'noise',title:'noise — сайт студии',cat:'land',fmt:'Лендинг Premium',yr:'2026',st:'live',url:'6cc9sd8khk-sketch.github.io/razrabotka-saitov/noise',href:'../',
+   lead:'Собственный сайт студии: интерактивные папки вместо скучных карточек, прайс и путь клиента на одной странице.',
+   area:'Веб-студия',time:'3 недели',
+   did:['Дизайн-система: монохром + один акцент','Интерактивные папки с форматами и ценами','Адаптив и облегчённая версия для телефонов'],
+   s:{bg:'#050507',fg:'#F4F4F6',ac:'#82C4ED',im:'radial-gradient(circle at 40% 40%,#cfd6dd,#3a3f45 45%,#0b0b0d 70%)',h:'разработка сайтов',hw:200}},
+  {id:'nail',name:'Студия маникюра',title:'Лендинг для студии маникюра',cat:'land',fmt:'Лендинг Business',yr:'2026',st:'live',url:'example-nails.rs',
+   lead:'Клиенты записывались только через директ. Сделали лендинг с прайсом, работами мастеров и онлайн-записью.',
+   area:'Бьюти, Белград',time:'2 недели',
+   did:['Прайс и портфолио мастеров','Онлайн-запись через виджет','Кнопки Instagram и WhatsApp'],
+   s:{bg:'#F6EEE9',fg:'#2B1E1A',ac:'#C9897A',im:'linear-gradient(160deg,#E8C9BD,#B97F70)',h:'Маникюр, к которому возвращаются',ir:'40cqw 40cqw 2cqw 2cqw'}},
+  {id:'coffee',name:'Кофейня',title:'Сайт-визитка кофейни',cat:'card',fmt:'Визитка',yr:'2025',st:'off',url:'coffee-example.rs',
+   lead:'Меню, адрес и часы работы на одной странице — чтобы находили в поиске и на картах.',
+   area:'Общепит, Нови-Сад',time:'1 неделя',
+   did:['Меню с ценами','Карта и часы работы','Подключение к Google Картам'],
+   s:{bg:'#1E1512',fg:'#F3E6D8',ac:'#D9A066',im:'linear-gradient(200deg,#6B4630,#2A1B14)',h:'Кофе на углу',br:'1cqw'}},
+  {id:'remont',name:'Ремонт квартир',title:'Корпоративный сайт ремонтной бригады',cat:'corp',fmt:'Корпоративный',yr:'2026',st:'live',url:'remont-example.rs',
+   lead:'Нужно было доверие: показать объекты, цены за метр и гарантию. 9 страниц, калькулятор стоимости.',
+   area:'Строительство',time:'5 недель',
+   did:['Калькулятор стоимости ремонта','Галерея объектов до/после','Заявки сразу в Telegram'],
+   s:{bg:'#EEF1F4',fg:'#14202B',ac:'#2F6FD0',im:'linear-gradient(135deg,#9FB4C8,#4A6178)',h:'Ремонт под ключ с фиксированной сметой',hw:600,br:'1cqw',ir:'1cqw'}},
+  {id:'shop',name:'Магазин одежды',title:'Интернет-магазин одежды',cat:'shop',fmt:'Магазин',yr:'2026',st:'cpt',url:'shop-concept',
+   lead:'Концепт магазина: каталог с фильтрами, карточка товара и корзина. Дизайн сделан, не запущен.',
+   area:'Ритейл',time:'—',
+   did:['Каталог с фильтрами по размеру','Карточка товара с галереей','Мобильная корзина в одно касание'],
+   s:{bg:'#FFFFFF',fg:'#0B0B0B',ac:'#0B0B0B',im:'linear-gradient(180deg,#D8D8D8,#9A9A9A)',h:'NEW DROP / ЗИМА',hw:700,br:'0',ir:'0'}},
+  {id:'law',name:'Юрист',title:'Лендинг частного юриста',cat:'land',fmt:'Лендинг Basic',yr:'2025',st:'live',url:'lawyer-example.rs',
+   lead:'Консультации по ВНЖ в Сербии. Одна страница с услугами, ценами и формой заявки.',
+   area:'Юридические услуги',time:'1,5 недели',
+   did:['Услуги и цены','Блок «частые вопросы»','Форма заявки'],
+   s:{bg:'#0E1726',fg:'#EAEFF6',ac:'#C8A96A',im:'linear-gradient(160deg,#2A3B57,#0E1726)',h:'ВНЖ в Сербии без лишних визитов',br:'.6cqw',ir:'.6cqw'}},
+  {id:'barber',name:'Барбершоп',title:'Сайт барбершопа с бронированием',cat:'corp',fmt:'Бронирование',yr:'2025',st:'off',url:'barber-example.rs',
+   lead:'Онлайн-запись к конкретному мастеру и на конкретное время. Сайт закрыт вместе с бизнесом — остались скриншоты.',
+   area:'Бьюти',time:'4 недели',
+   did:['Выбор мастера и времени','Напоминания о записи','Админка для расписания'],
+   s:{bg:'#111111',fg:'#F2F2F2',ac:'#E2672F',im:'linear-gradient(200deg,#4A2A1A,#111)',h:'BARBER / 22:00',hw:700,br:'0',ir:'0'}},
+  {id:'rest',name:'Ресторан',title:'Концепт сайта ресторана',cat:'cpt',fmt:'Многостраничный',yr:'2026',st:'cpt',url:'restaurant-concept',
+   lead:'Дизайн-концепт для портфолио: меню, бронь столика, события. Показывает, как мы работаем с атмосферой.',
+   area:'Общепит',time:'—',
+   did:['Атмосферный первый экран','Меню по разделам','Бронь столика'],
+   s:{bg:'#0F1410',fg:'#E9E4D6',ac:'#B9C79A',im:'linear-gradient(170deg,#3D4A36,#141a13)',h:'Ужин у реки',hw:300,ir:'50%'}}
+];
+const CATS=[['all','Все'],['land','Лендинги'],['card','Визитки'],['corp','Сайты компаний'],['shop','Магазины'],['cpt','Концепты']];
+const ST={live:['live','Сайт работает'],cpt:['cpt','Концепт'],off:['off','Сайт закрыт, есть скриншоты']};
+const FOLD='../assets/folder-sm.png';
+
+function shot(p,variant){
+  const s=p.s;
+  if(p.shot) return `<div class="shot"><img class="real" src="${p.shot}" alt=""></div>`;
+  const st=`--bg:${s.bg};--fg:${s.fg};--ac:${s.ac};--im:${s.im};--hw:${s.hw||500};--br:${s.br||'99cqw'};--ir:${s.ir||'2cqw'}`;
+  const hero = variant===1
+    ? `<div class="s-row" style="padding-top:4cqw"><i></i><i></i><i></i></div><div class="s-row" style="padding-top:0"><i></i><i></i><i></i></div>`
+    : `<div class="s-hero"><div><div class="s-h">${s.h}</div><div class="s-p"><i></i><i></i></div><span class="s-b">${p.st==='cpt'?'Смотреть':'Записаться'}</span></div><div class="s-img"></div></div><div class="s-row"><i></i><i></i><i></i></div>`;
+  return `<div class="shot" style="${st}"><div class="s-nav"><span class="s-logo">${p.name}</span><i></i><i></i><i></i></div>${hero}</div>`;
+}
+function folder(p,i){
+  const [c,t]=ST[p.st];
+  return `<button class="pf" type="button" data-i="${i}" data-cat="${p.cat}" aria-label="${p.title} — открыть кейс">
+    <span class="pf-art"><img class="pf-back" src="${FOLD}" alt=""><span class="pf-sheet">${shot(p)}</span>
+    <span class="pf-front"><img src="${FOLD}" alt=""></span><span class="pf-tag">${p.fmt}</span><span class="pf-yr">${p.yr}</span></span>
+    <span class="pf-cap"><span class="pf-n">${p.name}</span><span class="pf-st ${c}"><i></i>${t}</span></span></button>`;
+}
+
+// A — полка: 4 лучших + стопка «все работы»
+const shelf=document.getElementById('shelf');
+shelf.innerHTML=[0,1,3,5].map(i=>folder(P[i],i)).join('')+
+ `<a class="pf pf-all" href="#vb"><span class="pf-art"><span class="pf-stack"><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""></span>
+  <span class="pf-cnt"><b>${P.length}</b><span>все работы →</span></span></span>
+  <span class="pf-cap"><span class="pf-n">Архив проектов</span><span class="pf-m">Лендинги, магазины, концепты</span></span></a>`;
+
+// B — вкладки + сетка
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
+grid.innerHTML=P.map(folder).join('');
+tabs.innerHTML=CATS.map(([k,n],j)=>{const c=k==='all'?P.length:P.filter(p=>p.cat===k).length;
+  return `<button class="tab${j?'':' on'}" role="tab" aria-selected="${!j}" data-k="${k}" type="button">${n}<sup>${c}</sup></button>`}).join('');
+tabs.addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b) return;
+  tabs.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',t===b);t.setAttribute('aria-selected',t===b)});
+  const k=b.dataset.k;
+  grid.querySelectorAll('.pf').forEach(f=>{
+    const show=k==='all'||f.dataset.cat===k;
+    f.classList.toggle('hide',!show);
+    if(show){f.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('enter')))}
+  });
+});
+
+// Кейс
+const cs=document.getElementById('cs'),$=id=>document.getElementById(id);
+let cur=0,list=P.map((_,i)=>i),lastFocus=null;
+function render(i){
+  const p=P[i];cur=i;
+  $('csurl').textContent=p.url;
+  $('csshot').innerHTML=shot(p);
+  $('csthumbs').innerHTML=[0,1].map(v=>`<button type="button" class="${v?'':'on'}" data-v="${v}" aria-label="Экран ${v+1}">${shot(p,v)}</button>`).join('')+`<button type="button" aria-label="Мобильная версия"><span class="ph">моб.</span></button>`;
+  $('cs-o').textContent=p.fmt+' · '+p.yr;
+  $('cs-t').textContent=p.title;
+  $('cs-lead').textContent=p.lead;
+  $('cs-rows').innerHTML=`<dt>Сфера</dt><dd>${p.area}</dd><dt>Формат</dt><dd>${p.fmt}</dd><dt>Срок</dt><dd>${p.time}</dd>`;
+  $('cs-did').innerHTML=p.did.map(d=>`<li>${d}</li>`).join('');
+  const [c,t]=ST[p.st];
+  $('cs-st').innerHTML=`<span class="badge ${c}"><i></i>${t}</span>`+
+    (p.st==='live'?`<a class="btn btn-gh" href="${p.href||'#'}" target="_blank" rel="noopener">Открыть сайт ↗</a>`:'')+
+    `<a class="btn btn-pri" href="https://t.me/sscod2010fr">Хочу похожий</a>`;
+  const k=list.indexOf(i);$('csidx').textContent=String(k+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+}
+function openCase(i,from){
+  lastFocus=from;
+  const k=tabs.querySelector('.tab.on')?.dataset.k||'all';
+  list = from && grid.contains(from) && k!=='all' ? P.map((p,j)=>p.cat===k?j:-1).filter(j=>j>=0) : P.map((_,j)=>j);
+  render(i);cs.hidden=false;document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cs.classList.add('in')));
+  $('csx').focus({preventScroll:true});
+}
+function closeCase(){
+  cs.classList.remove('in');document.body.style.overflow='';
+  setTimeout(()=>{cs.hidden=true;lastFocus&&lastFocus.focus({preventScroll:true})},350);
+}
+function step(d){const k=list.indexOf(cur);render(list[(k+d+list.length)%list.length]);cs.scrollTop=0}
+document.addEventListener('click',e=>{const f=e.target.closest('button.pf');if(f) openCase(+f.dataset.i,f)});
+$('csx').onclick=closeCase;$('csprev').onclick=()=>step(-1);$('csnext').onclick=()=>step(1);
+cs.addEventListener('click',e=>{if(e.target===cs||e.target.classList.contains('cs-in'))closeCase()});
+$('csthumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v==null)return;
+  $('csthumbs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('csshot').innerHTML=shot(P[cur],+b.dataset.v)});
+document.addEventListener('keydown',e=>{if(cs.hidden)return;if(e.key==='Escape')closeCase();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+</script>
+</body>
+</html>
