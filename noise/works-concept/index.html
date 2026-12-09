@@ -72,6 +72,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* мини-скриншот (заглушка вместо настоящего скрина) */
 .shot{container-type:inline-size;position:relative;width:100%;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:'Montserrat',Arial,sans-serif}
 .shot img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.mob{background:radial-gradient(circle at 50% 40%,#1c1c20,#0a0a0c)}
+.shot.mob img.real{object-fit:contain;object-position:center;padding:3% 0}
 .s-nav{display:flex;align-items:center;gap:3cqw;padding:3.2cqw 5cqw}
 .s-logo{font-size:3.4cqw;font-weight:600;letter-spacing:.02em;margin-right:auto;white-space:nowrap}
 .s-nav i{width:6cqw;height:.9cqw;border-radius:1cqw;background:currentColor;opacity:.35}
@@ -87,7 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ===== ВАРИАНТ A: блок на главной ===== */
 .va{padding:clamp(72px,7vw,140px) 0}
-.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,40px);align-items:end}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1400px;gap:clamp(16px,2vw,40px);align-items:end}
 .pf-all .pf-art{display:block}
 .pf-all .pf-stack{position:absolute;inset:0}
 .pf-all .pf-stack img{position:absolute;inset:0;width:100%;height:100%}
@@ -169,15 +171,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ===== адаптив ===== */
 @media (max-width:1200px){
-  .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .shelf .pf:nth-child(4){display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(var(--m) * -1);padding:0 var(--m) 8px;scrollbar-width:none}
   .shelf::-webkit-scrollbar{display:none}
   .shelf .pf{flex:none;width:62vw;max-width:280px;scroll-snap-align:start}
-  .shelf .pf:nth-child(4){display:block}
   .shelf-line{display:none}
   .pf-sheet{transform:translateY(-12%)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
@@ -195,7 +194,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </head>
 <body>
 
-<div class="cbar"><div class="wrap"><span><b>noise</b> · концепт портфолио</span><span>Проекты — заглушки, кроме самого noise</span><nav><a href="#va">A · блок на главной</a><a href="#vb">B · страница /works/</a></nav></div></div>
+<div class="cbar"><div class="wrap"><span><b>noise</b> · концепт портфолио</span><span>3 реальных проекта · скриншоты живых сайтов</span><nav><a href="#va">A · блок на главной</a><a href="#vb">B · страница /works/</a></nav></div></div>
 
 <!-- ВАРИАНТ A -->
 <section class="va" id="va">
@@ -204,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="sh"><h2 class="h2">Работы студии</h2><p class="sh-d">Каждый проект — в своей папке. Наведите, чтобы заглянуть внутрь, нажмите — откроется кейс: задача, что сделали, сроки.</p></div>
     <div class="shelf" id="shelf"></div>
     <div class="shelf-line"></div>
-    <p class="note"><b>Где на главной:</b> сразу после «Какая у вас задача?» — человек увидел форматы и цены и тут же видит, как это выглядит вживую. Показываем 4 лучших проекта, пятая папка-стопка ведёт на страницу всех работ. На телефоне — горизонтальная лента со свайпом.</p>
+    <p class="note"><b>Где на главной:</b> сразу после «Какая у вас задача?» — человек увидел форматы и цены и тут же видит, как это выглядит вживую. Показываем до 4 лучших проектов, последняя папка-стопка ведёт на страницу всех работ. На телефоне — горизонтальная лента со свайпом.</p>
   </div>
 </section>
 
@@ -221,7 +220,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="grid" id="grid"></div>
       <div class="dr-foot"><span>Хотите так же? Пришлите ссылку на ваш Instagram или сайт.</span><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a></div>
     </div>
-    <p class="note"><b>Как показывать неработающие сайты:</b> у каждой папки статус. «Работает» — с кнопкой «Открыть сайт». «Концепт» — честно: дизайн для себя или не запущенный проект. «Сайт закрыт» — проект был, клиент закрыл бизнес или сайт, остались скриншоты. Скриншоты вставляются на место цветных заглушек (1 главный + 2–3 доп. экрана, включая мобильный).</p>
+    <p class="note"><b>Как показывать неработающие сайты:</b> у каждой папки статус. «Работает» — с кнопкой «Открыть сайт». «Концепт» — честно: дизайн для себя или не запущенный проект. «Сайт закрыт» — проект был, клиент закрыл бизнес или сайт, остались скриншоты. Для каждой работы: 2 экрана с компьютера и 1 с телефона.</p>
   </div>
 </section>
 
@@ -247,49 +246,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div>
 
 <script>
-// Данные проектов. Всё, кроме noise, — заглушки для концепта.
-// Для реального проекта: shot: 'works/имя/1.webp' — картинка встанет вместо цветной заглушки.
+// Проекты студии. Картинки лежат в works/<id>/: 1.webp, 2.webp (экраны), m.webp (телефон), thumb.webp (для папки).
+// Чтобы добавить работу — положите картинки в works/<id>/ и добавьте объект в список.
+const IMG='../works/';
 const P = [
-  {id:'noise',name:'noise',title:'noise — сайт студии',cat:'land',fmt:'Лендинг Premium',yr:'2026',st:'live',url:'6cc9sd8khk-sketch.github.io/razrabotka-saitov/noise',href:'../',
-   lead:'Собственный сайт студии: интерактивные папки вместо скучных карточек, прайс и путь клиента на одной странице.',
-   area:'Веб-студия',time:'3 недели',
-   did:['Дизайн-система: монохром + один акцент','Интерактивные папки с форматами и ценами','Адаптив и облегчённая версия для телефонов'],
-   s:{bg:'#050507',fg:'#F4F4F6',ac:'#82C4ED',im:'radial-gradient(circle at 40% 40%,#cfd6dd,#3a3f45 45%,#0b0b0d 70%)',h:'разработка сайтов',hw:200}},
-  {id:'nail',name:'Студия маникюра',title:'Лендинг для студии маникюра',cat:'land',fmt:'Лендинг Business',yr:'2026',st:'live',url:'example-nails.rs',
-   lead:'Клиенты записывались только через директ. Сделали лендинг с прайсом, работами мастеров и онлайн-записью.',
-   area:'Бьюти, Белград',time:'2 недели',
-   did:['Прайс и портфолио мастеров','Онлайн-запись через виджет','Кнопки Instagram и WhatsApp'],
-   s:{bg:'#F6EEE9',fg:'#2B1E1A',ac:'#C9897A',im:'linear-gradient(160deg,#E8C9BD,#B97F70)',h:'Маникюр, к которому возвращаются',ir:'40cqw 40cqw 2cqw 2cqw'}},
-  {id:'coffee',name:'Кофейня',title:'Сайт-визитка кофейни',cat:'card',fmt:'Визитка',yr:'2025',st:'off',url:'coffee-example.rs',
-   lead:'Меню, адрес и часы работы на одной странице — чтобы находили в поиске и на картах.',
-   area:'Общепит, Нови-Сад',time:'1 неделя',
-   did:['Меню с ценами','Карта и часы работы','Подключение к Google Картам'],
-   s:{bg:'#1E1512',fg:'#F3E6D8',ac:'#D9A066',im:'linear-gradient(200deg,#6B4630,#2A1B14)',h:'Кофе на углу',br:'1cqw'}},
-  {id:'remont',name:'Ремонт квартир',title:'Корпоративный сайт ремонтной бригады',cat:'corp',fmt:'Корпоративный',yr:'2026',st:'live',url:'remont-example.rs',
-   lead:'Нужно было доверие: показать объекты, цены за метр и гарантию. 9 страниц, калькулятор стоимости.',
-   area:'Строительство',time:'5 недель',
-   did:['Калькулятор стоимости ремонта','Галерея объектов до/после','Заявки сразу в Telegram'],
-   s:{bg:'#EEF1F4',fg:'#14202B',ac:'#2F6FD0',im:'linear-gradient(135deg,#9FB4C8,#4A6178)',h:'Ремонт под ключ с фиксированной сметой',hw:600,br:'1cqw',ir:'1cqw'}},
-  {id:'shop',name:'Магазин одежды',title:'Интернет-магазин одежды',cat:'shop',fmt:'Магазин',yr:'2026',st:'cpt',url:'shop-concept',
-   lead:'Концепт магазина: каталог с фильтрами, карточка товара и корзина. Дизайн сделан, не запущен.',
-   area:'Ритейл',time:'—',
-   did:['Каталог с фильтрами по размеру','Карточка товара с галереей','Мобильная корзина в одно касание'],
-   s:{bg:'#FFFFFF',fg:'#0B0B0B',ac:'#0B0B0B',im:'linear-gradient(180deg,#D8D8D8,#9A9A9A)',h:'NEW DROP / ЗИМА',hw:700,br:'0',ir:'0'}},
-  {id:'law',name:'Юрист',title:'Лендинг частного юриста',cat:'land',fmt:'Лендинг Basic',yr:'2025',st:'live',url:'lawyer-example.rs',
-   lead:'Консультации по ВНЖ в Сербии. Одна страница с услугами, ценами и формой заявки.',
-   area:'Юридические услуги',time:'1,5 недели',
-   did:['Услуги и цены','Блок «частые вопросы»','Форма заявки'],
-   s:{bg:'#0E1726',fg:'#EAEFF6',ac:'#C8A96A',im:'linear-gradient(160deg,#2A3B57,#0E1726)',h:'ВНЖ в Сербии без лишних визитов',br:'.6cqw',ir:'.6cqw'}},
-  {id:'barber',name:'Барбершоп',title:'Сайт барбершопа с бронированием',cat:'corp',fmt:'Бронирование',yr:'2025',st:'off',url:'barber-example.rs',
-   lead:'Онлайн-запись к конкретному мастеру и на конкретное время. Сайт закрыт вместе с бизнесом — остались скриншоты.',
-   area:'Бьюти',time:'4 недели',
-   did:['Выбор мастера и времени','Напоминания о записи','Админка для расписания'],
-   s:{bg:'#111111',fg:'#F2F2F2',ac:'#E2672F',im:'linear-gradient(200deg,#4A2A1A,#111)',h:'BARBER / 22:00',hw:700,br:'0',ir:'0'}},
-  {id:'rest',name:'Ресторан',title:'Концепт сайта ресторана',cat:'cpt',fmt:'Многостраничный',yr:'2026',st:'cpt',url:'restaurant-concept',
-   lead:'Дизайн-концепт для портфолио: меню, бронь столика, события. Показывает, как мы работаем с атмосферой.',
-   area:'Общепит',time:'—',
-   did:['Атмосферный первый экран','Меню по разделам','Бронь столика'],
-   s:{bg:'#0F1410',fg:'#E9E4D6',ac:'#B9C79A',im:'linear-gradient(170deg,#3D4A36,#141a13)',h:'Ужин у реки',hw:300,ir:'50%'}}
+  {id:'scarecrow',name:'SCARECROW',title:'SCARECROW — магазин одежды в Telegram',cat:'shop',fmt:'Магазин + Telegram',st:'live',
+   url:'scarecrowshop.netlify.app',href:'https://scarecrowshop.netlify.app',
+   lead:'Магазин винтажной и брендовой одежды, который открывается прямо внутри Telegram. Покупатель листает каталог, кладёт вещи в корзину и оформляет заказ, не выходя из мессенджера.',
+   area:'Одежда',
+   did:['Каталог с поиском, фильтрами и карточками товаров','Корзина и оформление заказа','Админка: заказы, товары, промокоды, статистика','Telegram-бот: уведомления о заказах и рассылки']},
+  {id:'smth',name:'smth shop',title:'smth shop — интернет-магазин streetwear',cat:'shop',fmt:'Интернет-магазин',st:'live',
+   url:'smth shop',href:'',
+   lead:'Магазин уличной одежды: каталог по категориям, умный поиск, избранное, личный кабинет с отслеживанием заказа и своя админка.',
+   area:'Одежда',
+   did:['Умный поиск: понимает опечатки и неправильную раскладку','Корзина, оформление заказа и личный кабинет с трекингом','Админка: заказы, товары, фото, статусы доставки','SEO: страницы товаров готовы к Google и Яндексу']},
+  {id:'noise2',name:'noise',title:'noise — сайт дизайнера',cat:'land',fmt:'Лендинг',st:'live',
+   url:'noise-two-pi.vercel.app',href:'https://noise-two-pi.vercel.app',
+   lead:'Личный сайт дизайнера: тёмная эстетика, жидкий металл, интерактивная обложка и рассказ об услугах — графика, сайты, айдентика.',
+   area:'Дизайн',
+   did:['Атмосферный первый экран','Интерактивная обложка — открывается по нажатию','Блок услуг: графический дизайн, сайты, айдентика','Адаптив под телефон']}
 ];
 const CATS=[['all','Все'],['land','Лендинги'],['card','Визитки'],['corp','Сайты компаний'],['shop','Магазины'],['cpt','Концепты']];
 const ST={live:['live','Сайт работает'],cpt:['cpt','Концепт'],off:['off','Сайт закрыт, есть скриншоты']};
@@ -297,7 +272,8 @@ const FOLD='../assets/folder-sm.png';
 
 function shot(p,variant){
   const s=p.s;
-  if(p.shot) return `<div class="shot"><img class="real" src="${p.shot}" alt=""></div>`;
+  if(!p.s){const f=variant===2?'m':variant===1?'2':variant==='t'?'thumb':'1';
+    return `<div class="shot${variant===2?' mob':''}"><img class="real" src="${IMG}${p.id}/${f}.webp" alt="${variant===2?'Мобильная версия':'Экран сайта'} ${p.name}" loading="lazy"></div>`;}
   const st=`--bg:${s.bg};--fg:${s.fg};--ac:${s.ac};--im:${s.im};--hw:${s.hw||500};--br:${s.br||'99cqw'};--ir:${s.ir||'2cqw'}`;
   const hero = variant===1
     ? `<div class="s-row" style="padding-top:4cqw"><i></i><i></i><i></i></div><div class="s-row" style="padding-top:0"><i></i><i></i><i></i></div>`
@@ -307,22 +283,22 @@ function shot(p,variant){
 function folder(p,i){
   const [c,t]=ST[p.st];
   return `<button class="pf" type="button" data-i="${i}" data-cat="${p.cat}" aria-label="${p.title} — открыть кейс">
-    <span class="pf-art"><img class="pf-back" src="${FOLD}" alt=""><span class="pf-sheet">${shot(p)}</span>
-    <span class="pf-front"><img src="${FOLD}" alt=""></span><span class="pf-tag">${p.fmt}</span><span class="pf-yr">${p.yr}</span></span>
+    <span class="pf-art"><img class="pf-back" src="${FOLD}" alt=""><span class="pf-sheet">${shot(p,'t')}</span>
+    <span class="pf-front"><img src="${FOLD}" alt=""></span><span class="pf-tag">${p.fmt}</span>${p.yr?`<span class="pf-yr">${p.yr}</span>`:''}</span>
     <span class="pf-cap"><span class="pf-n">${p.name}</span><span class="pf-st ${c}"><i></i>${t}</span></span></button>`;
 }
 
 // A — полка: 4 лучших + стопка «все работы»
 const shelf=document.getElementById('shelf');
-shelf.innerHTML=[0,1,3,5].map(i=>folder(P[i],i)).join('')+
+shelf.innerHTML=P.slice(0,4).map(folder).join('')+
  `<a class="pf pf-all" href="#vb"><span class="pf-art"><span class="pf-stack"><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""></span>
   <span class="pf-cnt"><b>${P.length}</b><span>все работы →</span></span></span>
-  <span class="pf-cap"><span class="pf-n">Архив проектов</span><span class="pf-m">Лендинги, магазины, концепты</span></span></a>`;
+  <span class="pf-cap"><span class="pf-n">Архив проектов</span><span class="pf-m">Магазины, лендинги</span></span></a>`;
 
 // B — вкладки + сетка
 const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
 grid.innerHTML=P.map(folder).join('');
-tabs.innerHTML=CATS.map(([k,n],j)=>{const c=k==='all'?P.length:P.filter(p=>p.cat===k).length;
+tabs.innerHTML=CATS.filter(([k])=>k==='all'||P.some(p=>p.cat===k)).map(([k,n],j)=>{const c=k==='all'?P.length:P.filter(p=>p.cat===k).length;
   return `<button class="tab${j?'':' on'}" role="tab" aria-selected="${!j}" data-k="${k}" type="button">${n}<sup>${c}</sup></button>`}).join('');
 tabs.addEventListener('click',e=>{
   const b=e.target.closest('.tab'); if(!b) return;
@@ -342,15 +318,15 @@ function render(i){
   const p=P[i];cur=i;
   $('csurl').textContent=p.url;
   $('csshot').innerHTML=shot(p);
-  $('csthumbs').innerHTML=[0,1].map(v=>`<button type="button" class="${v?'':'on'}" data-v="${v}" aria-label="Экран ${v+1}">${shot(p,v)}</button>`).join('')+`<button type="button" aria-label="Мобильная версия"><span class="ph">моб.</span></button>`;
-  $('cs-o').textContent=p.fmt+' · '+p.yr;
+  $('csthumbs').innerHTML=[0,1,2].map(v=>`<button type="button" class="${v?'':'on'}" data-v="${v}" aria-label="${v===2?'Мобильная версия':'Экран '+(v+1)}">${shot(p,v)}</button>`).join('');
+  $('cs-o').textContent=p.fmt+(p.yr?' · '+p.yr:'');
   $('cs-t').textContent=p.title;
   $('cs-lead').textContent=p.lead;
-  $('cs-rows').innerHTML=`<dt>Сфера</dt><dd>${p.area}</dd><dt>Формат</dt><dd>${p.fmt}</dd><dt>Срок</dt><dd>${p.time}</dd>`;
+  $('cs-rows').innerHTML=`<dt>Сфера</dt><dd>${p.area}</dd><dt>Формат</dt><dd>${p.fmt}</dd>`+(p.time?`<dt>Срок</dt><dd>${p.time}</dd>`:'');
   $('cs-did').innerHTML=p.did.map(d=>`<li>${d}</li>`).join('');
   const [c,t]=ST[p.st];
   $('cs-st').innerHTML=`<span class="badge ${c}"><i></i>${t}</span>`+
-    (p.st==='live'?`<a class="btn btn-gh" href="${p.href||'#'}" target="_blank" rel="noopener">Открыть сайт ↗</a>`:'')+
+    (p.st==='live'&&p.href?`<a class="btn btn-gh" href="${p.href}" target="_blank" rel="noopener">Открыть сайт ↗</a>`:'')+
     `<a class="btn btn-pri" href="https://t.me/sscod2010fr">Хочу похожий</a>`;
   const k=list.indexOf(i);$('csidx').textContent=String(k+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
 }
