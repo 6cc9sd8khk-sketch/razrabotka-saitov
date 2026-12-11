@@ -46,7 +46,7 @@ const P = [
 ];
 const CATS=[['all','Все'],['land','Лендинги'],['card','Визитки'],['corp','Сайты компаний'],['shop','Магазины и каталоги'],['plat','Платформы'],['redes','Редизайн'],['cpt','Концепты']];
 const ST={live:['live','Сайт работает'],cpt:['cpt','Демо-проект'],off:['off','Сайт закрыт, есть скриншоты']};
-const FOLD=new URL('../assets/folder-d.webp',BASE).href;
+const FOLD=new URL('../assets/folder-sm.png',BASE).href;
 
 function label(p,f){if(!p.d||f==='t')return '';return f[0]==='m'?'Телефон · '+p.m[f.slice(1)-1]:p.d[f.slice(1)-1]}
 function codes(p){return p.d?[...p.d.map((_,i)=>'d'+(i+1)),...p.m.map((_,i)=>'m'+(i+1))]:['d1']}
@@ -70,15 +70,10 @@ function folder(p,i){
 
 // A — полка: 4 лучших + стопка «все работы»
 const shelf=document.getElementById('shelf');
-if(shelf) shelf.innerHTML=['scarecrow','smth','noise2','d-orbita','d-tehpro'].map(id=>folder(P.find(p=>p.id===id),P.findIndex(p=>p.id===id))).join('')+
+if(shelf) shelf.innerHTML=['scarecrow','smth','noise2','d-orbita'].map(id=>folder(P.find(p=>p.id===id),P.findIndex(p=>p.id===id))).join('')+
  `<a class="pf pf-all" href="${IMG}"><span class="pf-art"><span class="pf-stack"><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""></span>
   <span class="pf-cnt"><b>${P.length}</b><span>все работы →</span></span></span>
   <span class="pf-cap"><span class="pf-n">Архив проектов</span><span class="pf-m">Магазины, лендинги, платформы</span></span></a>`;
-
-// появление блока
-const ws=document.querySelector('.works-sec');
-if(ws){const n=document.getElementById('wkN');if(n)n.textContent=P.length;
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ws.classList.add('in');io.disconnect()}}),{threshold:.15});io.observe(ws)}else ws.classList.add('in')}
 
 // B — вкладки + сетка
 const grid=document.getElementById('wkgrid'),tabs=document.getElementById('tabs');

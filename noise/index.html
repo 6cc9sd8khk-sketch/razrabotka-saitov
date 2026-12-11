@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&family=MonteCarlo&display=swap">
-<link rel="stylesheet" href="styles.css?v=10">
-<link rel="stylesheet" href="works/works.css?v=5">
+<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="works/works.css?v=3">
 </head>
 <body>
 <main id="top">
@@ -156,14 +156,12 @@
 <section class="sec types-sec" id="types" aria-labelledby="types-h">
   <img class="deco-lq" src="assets/liquid.png" alt="" aria-hidden="true" style="right:-14%;top:-10%;width:46%;transform:rotate(146deg);opacity:.08">
   <div class="wrap">
-    <div class="sh" data-reveal><h2 class="h2" id="types-h">Какая у вас задача?</h2><p class="sh-d">Формат определяет задача, а не бюджет. Выберите свою — справа выдвинется подходящая папка с ценой и сроками. Нажмите, чтобы открыть её.</p></div>
-    <div class="pick">
-      <div class="tasks" id="tasks" role="list"></div>
-      <div class="pick-r"><div class="pick-st">
-        <div class="stack" id="stack" role="list" aria-label="Форматы сайтов"></div>
-        <p class="stack-cap" id="stackcap">Наведите на задачу или папку · нажмите, чтобы открыть</p>
-      </div></div>
-    </div>
+    <div class="sh" data-reveal><h2 class="h2" id="types-h">Какая у вас задача?</h2><p class="sh-d">Формат определяет задача, а не бюджет. Выберите свою — откроется подходящая папка с ценой и сроками.</p></div>
+    <div class="tasks" id="tasks"></div>
+    <h3 class="stack-h" data-reveal>Виды сайтов и стоимость</h3>
+    <p class="types-sub" data-reveal>Наведите на папку, чтобы узнать, что внутри, и нажмите, чтобы открыть.</p>
+    <div class="stack" id="stack" role="list"></div>
+    <div class="stack-cap" id="stackcap" aria-live="polite"><span class="cap-n">Наведите на папку</span><span class="cap-m"></span></div>
     <div class="range" data-reveal><span>11 форматов</span><span class="dot"></span><span>от <b>40&nbsp;000</b> до <b>750&nbsp;000&nbsp;₽</b></span><span class="dot"></span><span>от 1 недели</span><button class="linkbtn" type="button" id="plToggle" aria-expanded="false" aria-controls="plist">Все цены списком</button></div>
     <div class="plist" id="plist" hidden></div>
     <div class="cta-row" data-reveal><p>Не уверены, какой формат нужен? Опишите задачу — подберу формат и посчитаю смету. Бесплатно.</p><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a></div>
@@ -172,12 +170,8 @@
 
 <!-- 5. РАБОТЫ -->
 <section class="sec works-sec" id="works" aria-labelledby="works-h">
-  <div class="wk-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="wk-head">
-      <h2 class="wk-big" id="works-h"><span class="wb1">наши</span><span class="wb2">РАБОТЫ<sup id="wkN"></sup></span></h2>
-      <p class="wk-d">Каждый проект — в своей папке. Наведите, чтобы заглянуть внутрь, нажмите — откроется кейс со скриншотами и ссылкой на сайт.</p>
-    </div>
+    <div class="sh" data-reveal><h2 class="h2" id="works-h">Работы студии</h2><p class="sh-d">Каждый проект — в своей папке. Наведите, чтобы заглянуть внутрь, нажмите — откроется кейс со скриншотами и ссылкой на сайт.</p></div>
     <div class="shelf" id="shelf"></div>
     <div class="shelf-line"></div>
   </div>
@@ -274,7 +268,7 @@
 
 <a class="fab" id="fab" href="https://t.me/sscod2010fr" aria-label="Обсудить проект в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 L21 4 L17.5 20 L11.5 15.5 Z M11.5 15.5 L21 4"/></svg><span>Обсудить проект</span></a>
 
-<script src="app.js?v=7"></script>
-<script src="works/works.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="works/works.js?v=4"></script>
 </body>
 </html>
