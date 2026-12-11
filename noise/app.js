@@ -186,44 +186,44 @@ let rT; addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{layou
 document.fonts&&document.fonts.ready.then(()=>{layoutFlow();layoutStack();});
 flow.addEventListener('reveal',()=>setTimeout(drawFlow,200)); watch(flow);
 
-/* ================= 4. СТОПКА ПАПОК ================= */
-const stack=$('#stack'), cap=$('#stackcap');
+/* ================= 4. ПОДБОР ФОРМАТА: задачи + картотека папок ================= */
+const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Описать компанию и несколько услуг',2],['Показать компанию, кейсы и команду',3],['Подчеркнуть уровень бренда',4],['Показать ассортимент и принимать заявки',5],['Принимать онлайн-запись и бронирования',6],['Продавать онлайн с оплатой и доставкой',7],['Связать магазин с 1С, складом и CRM',8],['Обновить устаревший сайт',9],['Дать клиентам личные кабинеты и сервис',10]];
+const stack=$('#stack');
+$('#tasks').innerHTML=CH.map(([t,i],k)=>`<button class="task" type="button" role="listitem" data-open="${i}" data-reveal style="--i:${k}"><span class="tn">${String(k+1).padStart(2,'0')}</span><span class="tx"><span class="tk">${t}</span><span class="tf">${TYPES[i].n} · ${TYPES[i].t}</span></span><span class="tp">${TYPES[i].p}</span><i class="ta" aria-hidden="true"></i></button>`).join('');
+const tks=$$('#tasks .task');
 TYPES.forEach((t,i)=>{
   const b=document.createElement('button');
   b.type='button';b.className='sf';b.setAttribute('role','listitem');b.dataset.i=i;
   b.setAttribute('aria-label',`${t.n}, ${t.p}. Открыть папку`);
-  b.innerHTML=`<img class="sf-back" src="assets/folder.png" alt=""><span class="sf-sheet"><b>${t.n}</b><span>${t.p} · ${t.t}</span></span><span class="sf-front"><img src="assets/folder.png" alt=""><span class="sf-num">${String(i+1).padStart(2,'0')}</span><span class="sf-name">${t.sh}</span></span>`;
+  b.innerHTML=`<img class="sf-back" src="assets/folder.png" alt=""><span class="sf-tab"><em>${String(i+1).padStart(2,'0')}</em>${t.sh}</span><span class="sf-sheet"><b>${t.n}</b><span>${t.p} · ${t.t}</span></span><span class="sf-front"><img src="assets/folder.png" alt=""><span class="sf-info"><small>Формат ${String(i+1).padStart(2,'0')} / ${TYPES.length}</small><b>${t.n}</b><span><em>${t.p}</em> · ${t.t}</span><span class="sf-go">Открыть папку →</span></span></span>`;
   stack.appendChild(b);
 });
 const sfs=$$('.sf',stack);
-let gridMode=false;
+let sel=0;
 function layoutStack(){
-  const W=stack.parentElement.clientWidth - parseFloat(getComputedStyle(stack.parentElement).paddingLeft)*2;
-  gridMode=root.clientWidth<760;
-  stack.classList.toggle('grid',gridMode);
-  $('.cap-n',cap).textContent=gridMode?'Нажмите на папку, чтобы открыть':'Наведите на папку';
-  if(gridMode){ stack.style.height='';stack.style.width=''; sfs.forEach(s=>{s.style.left='';s.style.zIndex='';}); return; }
-  const w=Math.min(W,1704), fw=w*.36, fh=fw/1.2854, shift=fw*.52, step=(w-fw-shift)/10;
-  stack.style.width=w+'px'; stack.style.height=(fh+fh*.08)+'px';
-  stack.style.setProperty('--fw',fw+'px'); stack.style.setProperty('--shift',shift+'px');
-  sfs.forEach((s,i)=>{s.style.left=(i*step)+'px';s.style.zIndex=i+1;});
+  const w=stack.clientWidth; if(!w) return;
+  const n=sfs.length, fh=w/1.2854, sh=fh*.5, H=Math.max($('#tasks').offsetHeight, fh+sh+(n-1)*26);
+  const step=(H-fh-sh)/(n-1);
+  stack.style.height=H+'px';
+  stack.style.setProperty('--sh',sh+'px'); stack.style.setProperty('--step',step+'px');
+  sfs.forEach((s,i)=>{s.style.top=(i*step)+'px';s.style.zIndex=i+1;});
 }
-layoutStack(); watch(stack);
-stack.addEventListener('reveal',()=>{ sfs.forEach((s,i)=>s.style.transitionDelay=`${i*55}ms`); setTimeout(()=>sfs.forEach(s=>s.style.transitionDelay=''),1400); });
-function hoverStack(i){
-  if(gridMode) return;
-  stack.classList.toggle('hov',i!==null);
-  sfs.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('after',i!==null&&j>i);});
-  const t=TYPES[i];
-  $('.cap-n',cap).textContent=t?t.n:'Наведите на папку';
-  $('.cap-m',cap).innerHTML=t?`<b>${t.p}</b> · ${t.t} · нажмите, чтобы открыть`:'';
+function setSel(i){
+  sel=i;
+  sfs.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('after',j>i);s.classList.toggle('before',j<i);});
+  tks.forEach(t=>t.classList.toggle('on',+t.dataset.open===i));
 }
+layoutStack(); setSel(0); watch(stack); addEventListener('resize',layoutStack);
 sfs.forEach((s,i)=>{
-  s.addEventListener('mouseenter',()=>hoverStack(i));
-  s.addEventListener('focus',()=>hoverStack(i));
-  s.addEventListener('click',()=>openType(i,s));
+  s.addEventListener('mouseenter',()=>setSel(i));
+  s.addEventListener('focus',()=>setSel(i));
+  s.addEventListener('click',()=>{ if(sel!==i){setSel(i);if(matchMedia('(hover:none)').matches)return;} openType(i,s); });
 });
-stack.addEventListener('mouseleave',()=>hoverStack(null));
+tks.forEach(b=>{watch(b);const i=+b.dataset.open;
+  b.addEventListener('mouseenter',()=>setSel(i));
+  b.addEventListener('focus',()=>setSel(i));
+  b.addEventListener('click',()=>openType(i,b));});
+const shown=el=>el&&el.offsetParent!==null;
 
 /* ---------- открытая папка (форматы и частые вопросы) ---------- */
 const ov=$('#ov'), ovBack=$('.ov-back',ov), ovFW=$('.ov-front-wrap',ov), ovFold=$('#ovfold'), panel=$('#ovpanel');
@@ -301,7 +301,7 @@ async function closeOv(){
   await wait(380); ov.classList.remove('flap');
   await wait(300);
   const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
-  const target=(lastFocus&&inView(lastFocus))?lastFocus:(mode==='type'?sfs[cur]:lastFocus);
+  const target=(lastFocus&&inView(lastFocus))?lastFocus:(mode==='type'?(shown(sfs[cur])?sfs[cur]:tks[cur]):lastFocus);
   $$('.sf,.task,.pl-row,#faqf').forEach(x=>x.style.visibility='');
   target.style.visibility='hidden';
   setFold(foldFrom(target),reduce?0:600); ov.classList.remove('open');
@@ -315,7 +315,7 @@ async function step(d){
   panel.style.transition=reduce?'none':'transform .35s cubic-bezier(.7,0,.84,0), opacity .3s';
   panel.style.transform=panelFromFold(); panel.style.opacity=0;
   await wait(320); ov.classList.remove('flap');
-  lastFocus.style.visibility=''; cur=n; lastFocus=sfs[cur];
+  lastFocus.style.visibility=''; cur=n; setSel(n); lastFocus=shown(sfs[cur])?sfs[cur]:tks[cur];
   fill(n); await wait(220); ov.classList.add('flap'); await wait(200);
   panel.style.transition=reduce?'none':'transform .75s cubic-bezier(.16,1,.3,1), opacity .3s';
   panel.style.opacity=1; panel.style.transform='none';
@@ -332,10 +332,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){ const f=$$('button,a[href],input,summary',ov).filter(x=>x.offsetParent); const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();} }
 });
 
-/* ================= «Какая у вас задача?» и список цен ================= */
-const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Описать компанию и несколько услуг',2],['Показать компанию, кейсы и команду',3],['Подчеркнуть уровень бренда',4],['Показать ассортимент и принимать заявки',5],['Принимать онлайн-запись и бронирования',6],['Продавать онлайн с оплатой и доставкой',7],['Связать магазин с 1С, складом и CRM',8],['Обновить устаревший сайт',9],['Дать клиентам личные кабинеты и сервис',10]];
-$('#tasks').innerHTML=CH.map(([t,i],k)=>`<button class="task" type="button" data-open="${i}" data-reveal style="--i:${k}"><span class="tk">${t}</span><span class="tf">${TYPES[i].n}<img src="assets/folder-small.png" alt=""></span></button>`).join('');
-$$('#tasks .task').forEach(b=>{watch(b);b.addEventListener('click',()=>openType(+b.dataset.open,b));});
+/* ================= Список цен ================= */
 const plist=$('#plist'), plT=$('#plToggle');
 plist.innerHTML=TYPES.map((t,i)=>`<button class="pl-row" type="button" data-open="${i}"><span class="pl-n">${String(i+1).padStart(2,'0')}</span><span class="pl-nm">${t.n}<small>${t.t}</small></span><span class="pl-t">${t.t}</span><span class="pl-p">${t.p}</span></button>`).join('');
 $$('.pl-row',plist).forEach(b=>b.addEventListener('click',()=>openType(+b.dataset.open,b)));
