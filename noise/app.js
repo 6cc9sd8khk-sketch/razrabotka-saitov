@@ -217,7 +217,7 @@ function fill(i){
   $('#ov-rows').innerHTML=[['Для кого',t.who],['Внутри',t.in],['Срок',t.t]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+`<div><dt>Стоимость</dt><dd class="p">${t.p}</dd></div>`;
   $('#ov-faq').innerHTML='';
   $('#ov-note').textContent=t.note;
-  $('#ov-cta').textContent='Обсудить этот формат';
+  btnText($('#ov-cta'),'Обсудить этот формат');
   $('#ov-mock').innerHTML=mock(t.mk);
   $('#ovflabel').textContent=t.sh;
   $('#ovidx').textContent=`${String(i+1).padStart(2,'0')} / ${TYPES.length}`;
@@ -228,7 +228,7 @@ function fillFaq(){
   $('#ov-t').textContent='Ответы на главные вопросы';
   $('#ov-lead').textContent='Не нашли свой вопрос — напишите, отвечу в течение дня.';
   $('#ov-rows').innerHTML=''; $('#ov-mock').innerHTML=''; $('#ov-note').textContent='';
-  $('#ov-cta').textContent='Задать свой вопрос';
+  btnText($('#ov-cta'),'Задать свой вопрос');
   $('#ovflabel').textContent='Вопросы';
   $('#ov-faq').innerHTML=FAQ.map(([q,a],k)=>`<details class="fq"${k===0?' open':''}><summary><span>${q}</span><i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
   // открыт только один вопрос
@@ -360,4 +360,21 @@ cnt.closest('.stat').addEventListener('reveal',()=>{ if(reduce) return; const en
 
 /* ---------- прочие появления ---------- */
 $$('[data-reveal]').forEach(el=>{ if(!el.classList.contains('in')) watch(el); });
+
+/* ================= КНОПКИ: перекат текста, заливка от курсора, магнит ================= */
+function btnText(b,t){
+  const arr=b.classList.contains('btn-pri')?'<svg class="bt-arr" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7 H12 M8 3 L12 7 L8 11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>':'';
+  b.innerHTML=`<span class="bt"><span data-t="${t}">${t}</span></span>${arr}`;
+}
+$$('.btn').forEach(b=>{
+  if(!b.children.length) btnText(b,b.textContent.trim());
+  const pos=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px');return r;};
+  b.addEventListener('pointerenter',pos);
+  b.addEventListener('pointerdown',pos);
+  b.addEventListener('pointerleave',e=>{pos(e);b.style.setProperty('--tx','0px');b.style.setProperty('--ty','0px');});
+  if(matchMedia('(hover:hover)').matches && !reduce) b.addEventListener('pointermove',e=>{
+    const r=pos(e), dx=(e.clientX-r.left-r.width/2)/r.width, dy=(e.clientY-r.top-r.height/2)/r.height;
+    b.style.setProperty('--tx',(dx*10).toFixed(1)+'px'); b.style.setProperty('--ty',(dy*8).toFixed(1)+'px');
+  });
+});
 }

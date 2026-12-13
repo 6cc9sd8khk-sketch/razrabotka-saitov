@@ -527,3 +527,49 @@ main{position:relative;overflow:clip}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   [data-reveal],.why .why-h span,.why-p{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* ================= КНОПКИ: состояния ================= */
+@property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
+.btn{position:relative;isolation:isolate;overflow:hidden;--mx:50%;--my:50%;--tx:0px;--ty:0px;
+  transform:translate(var(--tx),var(--ty));
+  transition:transform .35s var(--ease),box-shadow .4s var(--ease),background .3s,color .3s,border-color .3s}
+.btn::before{content:"";position:absolute;z-index:-1;left:var(--mx);top:var(--my);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);transition:width .5s var(--ease),height .5s var(--ease);pointer-events:none}
+/* перекат текста */
+.bt{display:inline-block;overflow:hidden;height:1.3em;line-height:1.3em;vertical-align:middle}
+.bt>span{display:block;transition:transform .45s var(--ease)}
+.bt>span::after{content:attr(data-t);display:block}
+.btn:hover .bt>span,.btn:focus-visible .bt>span{transform:translateY(-50%)}
+.bt-arr{position:absolute;right:17px;top:50%;margin-top:-7px;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .45s var(--ease)}
+.btn-pri .bt{transition:transform .45s var(--ease)}
+.btn-pri:hover .bt,.btn-pri:focus-visible .bt{transform:translateX(-13px)}
+.btn:hover .bt-arr,.btn:focus-visible .bt-arr{opacity:1;transform:none}
+/* светлая: голубая заливка растекается от курсора + свечение */
+.btn-pri{background:var(--gray-50);color:#000}
+.btn-pri::before{background:radial-gradient(circle,#CDEBFD 0%,var(--accent-hover) 60%,var(--accent) 100%)}
+.btn-pri:hover{background:var(--gray-50);box-shadow:0 0 0 1px rgba(130,196,237,.5),0 10px 40px -6px rgba(130,196,237,.55)}
+.btn-pri:hover::before,.btn-pri:focus-visible::before{width:640px;height:640px}
+/* блик, пробегающий раз в несколько секунд */
+.btn-pri::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);transform:translateX(-120%);animation:btnSheen 5.5s var(--ease) 2s infinite;pointer-events:none}
+.btn-pri:hover::after{animation:none;opacity:0}
+@keyframes btnSheen{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* тёмная: бегущая по контуру голубая искра + прожектор за курсором */
+.btn-ghost{border-color:rgba(255,255,255,.22)}
+.btn-ghost::before{background:radial-gradient(circle,rgba(130,196,237,.32),rgba(130,196,237,0) 70%)}
+.btn-ghost:hover::before,.btn-ghost:focus-visible::before{width:220px;height:220px}
+.btn-ghost::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ba),transparent 0 70%,rgba(130,196,237,.0) 72%,#A0D8FB 88%,#fff 92%,transparent 95%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.btn-ghost:hover{border-color:rgba(130,196,237,.35);background:rgba(130,196,237,.06);box-shadow:0 8px 34px -8px rgba(130,196,237,.4)}
+.btn-ghost:hover::after,.btn-ghost:focus-visible::after{opacity:1;animation:btnOrbit 2.4s linear infinite}
+@keyframes btnOrbit{to{--ba:360deg}}
+/* нажатие */
+.btn:active{transform:translate(var(--tx),var(--ty)) scale(.95);transition-duration:.12s}
+.btn-pri:active{box-shadow:0 0 0 4px rgba(130,196,237,.25)}
+.btn-ghost:active{background:rgba(130,196,237,.14)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px #000,0 0 0 4px var(--accent)}
+/* телефон: ховера нет — короткая вспышка при тапе */
+@media (hover:none){
+  .btn:active::before{width:640px;height:640px;transition-duration:.25s}
+  .btn-ghost:active::before{width:220px;height:220px}
+  .btn-ghost::after{opacity:.55;animation:btnOrbit 4s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none!important}.btn{transform:none!important}}
