@@ -4,6 +4,12 @@
 // Чтобы добавить работу — положите картинки в works/<id>/ и добавьте объект в список.
 const BASE=document.currentScript.src;const IMG=new URL('./',BASE).href;
 const P = [
+  {id:'katz',name:'Katz Wallet',title:'Katz Wallet — XRP-кошелёк: сайт и приложение',cat:'plat',fmt:'Сайт + приложение',st:'live',
+   url:'katzwallet.com',href:'https://katzwallet.com',
+   lead:'Некастодиальный кошелёк для экосистемы XRPL: обмен токенов, аналитика «умных денег», NFT и обучение в одном приложении для iOS и Android. Сайт рассказывает о продукте на 20 языках и ведёт в App Store и Google Play.',
+   area:'Финтех / крипто',
+   d:['Первый экран','Почему Katz Wallet','Возможности','Аналитика Smart Money','Все токены XRPL','Приложение: кошелёк, рынки, токены','Приложение: безопасность, обучение, комиссии'],m:['Первый экран','Возможности','Smart Money'],
+   did:['Мобильное приложение для iOS и Android','Обмен, DEX и рыночная аналитика внутри кошелька','Лендинг на 20 языках со ссылками на сторы','Тёмный интерфейс в едином стиле сайта и приложения']},
   {id:'scarecrow',name:'SCARECROW',title:'SCARECROW — магазин одежды в Telegram',cat:'shop',fmt:'Магазин + Telegram',st:'live',
    url:'scarecrowshop.netlify.app',href:'https://scarecrowshop.netlify.app',
    lead:'Магазин винтажной и брендовой одежды, который открывается прямо внутри Telegram. Покупатель листает каталог, кладёт вещи в корзину и оформляет заказ, не выходя из мессенджера.',
