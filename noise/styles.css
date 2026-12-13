@@ -25,11 +25,11 @@ main{position:relative;overflow:clip}
 .wrap{max-width:1920px;margin:0 auto;padding:0 var(--m);position:relative;z-index:1}
 
 /* ---------- общие ---------- */
-.h2{font-size:clamp(32px,2.5vw,48px);line-height:1.1;font-weight:300;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.h2{font-size:clamp(36px,3.3vw,64px);line-height:1.1;font-weight:300;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
 .h2.center{text-align:center}
 .sec{position:relative;padding:clamp(64px,6vw,120px) 0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px;flex-wrap:wrap;margin-bottom:clamp(40px,4.2vw,80px)}
-.sh-d{max-width:460px;font-size:16px;line-height:26px;color:var(--text-2)}
+.sh-d{max-width:540px;font-size:clamp(18px,1.25vw,23px);line-height:1.5;color:var(--text-2)}
 .deco-lq{position:absolute;pointer-events:none;z-index:0;filter:brightness(.8)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:999px;font:400 15px/1 'Montserrat',Arial,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s,border-color .2s}
 .btn-pri{background:var(--gray-50);color:#000}
@@ -532,15 +532,13 @@ main{position:relative;overflow:clip}
 @property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
 .btn{position:relative;isolation:isolate;overflow:hidden;--mx:50%;--my:50%;--tx:0px;--ty:0px;
   transform:translate(var(--tx),var(--ty));
-  transition:transform .35s var(--ease),box-shadow .4s var(--ease),background .3s,color .3s,border-color .3s}
-.btn::before{content:"";position:absolute;z-index:-1;left:var(--mx);top:var(--my);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);transition:width .5s var(--ease),height .5s var(--ease);pointer-events:none}
+  transition:transform .5s var(--ease),box-shadow .6s ease,background .5s ease,color .4s ease,border-color .5s ease}
+.btn::before{content:"";position:absolute;z-index:-1;left:var(--mx);top:var(--my);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);transition:width .8s cubic-bezier(.22,1,.36,1),height .8s cubic-bezier(.22,1,.36,1),opacity .5s;pointer-events:none}
 /* перекат текста */
 .bt{display:inline-block;overflow:hidden;height:1.3em;line-height:1.3em;vertical-align:middle}
 .bt>span{display:block;transition:transform .45s var(--ease)}
-.bt>span::after{content:attr(data-t);display:block}
-.btn:hover .bt>span,.btn:focus-visible .bt>span{transform:translateY(-50%)}
-.bt-arr{position:absolute;right:17px;top:50%;margin-top:-7px;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .45s var(--ease)}
-.btn-pri .bt{transition:transform .45s var(--ease)}
+.bt-arr{position:absolute;right:17px;top:50%;margin-top:-7px;opacity:0;transform:translateX(-10px);transition:opacity .5s ease,transform .6s var(--ease)}
+.btn-pri .bt{transition:transform .6s var(--ease)}
 .btn-pri:hover .bt,.btn-pri:focus-visible .bt{transform:translateX(-13px)}
 .btn:hover .bt-arr,.btn:focus-visible .bt-arr{opacity:1;transform:none}
 /* светлая: голубая заливка растекается от курсора + свечение */
@@ -549,7 +547,7 @@ main{position:relative;overflow:clip}
 .btn-pri:hover{background:var(--gray-50);box-shadow:0 0 0 1px rgba(130,196,237,.5),0 10px 40px -6px rgba(130,196,237,.55)}
 .btn-pri:hover::before,.btn-pri:focus-visible::before{width:640px;height:640px}
 /* блик, пробегающий раз в несколько секунд */
-.btn-pri::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);transform:translateX(-120%);animation:btnSheen 5.5s var(--ease) 2s infinite;pointer-events:none}
+.btn-pri::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);transform:translateX(-120%);animation:btnSheen 7s ease-in-out 2s infinite;pointer-events:none}
 .btn-pri:hover::after{animation:none;opacity:0}
 @keyframes btnSheen{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 /* тёмная: бегущая по контуру голубая искра + прожектор за курсором */
@@ -559,10 +557,10 @@ main{position:relative;overflow:clip}
 .btn-ghost::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ba),transparent 0 70%,rgba(130,196,237,.0) 72%,#A0D8FB 88%,#fff 92%,transparent 95%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
 .btn-ghost:hover{border-color:rgba(130,196,237,.35);background:rgba(130,196,237,.06);box-shadow:0 8px 34px -8px rgba(130,196,237,.4)}
-.btn-ghost:hover::after,.btn-ghost:focus-visible::after{opacity:1;animation:btnOrbit 2.4s linear infinite}
+.btn-ghost:hover::after,.btn-ghost:focus-visible::after{opacity:1;animation:btnOrbit 4s linear infinite}
 @keyframes btnOrbit{to{--ba:360deg}}
 /* нажатие */
-.btn:active{transform:translate(var(--tx),var(--ty)) scale(.95);transition-duration:.12s}
+.btn:active{transform:scale(.98);transition-duration:.2s}
 .btn-pri:active{box-shadow:0 0 0 4px rgba(130,196,237,.25)}
 .btn-ghost:active{background:rgba(130,196,237,.14)}
 .btn:focus-visible{outline:none;box-shadow:0 0 0 2px #000,0 0 0 4px var(--accent)}
