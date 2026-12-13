@@ -49,7 +49,9 @@ main{position:relative;overflow:clip}
 .lq{position:absolute;max-width:none}
 
 /* ---------- 1. главный экран ---------- */
-.hero{position:relative;z-index:1;height:max(min(calc(1098px * var(--hs)),100svh),600px);overflow:hidden;background:#000;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero{position:relative;z-index:1;height:max(min(calc(1098px * var(--hs)),100svh),600px);overflow-x:clip;overflow-y:visible}
+.hero-bg{position:absolute;inset:0;overflow:hidden;background:#000;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.cv-fl{pointer-events:none;z-index:2}
 .hero-mfl{display:none}
 .cv{position:absolute;top:calc((100% - 1098px * var(--hs)) / 2);left:50%;width:1920px;height:1098px;transform-origin:0 0;transform:scale(var(--hs)) translateX(-50%)}
 .abs{position:absolute;max-width:none}
