@@ -103,8 +103,16 @@ fdList.forEach(fd=>{
 });
 document.addEventListener('pointerdown',e=>{ if(desktopFd() && !e.target.closest('.fd')) fdList.forEach(f=>setFd(f,false)); });
 /* телефон: папки — вкладки, одна всегда открыта */
-function tabsMode(){ if(!desktopFd()){ fds.classList.remove('hinting'); if(!fdList.some(f=>f.classList.contains('on'))) openFd(fdList[0],true); } }
-tabsMode(); addEventListener('resize',tabsMode);
+let introDone=false;
+function tabsMode(){ if(!desktopFd()){ fds.classList.remove('hinting'); if(introDone && !fdList.some(f=>f.classList.contains('on'))) openFd(fdList[0],true); } }
+/* один раз при докрутке: папки по очереди подпрыгивают, затем открывается первая */
+fds.addEventListener('reveal',async()=>{
+  if(desktopFd()||reduce){ introDone=true; tabsMode(); return; }
+  fds.classList.add('intro');
+  await wait(800); fds.classList.remove('intro');
+  introDone=true; if(!fdList.some(f=>f.classList.contains('on'))) openFd(fdList[0],true);
+});
+watch(fds); addEventListener('resize',tabsMode);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && desktopFd()) fdList.forEach(f=>setFd(f,false)); });
 /* форма заявки: статического бэкенда нет — собираем текст, копируем и открываем Telegram */
 $('#lead').addEventListener('submit',async e=>{
@@ -182,48 +190,9 @@ function startPulses(){
   pulseRAF=requestAnimationFrame(tick);
 }
 layoutFlow();
-let rT; addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{layoutFlow();layoutStack();},120)});
-document.fonts&&document.fonts.ready.then(()=>{layoutFlow();layoutStack();});
+let rT; addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{layoutFlow();},120)});
+document.fonts&&document.fonts.ready.then(()=>layoutFlow());
 flow.addEventListener('reveal',()=>setTimeout(drawFlow,200)); watch(flow);
-
-/* ================= 4. СТОПКА ПАПОК ================= */
-const stack=$('#stack'), cap=$('#stackcap');
-TYPES.forEach((t,i)=>{
-  const b=document.createElement('button');
-  b.type='button';b.className='sf';b.setAttribute('role','listitem');b.dataset.i=i;
-  b.setAttribute('aria-label',`${t.n}, ${t.p}. Открыть папку`);
-  b.innerHTML=`<img class="sf-back" src="assets/folder.png" alt=""><span class="sf-sheet"><b>${t.n}</b><span>${t.p} · ${t.t}</span></span><span class="sf-front"><img src="assets/folder.png" alt=""><span class="sf-num">${String(i+1).padStart(2,'0')}</span><span class="sf-name">${t.sh}</span></span>`;
-  stack.appendChild(b);
-});
-const sfs=$$('.sf',stack);
-let gridMode=false;
-function layoutStack(){
-  const W=stack.parentElement.clientWidth - parseFloat(getComputedStyle(stack.parentElement).paddingLeft)*2;
-  gridMode=root.clientWidth<760;
-  stack.classList.toggle('grid',gridMode);
-  $('.cap-n',cap).textContent=gridMode?'Нажмите на папку, чтобы открыть':'Наведите на папку';
-  if(gridMode){ stack.style.height='';stack.style.width=''; sfs.forEach(s=>{s.style.left='';s.style.zIndex='';}); return; }
-  const w=Math.min(W,1704), fw=w*.36, fh=fw/1.2854, shift=fw*.52, step=(w-fw-shift)/10;
-  stack.style.width=w+'px'; stack.style.height=(fh+fh*.08)+'px';
-  stack.style.setProperty('--fw',fw+'px'); stack.style.setProperty('--shift',shift+'px');
-  sfs.forEach((s,i)=>{s.style.left=(i*step)+'px';s.style.zIndex=i+1;});
-}
-layoutStack(); watch(stack);
-stack.addEventListener('reveal',()=>{ sfs.forEach((s,i)=>s.style.transitionDelay=`${i*55}ms`); setTimeout(()=>sfs.forEach(s=>s.style.transitionDelay=''),1400); });
-function hoverStack(i){
-  if(gridMode) return;
-  stack.classList.toggle('hov',i!==null);
-  sfs.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('after',i!==null&&j>i);});
-  const t=TYPES[i];
-  $('.cap-n',cap).textContent=t?t.n:'Наведите на папку';
-  $('.cap-m',cap).innerHTML=t?`<b>${t.p}</b> · ${t.t} · нажмите, чтобы открыть`:'';
-}
-sfs.forEach((s,i)=>{
-  s.addEventListener('mouseenter',()=>hoverStack(i));
-  s.addEventListener('focus',()=>hoverStack(i));
-  s.addEventListener('click',()=>openType(i,s));
-});
-stack.addEventListener('mouseleave',()=>hoverStack(null));
 
 /* ---------- открытая папка (форматы и частые вопросы) ---------- */
 const ov=$('#ov'), ovBack=$('.ov-back',ov), ovFW=$('.ov-front-wrap',ov), ovFold=$('#ovfold'), panel=$('#ovpanel');
@@ -284,44 +253,46 @@ async function openOv(el,fillFn){
   setFold(foldFrom(el),0); el.style.visibility='hidden';
   ov.offsetWidth;
   ov.classList.add('open');
-  setFold('none',reduce?0:650);
-  await wait(420); ov.classList.add('flap');
-  await wait(260);
+  setFold('none',reduce?0:330);
+  await wait(210); ov.classList.add('flap');
+  await wait(120);
   panel.style.transform=panelFromFold(); panel.offsetWidth;
-  panel.style.transition=reduce?'none':'transform .85s cubic-bezier(.16,1,.3,1), opacity .35s ease';
+  panel.style.transition=reduce?'none':'transform .42s cubic-bezier(.16,1,.3,1), opacity .18s ease';
   panel.style.opacity=1; panel.style.transform='none';
-  await wait(500); busy=false; $('.ov-x',ov).focus({preventScroll:true});
+  await wait(250); busy=false; $('.ov-x',ov).focus({preventScroll:true});
 }
 const openType=(i,el)=>{ cur=i; return openOv(el,()=>fill(i)); };
 const openFaq=el=>openOv(el,fillFaq);
 async function closeOv(){
   if(busy||ov.hidden) return; busy=true;
-  panel.style.transition=reduce?'none':'transform .5s cubic-bezier(.7,0,.84,0), opacity .45s ease .1s';
+  panel.style.transition=reduce?'none':'transform .25s cubic-bezier(.7,0,.84,0), opacity .22s ease .05s';
   panel.style.transform=panelFromFold(); panel.style.opacity=0;
-  await wait(380); ov.classList.remove('flap');
-  await wait(300);
+  await wait(190); ov.classList.remove('flap');
+  await wait(150);
   const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
-  const target=(lastFocus&&inView(lastFocus))?lastFocus:(mode==='type'?sfs[cur]:lastFocus);
-  $$('.sf,.task,.pl-row,#faqf').forEach(x=>x.style.visibility='');
+  const target=(lastFocus&&inView(lastFocus))?lastFocus:lastFocus;
+  $$('.task,.pl-row,#faqf').forEach(x=>x.style.visibility='');
   target.style.visibility='hidden';
-  setFold(foldFrom(target),reduce?0:600); ov.classList.remove('open');
-  await wait(560);
+  setFold(foldFrom(target),reduce?0:300); ov.classList.remove('open');
+  await wait(280);
   target.style.visibility=''; ov.hidden=true; document.body.style.overflow=''; busy=false;
   lastFocus.focus({preventScroll:true}); updateFab();
 }
 async function step(d){
   if(busy||mode!=='type') return; busy=true;
   const n=(cur+d+TYPES.length)%TYPES.length;
-  panel.style.transition=reduce?'none':'transform .35s cubic-bezier(.7,0,.84,0), opacity .3s';
+  panel.style.transition=reduce?'none':'transform .18s cubic-bezier(.7,0,.84,0), opacity .15s';
   panel.style.transform=panelFromFold(); panel.style.opacity=0;
-  await wait(320); ov.classList.remove('flap');
-  lastFocus.style.visibility=''; cur=n; lastFocus=sfs[cur];
-  fill(n); await wait(220); ov.classList.add('flap'); await wait(200);
-  panel.style.transition=reduce?'none':'transform .75s cubic-bezier(.16,1,.3,1), opacity .3s';
+  await wait(160); ov.classList.remove('flap');
+  lastFocus.style.visibility=''; cur=n; lastFocus=$(`.task[data-open="${n}"]`)||lastFocus;
+  fill(n); await wait(110); ov.classList.add('flap'); await wait(100);
+  panel.style.transition=reduce?'none':'transform .38s cubic-bezier(.16,1,.3,1), opacity .15s';
   panel.style.opacity=1; panel.style.transform='none';
-  await wait(420); busy=false;
+  await wait(210); busy=false;
 }
 $$('[data-close]',ov).forEach(b=>b.addEventListener('click',closeOv));
+/* тап мимо панели — закрыть */
+$('#ovstage').addEventListener('click',e=>{ if(!e.target.closest('.ov-panel,.ov-ctrl,.ov-x')) closeOv(); });
 $('#ovprev').addEventListener('click',()=>step(-1));
 $('#ovnext').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{
