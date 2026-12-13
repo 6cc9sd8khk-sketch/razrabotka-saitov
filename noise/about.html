@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О нас — noise</title>
+<meta name="description" content="noise — студия веб-разработки. Два года делаем сайты для бизнеса: красивые, удобные и продающие.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&display=swap">
+<link rel="stylesheet" href="styles.css?v=13">
+<style>
+/* ---------- страница «О нас» ---------- */
+.ab-top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,1.6vw,28px) var(--m)}
+.ab-logo{font-size:clamp(26px,2vw,34px);font-weight:300;letter-spacing:-.03em;text-decoration:none;color:#fff}
+.ab-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:clamp(140px,14vw,240px) 0 clamp(64px,6vw,120px);overflow:hidden}
+.ab-hero .lq{position:absolute;pointer-events:none;filter:brightness(.8)}
+.ab-hero .glow{position:absolute;pointer-events:none;opacity:.6}
+.ab-eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:clamp(20px,2vw,36px)}
+.ab-h1{font-size:clamp(44px,6.4vw,124px);line-height:.98;font-weight:200;letter-spacing:-.035em;color:#fff;max-width:15ch;text-wrap:balance}
+.ab-lead{max-width:640px;margin-top:clamp(24px,2.4vw,44px);font-size:clamp(18px,1.3vw,24px);line-height:1.55;color:var(--text-2)}
+
+.ab-who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,120px);align-items:start}
+.ab-who .txt p{font-size:clamp(17px,1.15vw,21px);line-height:1.65;color:var(--text-2)}
+.ab-who .txt p+p{margin-top:1.1em}
+.ab-who .txt b{color:#fff;font-weight:400}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,24px);margin-top:clamp(40px,4vw,72px)}
+.team .tile{min-height:0}
+.team .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.team h3{margin:20px 0 8px}
+
+.svc{border-top:1px solid rgba(255,255,255,.12)}
+.svc li{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:baseline;padding:clamp(22px,2vw,34px) 0;border-bottom:1px solid rgba(255,255,255,.12);transition:padding .5s var(--ease)}
+.svc li:hover{padding-left:12px}
+.svc .n{font-size:12px;letter-spacing:.2em;color:var(--gray-500)}
+.svc h3{font-size:clamp(22px,1.9vw,36px);font-weight:300;color:#fff}
+.svc p{font-size:16px;line-height:1.6;color:var(--text-2)}
+.svc-note{margin-top:clamp(24px,2.4vw,40px);font-size:clamp(18px,1.3vw,24px);color:#fff;font-weight:300}
+
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,24px)}
+.prin .tile{min-height:clamp(260px,18vw,340px)}
+.prin .big{font-size:clamp(40px,3.6vw,68px);font-weight:200;letter-spacing:-.03em;color:#fff;line-height:1;margin-bottom:auto}
+.prin .tile p{font-size:16px;line-height:1.6;margin-top:28px}
+
+.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.steps.six .st-pt{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px rgba(130,196,237,.6)}
+.steps.six .st-n{color:var(--accent)}
+.steps.six .steps-line i{transform:none}
+
+.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats.four .stat-v{font-size:clamp(52px,4.6vw,92px)}
+
+.ab-back{display:inline-flex;margin-top:clamp(20px,2vw,32px);font-size:14px;color:var(--text-3);text-decoration:none;letter-spacing:.04em}
+.ab-back:hover{color:#fff}
+
+@media (max-width:1100px){
+  .ab-who{grid-template-columns:1fr}
+  .team,.prin{grid-template-columns:1fr}
+  .steps.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc li{grid-template-columns:48px minmax(0,1fr)}
+  .svc li p{grid-column:2}
+}
+@media (max-width:560px){
+  .stats.four{grid-template-columns:1fr}
+  .steps.six{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="ab-top">
+  <a class="ab-logo" href="index.html">noise</a>
+  <a class="btn btn-ghost" href="index.html">← На главную</a>
+</header>
+
+<main>
+
+<!-- 1. ГЕРОЙ -->
+<section class="ab-hero" aria-labelledby="ab-h">
+  <img class="glow" src="assets/glow.svg" alt="" aria-hidden="true" style="right:-40%;top:-60%;width:110%">
+  <img class="lq" src="assets/liquid.png" alt="" aria-hidden="true" style="right:-8%;top:-18%;width:46%;transform:rotate(146deg);opacity:.22">
+  <img class="lq" src="assets/liquid.png" alt="" aria-hidden="true" style="left:-14%;bottom:-40%;width:42%;transform:rotate(30deg);opacity:.1">
+  <div class="wrap">
+    <p class="ab-eyebrow" data-reveal>О нас</p>
+    <h1 class="ab-h1" id="ab-h" data-reveal>Делаем сайты, которые хочется листать — и&nbsp;после которых покупают</h1>
+    <p class="ab-lead" data-reveal>noise — студия веб-разработки. Два года создаём сайты для бизнеса: от лендинга за неделю до сложных сервисов с личными кабинетами, оплатой и интеграциями.</p>
+  </div>
+</section>
+
+<!-- 2. КТО МЫ -->
+<section class="sec" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="ab-who">
+      <h2 class="h2" id="who-h" data-reveal>Кто мы</h2>
+      <div class="txt" data-reveal>
+        <p>Нас <b>8 человек</b>, и каждый отвечает за своё. Ядро студии — два разработчика. Один делает то, что вы видите на экране: дизайн, анимацию, вёрстку. Второй — то, что работает внутри: серверы, базы данных, оплату, интеграции с CRM и 1С.</p>
+        <p>Вокруг ядра — команда по маркетингу, текстам и продвижению. Она следит, чтобы сайт не просто красиво висел в интернете, а приводил клиентов.</p>
+        <p>Мы не фриланс-биржа и не конвейер шаблонов. Над каждым проектом работает одна команда — от первого созвона до запуска. Вы всегда знаете, кто делает ваш сайт и к кому идти с вопросом.</p>
+      </div>
+    </div>
+    <div class="team">
+      <article class="tile" data-reveal style="--i:0"><span class="role">Дизайн и фронтенд</span><h3>То, что видно</h3><p>Дизайн, анимации, вёрстка под любые экраны. Отвечает за первое впечатление.</p></article>
+      <article class="tile" data-reveal style="--i:1"><span class="role">Бэкенд</span><h3>То, что работает</h3><p>Серверы, базы данных, оплата, личные кабинеты, интеграции с CRM и 1С.</p></article>
+      <article class="tile" data-reveal style="--i:2"><span class="role">Маркетинг</span><h3>То, что продаёт</h3><p>Тексты, структура, продвижение. Чтобы сайт приводил заявки, а не просто существовал.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ЧТО ДЕЛАЕМ -->
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sh" data-reveal><h2 class="h2" id="svc-h">Что мы делаем</h2><p class="sh-d">Сайты любой сложности: если задачу можно решить в браузере, мы её решим.</p></div>
+    <ol class="svc">
+      <li data-reveal><span class="n">01</span><h3>Лендинги и визитки</h3><p>Быстрый старт для нового продукта, услуги или специалиста.</p></li>
+      <li data-reveal><span class="n">02</span><h3>Корпоративные сайты</h3><p>Многостраничные сайты с каталогом услуг, кейсами и формами заявок.</p></li>
+      <li data-reveal><span class="n">03</span><h3>Интернет-магазины</h3><p>Корзина, оплата, складские остатки, личный кабинет покупателя.</p></li>
+      <li data-reveal><span class="n">04</span><h3>Веб-сервисы и платформы</h3><p>Когда нужен не просто сайт, а работающий инструмент для бизнеса.</p></li>
+      <li data-reveal><span class="n">05</span><h3>Редизайн</h3><p>Превращаем устаревший сайт в современный, не теряя позиций в поиске.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. ПРИНЦИПЫ -->
+<section class="sec" id="principles" aria-labelledby="pr-h">
+  <img class="deco-lq" src="assets/liquid.png" alt="" aria-hidden="true" style="right:-18%;top:-10%;width:44%;transform:rotate(146deg);opacity:.08">
+  <div class="wrap">
+    <div class="sh" data-reveal><h2 class="h2" id="pr-h">Как мы думаем</h2><p class="sh-d">Три вещи, без которых сайт не выходит из студии.</p></div>
+    <div class="prin">
+      <article class="tile" data-reveal style="--i:0"><span class="big">Красиво</span><p>Сайт — первое впечатление о вашем бизнесе. Живые анимации, продуманная типографика, внимание к каждой детали. Конкуренты будут спрашивать, кто вам это сделал.</p></article>
+      <article class="tile" data-reveal style="--i:1"><span class="big">Продаёт</span><p>Красота без конверсии — просто картинка. Каждый блок отвечает на вопрос клиента и ведёт его к заявке. Структуру и тексты продумываем до того, как открыть редактор.</p></article>
+      <article class="tile" data-reveal style="--i:2"><span class="big">Удобно</span><p>Быстро грузится, одинаково хорошо работает на телефоне и компьютере. Цены и тексты вы меняете сами — без программиста.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. КАК ПРОХОДИТ РАБОТА -->
+<section class="sec" id="process" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="sh" data-reveal><h2 class="h2" id="proc-h">Как проходит работа</h2><p class="sh-d">Шесть шагов — от знакомства до поддержки после запуска.</p></div>
+    <div class="steps six" data-reveal>
+      <div class="steps-line"><i></i></div>
+      <div class="st"><span class="st-pt"></span><span class="st-n">01</span><h3>Знакомимся</h3><p>Разбираемся в бизнесе, клиентах и конкурентах.</p></div>
+      <div class="st"><span class="st-pt"></span><span class="st-n">02</span><h3>Проектируем</h3><p>Структура и прототип, согласуем с вами.</p></div>
+      <div class="st"><span class="st-pt"></span><span class="st-n">03</span><h3>Рисуем</h3><p>Показываем дизайн, вносим правки.</p></div>
+      <div class="st"><span class="st-pt"></span><span class="st-n">04</span><h3>Разрабатываем</h3><p>Вёрстка, программирование, оплата и CRM.</p></div>
+      <div class="st"><span class="st-pt"></span><span class="st-n">05</span><h3>Запускаем</h3><p>Тестируем, публикуем, обучаем команду.</p></div>
+      <div class="st"><span class="st-pt"></span><span class="st-n">06</span><h3>Не пропадаем</h3><p>Поддерживаем и развиваем сайт дальше.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ЦИФРЫ -->
+<section class="sec" id="numbers" aria-labelledby="num-h">
+  <div class="wrap">
+    <div class="sh" data-reveal><h2 class="h2" id="num-h">noise в цифрах</h2></div>
+    <div class="stats four">
+      <div class="stat" data-reveal><div class="stat-v">2</div><div class="stat-l">года</div><div class="stat-d">в веб-разработке</div></div>
+      <div class="stat" data-reveal><div class="stat-v">8</div><div class="stat-l">человек</div><div class="stat-d">в команде</div></div>
+      <div class="stat" data-reveal><div class="stat-v">20+</div><div class="stat-l">проектов</div><div class="stat-d">в портфолио</div></div>
+      <div class="stat" data-reveal><div class="stat-v">7</div><div class="stat-l">дней</div><div class="stat-d">минимум до запуска лендинга</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. КОНТАКТ -->
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="ct-art" aria-hidden="true">
+    <img class="ct-glow" src="assets/glow.svg" alt="">
+    <img class="ct-lq a" src="assets/liquid.png" alt="">
+    <img class="ct-lq b" src="assets/liquid.png" alt="">
+  </div>
+  <div class="wrap">
+    <h2 class="ct-h" id="ct-h" data-reveal>Расскажите<br>о задаче</h2>
+    <p class="ct-d" data-reveal>Напишите нам в Telegram — ответим в течение дня, зададим пару вопросов и назовём сроки и стоимость. Без обязательств.</p>
+    <div class="ct-a" data-reveal><a class="btn btn-pri btn-l" href="https://t.me/sscod2010fr">Обсудить проект</a><span class="ct-tg">@sscod2010fr · отвечаем в течение дня</span></div>
+    <a class="ab-back" href="index.html#works">Смотреть работы студии →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap"><span class="foot-w">noise</span><span>Разработка сайтов под ключ</span><span>© 2026</span></div></footer>
+
+<script>
+(()=>{const els=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e))})();
+</script>
+</body>
+</html>
