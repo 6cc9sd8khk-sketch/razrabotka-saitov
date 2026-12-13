@@ -56,7 +56,7 @@ const P = [
  P.forEach((p,i)=>p._i=i); P.sort((a,b)=>rk(a)-rk(b)||a._i-b._i);}
 const CATS=[['all','Все'],['land','Лендинги'],['card','Визитки'],['corp','Сайты компаний'],['shop','Магазины и каталоги'],['plat','Платформы'],['redes','Редизайн'],['cpt','Концепты']];
 const ST={live:['live','Сайт работает'],cpt:['cpt','Демо-проект'],off:['off','Сайт закрыт, есть скриншоты']};
-const FOLD=new URL('../assets/folder-sm.png',BASE).href;
+const FOLD=new URL('../assets/folder-sm.png?v=2',BASE).href;
 
 function label(p,f){if(!p.d||f==='t')return '';return f[0]==='m'?'Телефон · '+p.m[f.slice(1)-1]:p.d[f.slice(1)-1]}
 function codes(p){return p.d?[...p.d.map((_,i)=>'d'+(i+1)),...p.m.map((_,i)=>'m'+(i+1))]:['d1']}
@@ -107,7 +107,7 @@ document.body.insertAdjacentHTML('beforeend',`<div class="cs" id="cs" role="dial
   <button class="cs-x" id="csx" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
   <div class="cs-in">
     <div class="cs-stage">
-      <div class="cs-fold" aria-hidden="true"><img src="${new URL('../assets/',BASE).href}folder-sm.png" alt=""><img class="ff" src="${new URL('../assets/',BASE).href}folder-sm.png" alt=""></div>
+      <div class="cs-fold" aria-hidden="true"><img src="${new URL('../assets/',BASE).href}folder-sm.png?v=2" alt=""><img class="ff" src="${new URL('../assets/',BASE).href}folder-sm.png?v=2" alt=""></div>
       <div class="brw"><div class="brw-bar"><i></i><i></i><i></i><span class="brw-url" id="csurl"></span></div><div class="brw-v" id="csshot"></div></div>
       <div class="cs-cap"><span id="cscap"></span><span id="cscnt"></span></div>
       <div class="cs-thumbs" id="csthumbs"></div>

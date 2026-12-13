@@ -305,7 +305,7 @@ document.addEventListener('keydown',e=>{
 
 /* ================= «Какая у Вас задача?» и список цен ================= */
 const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Описать компанию и несколько услуг',2],['Показать компанию, кейсы и команду',3],['Подчеркнуть уровень бренда',4],['Показать ассортимент и принимать заявки',5],['Принимать онлайн-запись и бронирования',6],['Продавать онлайн с оплатой и доставкой',7],['Связать магазин с 1С, складом и CRM',8],['Обновить устаревший сайт',9],['Дать клиентам личные кабинеты и сервис',10]];
-$('#tasks').innerHTML=CH.map(([t,i],k)=>`<button class="task" type="button" data-open="${i}" data-reveal style="--i:${k}"><span class="tk">${t}</span><span class="tf">${TYPES[i].n}<img src="assets/folder-small.png" alt=""></span></button>`).join('');
+$('#tasks').innerHTML=CH.map(([t,i],k)=>`<button class="task" type="button" data-open="${i}" data-reveal style="--i:${k}"><span class="tk">${t}</span><span class="tf">${TYPES[i].n}<img src="assets/folder-small.png?v=2" alt=""></span></button>`).join('');
 $$('#tasks .task').forEach(b=>{watch(b);b.addEventListener('click',()=>openType(+b.dataset.open,b));});
 const plist=$('#plist'), plT=$('#plToggle');
 plist.innerHTML=TYPES.map((t,i)=>`<button class="pl-row" type="button" data-open="${i}"><span class="pl-n">${String(i+1).padStart(2,'0')}</span><span class="pl-nm">${t.n}<small>${t.t}</small></span><span class="pl-t">${t.t}</span><span class="pl-p">${t.p}</span></button>`).join('');
