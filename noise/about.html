@@ -133,16 +133,17 @@
 .pce-lbl em.m{animation-name:pcLblM}
 @keyframes pcLblD{0%,40%{opacity:1}48%,90%{opacity:0}100%{opacity:1}}
 @keyframes pcLblM{0%,40%{opacity:0}48%,90%{opacity:1}100%{opacity:0}}
-.pce-price{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:18px;padding:12px 16px;border-radius:14px;background:rgba(130,196,237,.08);border:1px solid rgba(130,196,237,.28);font-size:15px;color:#fff;cursor:text}
-.pce-v{min-width:2ch;padding:0 2px;font-weight:500;font-size:20px;color:var(--accent);border-bottom:1.5px dashed rgba(130,196,237,.6);outline:none;caret-color:#fff}
-.pce-v:focus{border-bottom-style:solid;border-color:#fff}
-.pce-price svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pce-hint{margin-top:10px;font-size:12px;color:var(--text-3)}
-.pce-price.pulse{animation:pcPulse 1.2s ease}
-@keyframes pcPulse{50%{box-shadow:0 0 0 6px rgba(130,196,237,.15)}}
+.pce-load{margin-top:30px}
+.pce-lt{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.pce-lt b{font-weight:300;font-size:clamp(26px,2vw,34px);letter-spacing:-.02em;text-transform:none;color:#fff}
+.pce-lt em{font-style:normal;color:var(--accent);font-variant-numeric:tabular-nums}
+.pce-bar{position:relative;height:3px;margin-top:12px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.pce-bar i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(130,196,237,.3),var(--accent));box-shadow:0 0 14px rgba(130,196,237,.7);transform-origin:0 50%;transform:scaleX(0)}
+.pce-bar.go i{animation:pcLoad .8s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes pcLoad{to{transform:scaleX(1)}}
 
 @media (max-width:1100px){.pc,.pc-easy{min-height:0}.pc p{margin-top:26px}}
-@media (prefers-reduced-motion:reduce){.pcb-mesh i,.pc-beauty::before,.pce-scr,.pce-scr .b,.pce-lbl em{animation:none}.pce-lbl em.m{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pcb-mesh i,.pc-beauty::before,.pce-scr,.pce-scr .b,.pce-lbl em,.pce-bar.go i{animation:none}.pce-bar i{transform:none}.pce-lbl em.m{opacity:0}}
 </style>
 </head>
 <body>
@@ -230,8 +231,10 @@
           <div class="pce-scr"><i class="h"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="l"></i><i class="l s"></i></div>
           <span class="pce-lbl"><em class="d">компьютер</em><em class="m">телефон</em></span>
         </div>
-        <label class="pce-price">Стрижка<span class="pce-v" contenteditable="true" inputmode="numeric" spellcheck="false" role="textbox" aria-label="Цена, можно изменить">2 500</span>₽<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></label>
-        <span class="pce-hint">нажмите на цену и поменяйте — вот так же просто</span>
+        <div class="pce-load" aria-hidden="true">
+          <div class="pce-lt"><span>Загрузка страницы</span><b><em class="pce-n">0,0</em> с</b></div>
+          <div class="pce-bar"><i></i></div>
+        </div>
         <p>Быстро грузится, одинаково хорошо работает на телефоне и компьютере. Цены и тексты вы меняете сами — без программиста.</p>
       </article>
     </div>
@@ -295,12 +298,13 @@ els.forEach(e=>io.observe(e))})();
 <script>
 (()=>{const c=document.querySelector('.pc-beauty');
 if(c&&matchMedia('(hover:hover)').matches){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})}
-const v=document.querySelector('.pce-v');if(!v)return;
-const fmt=s=>{const d=s.replace(/\D/g,'').slice(0,7);return d?(+d).toLocaleString('ru-RU'):'0'};
-v.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();v.blur()}else if(e.key.length===1&&!/\d/.test(e.key)&&!e.metaKey&&!e.ctrlKey)e.preventDefault()});
-v.addEventListener('focus',()=>{const r=document.createRange();r.selectNodeContents(v);const s=getSelection();s.removeAllRanges();s.addRange(r)});
-v.addEventListener('blur',()=>{v.textContent=fmt(v.textContent);const p=v.parentElement;p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse')});
-v.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text')||'').replace(/\D/g,''))});
+const ld=document.querySelector('.pce-load');if(!ld)return;
+const bar=ld.querySelector('.pce-bar'),n=ld.querySelector('.pce-n');let busy=false;
+const run=()=>{if(busy)return;busy=true;bar.classList.remove('go');void bar.offsetWidth;bar.classList.add('go');const t0=performance.now();
+const f=now=>{const k=Math.min((now-t0)/800,1),v=(1-Math.pow(1-k,3))*.8;n.textContent=v.toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(f);else setTimeout(()=>busy=false,400)};requestAnimationFrame(f)};
+new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)run()}),{threshold:.6}).observe(ld);
+setInterval(()=>{const r=ld.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)run()},6000);
+ld.closest('.pc').addEventListener('pointerenter',run);
 })();
 </script>
 </body>
