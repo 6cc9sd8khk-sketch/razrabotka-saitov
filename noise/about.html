@@ -17,7 +17,7 @@
 <meta name="description" content="noise — студия веб-разработки. Два года делаем сайты для бизнеса: красивые, удобные и продающие.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@100..700&display=swap">
 <link rel="stylesheet" href="styles.css?v=13">
 <style>
 /* ---------- страница «О нас» ---------- */
@@ -76,6 +76,73 @@
   .stats.four{grid-template-columns:1fr}
   .steps.six{grid-template-columns:1fr}
 }
+
+/* ---------- принципы: три живые плашки ---------- */
+@property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.prin{align-items:stretch}
+.pc{position:relative;display:flex;flex-direction:column;min-height:clamp(440px,30vw,540px);padding:clamp(26px,2.2vw,40px);border-radius:28px;overflow:hidden;isolation:isolate}
+.pc .big{margin-bottom:0}
+.pc p{font-size:15px;line-height:1.6;margin-top:auto}
+.pc-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:clamp(18px,1.6vw,28px)}
+
+/* 1. Красиво — яркий переливающийся градиент */
+.pc-beauty{background:#12061f;color:#fff;transform-style:preserve-3d;transition:opacity .9s ease,transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 30px 80px -30px rgba(255,61,127,.55),0 0 0 1px rgba(255,255,255,.14) inset}
+.pc-beauty::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--pa),#ff3d7f,#ffb13d,#fff6,#7b5cff,#22d3ee,#ff3d7f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pcSpin 6s linear infinite;z-index:3;pointer-events:none}
+@keyframes pcSpin{to{--pa:360deg}}
+.pcb-mesh{position:absolute;inset:-20%;z-index:-2;filter:blur(42px) saturate(1.35)}
+.pcb-mesh i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;animation:pcBlob 14s ease-in-out infinite alternate}
+.pcb-mesh i:nth-child(1){background:#ff2f7a;left:-6%;top:2%}
+.pcb-mesh i:nth-child(2){background:#ff9b2f;right:-8%;top:-6%;animation-duration:17s;animation-delay:-4s}
+.pcb-mesh i:nth-child(3){background:#6d4bff;left:10%;bottom:-12%;animation-duration:19s;animation-delay:-8s}
+.pcb-mesh i:nth-child(4){background:#14d1e8;right:2%;bottom:4%;width:48%;animation-duration:15s;animation-delay:-2s}
+@keyframes pcBlob{0%{transform:translate(0,0) scale(1)}33%{transform:translate(14%,10%) scale(1.15)}66%{transform:translate(-10%,14%) scale(.9)}100%{transform:translate(8%,-12%) scale(1.08)}}
+.pcb-grain{position:absolute;inset:0;z-index:-1;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pcb-spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,70%) var(--my,20%),rgba(255,255,255,.38),transparent 60%);mix-blend-mode:soft-light;transition:opacity .4s}
+.pc-beauty .pc-k{color:rgba(255,255,255,.8)}
+.pc-beauty .big{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(58px,5vw,96px);letter-spacing:-.01em;line-height:.95;color:#fff;text-shadow:0 6px 40px rgba(80,0,60,.35)}
+.pc-beauty p{color:rgba(255,255,255,.92)}
+
+/* 2. Продаёт — корпоративный отчёт */
+.pc-sell{background:#F3F4F7;color:#0C1A33;box-shadow:0 30px 80px -40px rgba(31,91,255,.45)}
+.pc-sell::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(12,26,51,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(12,26,51,.06) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 70%,transparent)}
+.pcs-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:clamp(18px,1.6vw,28px);border-bottom:1px solid rgba(12,26,51,.16);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5B6680}
+.pc-sell .big{font-weight:600;font-size:clamp(46px,4vw,76px);letter-spacing:-.045em;line-height:1;color:#0C1A33}
+.pcs-chart{display:flex;align-items:flex-end;gap:8px;height:clamp(90px,8vw,130px);margin:clamp(22px,2vw,34px) 0 22px;border-bottom:1.5px solid #0C1A33}
+.pcs-chart i{position:relative;flex:1;height:var(--h);background:#C9D0DE;border-radius:4px 4px 0 0;transform-origin:50% 100%;transform:scaleY(.04);transition:transform 1.1s var(--ease)}
+.pcs-chart i.hot{background:linear-gradient(180deg,#3B7BFF,#1F4FE0);box-shadow:0 10px 30px -6px rgba(31,79,224,.6)}
+.pcs-chart b{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.04em;color:#fff;background:#0C1A33;padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .5s 1.1s}
+.pc-sell.in .pcs-chart i{transform:none}
+.pc-sell.in .pcs-chart b{opacity:1}
+.pcs-chart i:nth-child(2){transition-delay:.06s}.pcs-chart i:nth-child(3){transition-delay:.12s}.pcs-chart i:nth-child(4){transition-delay:.18s}.pcs-chart i:nth-child(5){transition-delay:.24s}.pcs-chart i:nth-child(6){transition-delay:.3s}.pcs-chart i:nth-child(7){transition-delay:.36s}
+.pc-sell p{color:#46526B}
+
+/* 3. Удобно — живой макет и цена, которую можно поменять */
+.pc-easy{min-height:clamp(440px,30vw,540px)}
+.pc-easy .pc-k{color:var(--accent)}
+.pce-dev{position:relative;height:clamp(100px,8.4vw,140px);margin:clamp(20px,1.8vw,30px) 0 18px;display:flex;justify-content:center;align-items:flex-start}
+.pce-scr{width:100%;height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;background:rgba(255,255,255,.03);animation:pcDev 6s var(--ease) infinite}
+.pce-scr i{display:block;height:8px;border-radius:3px;background:rgba(255,255,255,.18)}
+.pce-scr .h{flex:1 1 100%;height:10px;background:rgba(130,196,237,.55)}
+.pce-scr .b{flex:1 1 28%;height:34px;background:rgba(255,255,255,.09)}
+.pce-scr .l{flex:1 1 100%}.pce-scr .l.s{flex:0 1 55%}
+@keyframes pcDev{0%,38%{width:100%;border-radius:10px}50%,88%{width:34%;border-radius:16px}100%{width:100%;border-radius:10px}}
+@keyframes pcDevB{0%,38%{flex-basis:28%}50%,88%{flex-basis:100%}100%{flex-basis:28%}}
+.pce-scr .b{animation:pcDevB 6s var(--ease) infinite}
+.pce-lbl{position:absolute;right:0;bottom:-22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.pce-lbl em{font-style:normal;position:absolute;right:0;white-space:nowrap;animation:pcLblD 6s infinite}
+.pce-lbl em.m{animation-name:pcLblM}
+@keyframes pcLblD{0%,40%{opacity:1}48%,90%{opacity:0}100%{opacity:1}}
+@keyframes pcLblM{0%,40%{opacity:0}48%,90%{opacity:1}100%{opacity:0}}
+.pce-price{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:18px;padding:12px 16px;border-radius:14px;background:rgba(130,196,237,.08);border:1px solid rgba(130,196,237,.28);font-size:15px;color:#fff;cursor:text}
+.pce-v{min-width:2ch;padding:0 2px;font-weight:500;font-size:20px;color:var(--accent);border-bottom:1.5px dashed rgba(130,196,237,.6);outline:none;caret-color:#fff}
+.pce-v:focus{border-bottom-style:solid;border-color:#fff}
+.pce-price svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pce-hint{margin-top:10px;font-size:12px;color:var(--text-3)}
+.pce-price.pulse{animation:pcPulse 1.2s ease}
+@keyframes pcPulse{50%{box-shadow:0 0 0 6px rgba(130,196,237,.15)}}
+
+@media (max-width:1100px){.pc,.pc-easy{min-height:0}.pc p{margin-top:26px}}
+@media (prefers-reduced-motion:reduce){.pcb-mesh i,.pc-beauty::before,.pce-scr,.pce-scr .b,.pce-lbl em{animation:none}.pce-lbl em.m{opacity:0}}
 </style>
 </head>
 <body>
@@ -140,9 +207,33 @@
   <div class="wrap">
     <div class="sh" data-reveal><h2 class="h2" id="pr-h">Как мы думаем</h2><p class="sh-d">Три вещи, без которых сайт не выходит из студии.</p></div>
     <div class="prin">
-      <article class="tile" data-reveal style="--i:0"><span class="big">Красиво</span><p>Сайт — первое впечатление о вашем бизнесе. Живые анимации, продуманная типографика, внимание к каждой детали. Конкуренты будут спрашивать, кто вам это сделал.</p></article>
-      <article class="tile" data-reveal style="--i:1"><span class="big">Продаёт</span><p>Красота без конверсии — просто картинка. Каждый блок отвечает на вопрос клиента и ведёт его к заявке. Структуру и тексты продумываем до того, как открыть редактор.</p></article>
-      <article class="tile" data-reveal style="--i:2"><span class="big">Удобно</span><p>Быстро грузится, одинаково хорошо работает на телефоне и компьютере. Цены и тексты вы меняете сами — без программиста.</p></article>
+      <article class="pc pc-beauty" data-reveal style="--i:0">
+        <div class="pcb-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="pcb-grain" aria-hidden="true"></div>
+        <div class="pcb-spot" aria-hidden="true"></div>
+        <span class="pc-k">01 — эстетика</span>
+        <span class="big">Красиво</span>
+        <p>Сайт — первое впечатление о вашем бизнесе. Живые анимации, продуманная типографика, внимание к каждой детали. Конкуренты будут спрашивать, кто вам это сделал.</p>
+      </article>
+      <article class="pc pc-sell" data-reveal style="--i:1">
+        <div class="pcs-head"><span>02 — результат</span><span>Заявки / нед.</span></div>
+        <span class="big">Продаёт</span>
+        <div class="pcs-chart" aria-hidden="true">
+          <i style="--h:22%"></i><i style="--h:30%"></i><i style="--h:28%"></i><i style="--h:41%"></i><i style="--h:52%"></i><i style="--h:63%"></i><i class="hot" style="--h:86%"><b>заявка</b></i>
+        </div>
+        <p>Красота без конверсии — просто картинка. Каждый блок отвечает на вопрос клиента и ведёт его к заявке. Структуру и тексты продумываем до того, как открыть редактор.</p>
+      </article>
+      <article class="pc pc-easy tile" data-reveal style="--i:2">
+        <span class="pc-k">03 — сервис</span>
+        <span class="big">Удобно</span>
+        <div class="pce-dev" aria-hidden="true">
+          <div class="pce-scr"><i class="h"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="l"></i><i class="l s"></i></div>
+          <span class="pce-lbl"><em class="d">компьютер</em><em class="m">телефон</em></span>
+        </div>
+        <label class="pce-price">Стрижка<span class="pce-v" contenteditable="true" inputmode="numeric" spellcheck="false" role="textbox" aria-label="Цена, можно изменить">2 500</span>₽<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></label>
+        <span class="pce-hint">нажмите на цену и поменяйте — вот так же просто</span>
+        <p>Быстро грузится, одинаково хорошо работает на телефоне и компьютере. Цены и тексты вы меняете сами — без программиста.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -200,6 +291,17 @@
 if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>io.observe(e))})();
+</script>
+<script>
+(()=>{const c=document.querySelector('.pc-beauty');
+if(c&&matchMedia('(hover:hover)').matches){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})}
+const v=document.querySelector('.pce-v');if(!v)return;
+const fmt=s=>{const d=s.replace(/\D/g,'').slice(0,7);return d?(+d).toLocaleString('ru-RU'):'0'};
+v.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();v.blur()}else if(e.key.length===1&&!/\d/.test(e.key)&&!e.metaKey&&!e.ctrlKey)e.preventDefault()});
+v.addEventListener('focus',()=>{const r=document.createRange();r.selectNodeContents(v);const s=getSelection();s.removeAllRanges();s.addRange(r)});
+v.addEventListener('blur',()=>{v.textContent=fmt(v.textContent);const p=v.parentElement;p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse')});
+v.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text')||'').replace(/\D/g,''))});
+})();
 </script>
 </body>
 </html>
