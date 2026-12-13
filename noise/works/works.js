@@ -80,7 +80,7 @@ function folder(p,i){
 
 // A — полка: 4 лучших + стопка «все работы»
 const shelf=document.getElementById('shelf');
-if(shelf) shelf.innerHTML=['scarecrow','smth','noise2','d-orbita'].map(id=>folder(P.find(p=>p.id===id),P.findIndex(p=>p.id===id))).join('')+
+if(shelf) shelf.innerHTML=['katz','scarecrow','smth','noise2'].map(id=>folder(P.find(p=>p.id===id),P.findIndex(p=>p.id===id))).join('')+
  `<a class="pf pf-all" href="${IMG}"><span class="pf-art"><span class="pf-stack"><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""><img src="${FOLD}" alt=""></span>
   <span class="pf-cnt"><b>${P.length}</b><span>все работы →</span></span></span>
   <span class="pf-cap"><span class="pf-n">Архив проектов</span><span class="pf-m">Магазины, лендинги, платформы</span></span></a>`;
