@@ -91,16 +91,28 @@
 @keyframes pcSpin{to{--pa:360deg}}
 .pcb-mesh{position:absolute;inset:-20%;z-index:-2;filter:blur(42px) saturate(1.35)}
 .pcb-mesh i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;animation:pcBlob 14s ease-in-out infinite alternate}
-.pcb-mesh i:nth-child(1){background:#ff2f7a;left:-6%;top:2%}
-.pcb-mesh i:nth-child(2){background:#ff9b2f;right:-8%;top:-6%;animation-duration:17s;animation-delay:-4s}
-.pcb-mesh i:nth-child(3){background:#6d4bff;left:10%;bottom:-12%;animation-duration:19s;animation-delay:-8s}
-.pcb-mesh i:nth-child(4){background:#14d1e8;right:2%;bottom:4%;width:48%;animation-duration:15s;animation-delay:-2s}
+.pcb-mesh i{transition:background-color 1.2s ease}
+.pcb-mesh i:nth-child(1){background:var(--c1,#ff2f7a);left:-6%;top:2%}
+.pcb-mesh i:nth-child(2){background:var(--c2,#ff9b2f);right:-8%;top:-6%;animation-duration:17s;animation-delay:-4s}
+.pcb-mesh i:nth-child(3){background:var(--c3,#6d4bff);left:10%;bottom:-12%;animation-duration:19s;animation-delay:-8s}
+.pcb-mesh i:nth-child(4){background:var(--c4,#14d1e8);right:2%;bottom:4%;width:48%;animation-duration:15s;animation-delay:-2s}
 @keyframes pcBlob{0%{transform:translate(0,0) scale(1)}33%{transform:translate(14%,10%) scale(1.15)}66%{transform:translate(-10%,14%) scale(.9)}100%{transform:translate(8%,-12%) scale(1.08)}}
 .pcb-grain{position:absolute;inset:0;z-index:-1;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pcb-spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,70%) var(--my,20%),rgba(255,255,255,.38),transparent 60%);mix-blend-mode:soft-light;transition:opacity .4s}
 .pc-beauty .pc-k{color:rgba(255,255,255,.8)}
 .pc-beauty .big{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(58px,5vw,96px);letter-spacing:-.01em;line-height:.95;color:#fff;text-shadow:0 6px 40px rgba(80,0,60,.35)}
 .pc-beauty p{color:rgba(255,255,255,.92)}
+
+
+.pcb-pick{margin-top:clamp(28px,2.6vw,44px)}
+.pcb-pl{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:14px}
+.pcb-sw{display:flex;gap:12px;flex-wrap:wrap}
+.pcb-sw button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:rgba(255,255,255,.75);font:500 11px/1 'Montserrat',Arial,sans-serif;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}
+.pcb-sw button::before{content:"";width:40px;height:40px;border-radius:50%;background:var(--g);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.25);transition:transform .35s var(--ease),box-shadow .35s}
+.pcb-sw button:hover::before{transform:scale(1.08)}
+.pcb-sw button.on::before{box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(255,255,255,.25),0 8px 22px rgba(0,0,0,.3);transform:scale(1.06)}
+.pcb-sw button.on{color:#fff}
+.pcb-sw button:focus-visible{outline:none}.pcb-sw button:focus-visible::before{box-shadow:0 0 0 3px #fff}
 
 /* 2. Продаёт — корпоративный отчёт */
 .pc-sell{background:#F3F4F7;color:#0C1A33;box-shadow:0 30px 80px -40px rgba(31,91,255,.45)}
@@ -235,6 +247,15 @@ main p,.stat-d,.stat-l,.svc p,.team .role{font-weight:400}
         <div class="pcb-spot" aria-hidden="true"></div>
         <span class="pc-k">01 — эстетика</span>
         <span class="big">Красиво</span>
+        <div class="pcb-pick">
+          <span class="pcb-pl">Выберите настроение</span>
+          <div class="pcb-sw" role="group" aria-label="Цветовое настроение карточки">
+            <button type="button" class="on" aria-pressed="true" data-p="#ff2f7a,#ff9b2f,#6d4bff,#14d1e8" style="--g:linear-gradient(135deg,#ff2f7a,#ff9b2f 45%,#6d4bff 75%,#14d1e8)"><span>Закат</span></button>
+            <button type="button" aria-pressed="false" data-p="#00f5a0,#00d9f5,#7b2ff7,#f107a3" style="--g:linear-gradient(135deg,#00f5a0,#00d9f5 40%,#7b2ff7 70%,#f107a3)"><span>Неон</span></button>
+            <button type="button" aria-pressed="false" data-p="#0061ff,#60efff,#1b2a8f,#00c2a8" style="--g:linear-gradient(135deg,#0061ff,#60efff 45%,#1b2a8f 75%,#00c2a8)"><span>Океан</span></button>
+            <button type="button" aria-pressed="false" data-p="#ff6b6b,#ffd166,#f72585,#ffafcc" style="--g:linear-gradient(135deg,#ff6b6b,#ffd166 40%,#f72585 70%,#ffafcc)"><span>Персик</span></button>
+          </div>
+        </div>
         <p>Сайт — первое впечатление о вашем бизнесе. Живые анимации, продуманная типографика, внимание к каждой детали. Конкуренты будут спрашивать, кто вам это сделал.</p>
       </article>
       <article class="pc pc-sell" data-reveal style="--i:1">
@@ -314,6 +335,10 @@ new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)run()}),{thresho
 setInterval(()=>{const r=ld.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)run()},6000);
 ld.closest('.pc').addEventListener('pointerenter',run);
 })();
+(()=>{const c=document.querySelector('.pc-beauty');if(!c)return;const bs=c.querySelectorAll('.pcb-sw button');
+bs.forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p.split(',');p.forEach((v,i)=>c.style.setProperty('--c'+(i+1),v));
+c.style.boxShadow=`0 30px 80px -30px ${p[0]}99,0 0 0 1px rgba(255,255,255,.14) inset`;
+bs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})}))})();
 </script>
 </body>
 </html>
