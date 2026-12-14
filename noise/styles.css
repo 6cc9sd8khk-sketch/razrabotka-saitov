@@ -575,4 +575,6 @@ main{position:relative;overflow:clip}
 @media (prefers-reduced-motion:reduce){.btn::after{animation:none!important}.btn{transform:none!important}}
 
 /* кнопка «О нас» в правом верхнем углу */
-.about-btn{position:fixed;top:clamp(16px,1.6vw,28px);right:var(--m);z-index:70;height:46px;padding:0 26px}
+.top-nav{position:fixed;top:clamp(16px,1.6vw,28px);right:var(--m);z-index:70;display:flex;gap:10px}
+.top-nav .btn{height:46px;padding:0 26px}
+@media (max-width:560px){.top-nav .btn{height:42px;padding:0 16px;font-size:13px}}

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@100..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=15">
 <style>
 /* ---------- страница «О нас» ---------- */
 .ab-top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,1.6vw,28px) var(--m)}
@@ -144,13 +144,21 @@
 
 @media (max-width:1100px){.pc,.pc-easy{min-height:0}.pc p{margin-top:26px}}
 @media (prefers-reduced-motion:reduce){.pcb-mesh i,.pc-beauty::before,.pce-scr,.pce-scr .b,.pce-lbl em,.pce-bar.go i{animation:none}.pce-bar i{transform:none}.pce-lbl em.m{opacity:0}}
+
+/* читаемость: основной текст плотнее, крупный — не тоньше 300 */
+main p,.stat-d,.stat-l,.svc p,.team .role{font-weight:400}
+.ab-h1,.stat-v,.prin .pc-easy .big,.pce-lt b{font-weight:300}
+.ab-h1{font-size:clamp(44px,5.6vw,108px)}
+.svc h3{font-weight:400}
+.ab-nav{display:flex;gap:10px}
+@media (max-width:560px){.ab-nav .btn{height:42px;padding:0 16px;font-size:13px}}
 </style>
 </head>
 <body>
 
 <header class="ab-top">
   <a class="ab-logo" href="index.html">noise</a>
-  <a class="btn btn-ghost" href="index.html">← На главную</a>
+  <nav class="ab-nav"><a class="btn btn-ghost" href="works/index.html">Портфолио</a><a class="btn btn-ghost" href="index.html">← На главную</a></nav>
 </header>
 
 <main>
@@ -164,34 +172,46 @@
   </div>
   <div class="wrap">
     <p class="ab-eyebrow" data-reveal>О нас</p>
-    <h1 class="ab-h1" id="ab-h" data-reveal>Делаем сайты, которые хочется листать — и&nbsp;после которых покупают</h1>
-    <p class="ab-lead" data-reveal>noise — студия веб-разработки. Два года создаём сайты для бизнеса: от лендинга за неделю до сложных сервисов с личными кабинетами, оплатой и интеграциями.</p>
+    <h1 class="ab-h1" id="ab-h" data-reveal>Сайты, которые продают</h1>
+    <p class="ab-lead" data-reveal>noise — студия веб-разработки. Дизайн, разработка и маркетинг в одной команде — чтобы сайт не просто красиво выглядел, а приводил клиентов.</p>
   </div>
 </section>
 
-<!-- 2. КТО МЫ -->
+<!-- 2. ЦИФРЫ -->
+<section class="sec" id="numbers" aria-labelledby="num-h">
+  <div class="wrap">
+    <div class="sh" data-reveal><h2 class="h2" id="num-h">noise в цифрах</h2></div>
+    <div class="stats four">
+      <div class="stat" data-reveal><div class="stat-v">2</div><div class="stat-l">года</div><div class="stat-d">в веб-разработке</div></div>
+      <div class="stat" data-reveal><div class="stat-v">8</div><div class="stat-l">человек</div><div class="stat-d">в команде</div></div>
+      <div class="stat" data-reveal><div class="stat-v">20+</div><div class="stat-l">проектов</div><div class="stat-d">в портфолио</div></div>
+      <div class="stat" data-reveal><div class="stat-v">7</div><div class="stat-l">дней</div><div class="stat-d">минимум до запуска лендинга</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. КТО МЫ -->
 <section class="sec" id="who" aria-labelledby="who-h">
   <div class="wrap">
     <div class="ab-who">
       <h2 class="h2" id="who-h" data-reveal>Кто мы</h2>
       <div class="txt" data-reveal>
-        <p>Нас <b>8 человек</b>, и каждый отвечает за своё. Ядро студии — два разработчика. Один делает то, что вы видите на экране: дизайн, анимацию, вёрстку. Второй — то, что работает внутри: серверы, базы данных, оплату, интеграции с CRM и 1С.</p>
-        <p>Вокруг ядра — команда по маркетингу, текстам и продвижению. Она следит, чтобы сайт не просто красиво висел в интернете, а приводил клиентов.</p>
+        <p>Нас <b>8 человек</b>. Ядро студии — два разработчика: один отвечает за то, что вы видите на экране, второй — за то, что работает внутри. Вокруг них — команда маркетинга, текстов и продвижения.</p>
         <p>Мы не фриланс-биржа и не конвейер шаблонов. Над каждым проектом работает одна команда — от первого созвона до запуска. Вы всегда знаете, кто делает ваш сайт и к кому идти с вопросом.</p>
       </div>
     </div>
     <div class="team">
       <article class="tile" data-reveal style="--i:0"><span class="role">Дизайн и фронтенд</span><h3>То, что видно</h3><p>Дизайн, анимации, вёрстка под любые экраны. Отвечает за первое впечатление.</p></article>
       <article class="tile" data-reveal style="--i:1"><span class="role">Бэкенд</span><h3>То, что работает</h3><p>Серверы, базы данных, оплата, личные кабинеты, интеграции с CRM и 1С.</p></article>
-      <article class="tile" data-reveal style="--i:2"><span class="role">Маркетинг</span><h3>То, что продаёт</h3><p>Тексты, структура, продвижение. Чтобы сайт приводил заявки, а не просто существовал.</p></article>
+      <article class="tile" data-reveal style="--i:2"><span class="role">Маркетинг</span><h3>То, что приводит клиентов</h3><p>Тексты, структура, продвижение. Чтобы сайт приносил заявки, а не просто существовал.</p></article>
     </div>
   </div>
 </section>
 
-<!-- 3. ЧТО ДЕЛАЕМ -->
+<!-- 4. ЧТО ДЕЛАЕМ -->
 <section class="sec" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sh" data-reveal><h2 class="h2" id="svc-h">Что мы делаем</h2><p class="sh-d">Сайты любой сложности: если задачу можно решить в браузере, мы её решим.</p></div>
+    <div class="sh" data-reveal><h2 class="h2" id="svc-h">Что мы делаем</h2><p class="sh-d">Если задачу можно решить в браузере — мы её решим.</p></div>
     <ol class="svc">
       <li data-reveal><span class="n">01</span><h3>Лендинги и визитки</h3><p>Быстрый старт для нового продукта, услуги или специалиста.</p></li>
       <li data-reveal><span class="n">02</span><h3>Корпоративные сайты</h3><p>Многостраничные сайты с каталогом услуг, кейсами и формами заявок.</p></li>
@@ -202,7 +222,7 @@
   </div>
 </section>
 
-<!-- 4. ПРИНЦИПЫ -->
+<!-- 5. ПРИНЦИПЫ -->
 <section class="sec" id="principles" aria-labelledby="pr-h">
   <img class="deco-lq" src="assets/liquid.png" alt="" aria-hidden="true" style="right:-18%;top:-10%;width:44%;transform:rotate(146deg);opacity:.08">
   <div class="wrap">
@@ -235,13 +255,13 @@
           <div class="pce-lt"><span>Загрузка страницы</span><b><em class="pce-n">0,0</em> с</b></div>
           <div class="pce-bar"><i></i></div>
         </div>
-        <p>Быстро грузится, одинаково хорошо работает на телефоне и компьютере. Цены и тексты вы меняете сами — без программиста.</p>
+        <p>Быстро грузится и одинаково хорошо работает на любом экране. Цены и тексты вы меняете сами — без программиста.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 5. КАК ПРОХОДИТ РАБОТА -->
+<!-- 6. КАК ПРОХОДИТ РАБОТА -->
 <section class="sec" id="process" aria-labelledby="proc-h">
   <div class="wrap">
     <div class="sh" data-reveal><h2 class="h2" id="proc-h">Как проходит работа</h2><p class="sh-d">Шесть шагов — от знакомства до поддержки после запуска.</p></div>
@@ -257,19 +277,6 @@
   </div>
 </section>
 
-<!-- 6. ЦИФРЫ -->
-<section class="sec" id="numbers" aria-labelledby="num-h">
-  <div class="wrap">
-    <div class="sh" data-reveal><h2 class="h2" id="num-h">noise в цифрах</h2></div>
-    <div class="stats four">
-      <div class="stat" data-reveal><div class="stat-v">2</div><div class="stat-l">года</div><div class="stat-d">в веб-разработке</div></div>
-      <div class="stat" data-reveal><div class="stat-v">8</div><div class="stat-l">человек</div><div class="stat-d">в команде</div></div>
-      <div class="stat" data-reveal><div class="stat-v">20+</div><div class="stat-l">проектов</div><div class="stat-d">в портфолио</div></div>
-      <div class="stat" data-reveal><div class="stat-v">7</div><div class="stat-l">дней</div><div class="stat-d">минимум до запуска лендинга</div></div>
-    </div>
-  </div>
-</section>
-
 <!-- 7. КОНТАКТ -->
 <section class="contact" id="contact" aria-labelledby="ct-h">
   <div class="ct-art" aria-hidden="true">
@@ -280,7 +287,7 @@
   <div class="wrap">
     <h2 class="ct-h" id="ct-h" data-reveal>Расскажите<br>о задаче</h2>
     <p class="ct-d" data-reveal>Напишите нам в Telegram — ответим в течение дня, зададим пару вопросов и назовём сроки и стоимость. Без обязательств.</p>
-    <div class="ct-a" data-reveal><a class="btn btn-pri btn-l" href="https://t.me/sscod2010fr">Обсудить проект</a><span class="ct-tg">@sscod2010fr · отвечаем в течение дня</span></div>
+    <div class="ct-a" data-reveal><a class="btn btn-pri btn-l" href="https://t.me/sscod2010fr">Обсудить проект</a><span class="ct-tg">@sscod2010fr</span></div>
     <a class="ab-back" href="index.html#works">Смотреть работы студии →</a>
   </div>
 </section>
