@@ -80,13 +80,13 @@
 /* ---------- принципы: три живые плашки ---------- */
 @property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
 .prin{align-items:stretch}
-.pc{position:relative;display:flex;flex-direction:column;min-height:clamp(440px,30vw,540px);padding:clamp(26px,2.2vw,40px);border-radius:28px;overflow:hidden;isolation:isolate}
+.pc{position:relative;display:flex;flex-direction:column;min-height:clamp(440px,30vw,540px);padding:clamp(26px,2.2vw,40px);border-radius:28px;overflow:hidden;isolation:isolate;clip-path:inset(0 round 28px)}
 .pc .big{margin-bottom:0}
 .pc p{font-size:15px;line-height:1.6;margin-top:auto}
 .pc-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:clamp(18px,1.6vw,28px)}
 
 /* 1. Красиво — яркий переливающийся градиент */
-.pc-beauty{background:#12061f;color:#fff;transform-style:preserve-3d;transition:opacity .9s ease,transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 30px 80px -30px rgba(255,61,127,.55),0 0 0 1px rgba(255,255,255,.14) inset}
+.pc-beauty{background:#12061f;color:#fff;transition:opacity .9s ease,transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 30px 80px -30px rgba(255,61,127,.55),0 0 0 1px rgba(255,255,255,.14) inset}
 .pc-beauty::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--pa),#ff3d7f,#ffb13d,#fff6,#7b5cff,#22d3ee,#ff3d7f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pcSpin 6s linear infinite;z-index:3;pointer-events:none}
 @keyframes pcSpin{to{--pa:360deg}}
 .pcb-mesh{position:absolute;inset:-20%;z-index:-2;filter:blur(42px) saturate(1.35)}
@@ -142,7 +142,7 @@
 .pce-bar.go i{animation:pcLoad .8s cubic-bezier(.3,.7,.2,1) forwards}
 @keyframes pcLoad{to{transform:scaleX(1)}}
 
-@media (max-width:1100px){.pc,.pc-easy{min-height:0}.pc p{margin-top:26px}}
+@media (max-width:1100px){.prin{grid-auto-rows:1fr}.pc,.pc-easy{min-height:0}.pc p{margin-top:auto;padding-top:26px}}
 @media (prefers-reduced-motion:reduce){.pcb-mesh i,.pc-beauty::before,.pce-scr,.pce-scr .b,.pce-lbl em,.pce-bar.go i{animation:none}.pce-bar i{transform:none}.pce-lbl em.m{opacity:0}}
 
 /* читаемость: основной текст плотнее, крупный — не тоньше 300 */
