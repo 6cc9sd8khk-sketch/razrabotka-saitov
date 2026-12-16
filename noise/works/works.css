@@ -72,6 +72,31 @@
 .tab:hover{color:#fff}
 .tab.on{color:#fff;background:linear-gradient(180deg,#1b1b1f,#111114)}
 .tab.on sup{color:var(--accent)}
+.tab:disabled{opacity:.35;cursor:default}.tab:disabled:hover{color:var(--text-3)}
+/* фильтр по стилю дизайна */
+.sty{display:flex;align-items:center;gap:12px 18px;margin-bottom:22px}
+.sty:empty{display:none}
+.sty-l{flex:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g500)}
+.sty-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02);font-size:14px;color:var(--text-3);white-space:nowrap;transition:color .25s,border-color .25s,background .25s,opacity .25s}
+.chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.chip sup{font-size:10px;margin-left:-3px;color:var(--g500)}
+.chip:hover:not(:disabled){color:#fff;border-color:rgba(255,255,255,.22)}
+.chip.on{color:#fff;border-color:rgba(130,196,237,.5);background:rgba(130,196,237,.08)}
+.chip.on sup{color:var(--accent)}
+.chip:disabled{opacity:.35;cursor:default}
+.c-all{border:1px solid var(--g400)}
+.c-clean{background:#7FA8FF}
+.c-warm{background:#E3A774}
+.c-prem{background:#C9A96A}
+.c-bold{background:#FF5A4E}
+.c-art{background:conic-gradient(#fff,#6b6b72,#fff)}
+@media (max-width:900px){
+  .sty{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:16px}
+  .sty-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + var(--m) * 2);margin:0 calc(var(--m) * -1);padding:0 var(--m)}
+  .sty-row::-webkit-scrollbar{display:none}
+  .chip{height:34px;padding:0 13px;font-size:13px;flex:none}
+}
 .drawer{position:relative;border:1px solid rgba(255,255,255,.07);border-radius:0 18px 18px 18px;background:linear-gradient(180deg,#111114,#09090b 60%);padding:clamp(28px,3.4vw,64px)}
 .wk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,3.4vw,64px) clamp(16px,2vw,40px)}
 .wk-grid .pf{transition:opacity .35s,transform .5s var(--ease)}

@@ -50,6 +50,15 @@ const P = [
 {const R=['katz','smth','govori','glosslab','kotor','belaya','chisto','redesign','scarecrow','orbita','dubrava','pulse','tehpro','adria','inkhole','tranzit','monolit','akademia','forum','noise2'];
  const rk=p=>{const i=R.indexOf(p.id.replace(/^d-/,''));return i<0?999:i};
  P.forEach((p,i)=>p._i=i); P.sort((a,b)=>rk(a)-rk(b)||a._i-b._i);}
+// Стиль дизайна — второй фильтр. Новой работе допишите её id сюда (или поле sty прямо в объект).
+const STY=[['all','Любой'],['clean','Светлый и чистый'],['warm','Тёплый и уютный'],['prem','Премиум'],['bold','Яркий'],['art','Арт и эксперимент']];
+const STYLE={katz:'prem',scarecrow:'art',smth:'art',noise2:'art',
+  'd-chisto':'clean','d-belaya':'clean','d-akademia':'clean','d-flora':'clean',
+  'd-dubrava':'warm','d-kotor':'warm','d-redesign':'warm','d-psy':'warm','d-zefir':'warm',
+  'd-orbita':'prem','d-monolit':'prem','d-adria':'prem','d-glosslab':'prem','d-pravo':'prem',
+  'd-govori':'bold','d-pulse':'bold','d-forum':'bold','d-tehpro':'bold','d-tranzit':'bold',
+  'd-inkhole':'art'};
+P.forEach(p=>{p.sty=p.sty||STYLE[p.id]||''});
 const CATS=[['all','Все'],['land','Лендинги'],['card','Визитки'],['corp','Сайты компаний'],['shop','Магазины и каталоги'],['plat','Платформы'],['redes','Редизайн'],['cpt','Концепты']];
 const ST={live:['live','Сайт работает'],cpt:['cpt','Демо-проект'],off:['off','Сайт закрыт, есть скриншоты']};
 const FOLD=new URL('../assets/folder-sm.png?v=2',BASE).href;
@@ -81,21 +90,43 @@ if(shelf) shelf.innerHTML=['katz','scarecrow','smth','noise2'].map(id=>folder(P.
   <span class="pf-cnt"><b>${P.length}</b><span>все работы →</span></span></span>
   <span class="pf-cap"><span class="pf-n">Архив проектов</span><span class="pf-m">Магазины, лендинги, платформы</span></span></a>`;
 
-// B — вкладки + сетка
-const grid=document.getElementById('wkgrid'),tabs=document.getElementById('tabs');
+// B — вкладки (формат) + стиль + сетка. Оба фильтра работают вместе и сохраняются в адресе: ?f=land&s=prem
+const grid=document.getElementById('wkgrid'),tabs=document.getElementById('tabs'),sty=document.getElementById('sty');
+let fk='all',sk='all';
+const ok=(p,f=fk,s=sk)=>(f==='all'||p.cat===f)&&(s==='all'||p.sty===s);
 if(grid){grid.innerHTML=P.map(folder).join('');
-tabs.innerHTML=CATS.filter(([k])=>k==='all'||P.some(p=>p.cat===k)).map(([k,n],j)=>{const c=k==='all'?P.length:P.filter(p=>p.cat===k).length;
-  return `<button class="tab${j?'':' on'}" role="tab" aria-selected="${!j}" data-k="${k}" type="button">${n}<sup>${c}</sup></button>`}).join('');
-tabs.addEventListener('click',e=>{
-  const b=e.target.closest('.tab'); if(!b) return;
-  tabs.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',t===b);t.setAttribute('aria-selected',t===b)});
-  const k=b.dataset.k;
+const cats=CATS.filter(([k])=>k==='all'||P.some(p=>p.cat===k));
+const stys=STY.filter(([k])=>k==='all'||P.some(p=>p.sty===k));
+tabs.innerHTML=cats.map(([k,n])=>`<button class="tab" role="tab" data-k="${k}" type="button">${n}<sup></sup></button>`).join('');
+if(sty) sty.innerHTML=`<span class="sty-l" id="sty-l">Стиль</span><div class="sty-row" role="group" aria-labelledby="sty-l">`+
+  stys.map(([k,n])=>`<button class="chip" data-s="${k}" type="button" aria-pressed="false"><i class="c-${k}"></i>${n}<sup></sup></button>`).join('')+`</div>`;
+// из адреса
+const q=new URLSearchParams(location.search);
+if(cats.some(([k])=>k===q.get('f'))) fk=q.get('f');
+if(sty&&stys.some(([k])=>k===q.get('s'))) sk=q.get('s');
+if(!P.some(p=>ok(p))) sk='all';
+function apply(anim){
+  tabs.querySelectorAll('.tab').forEach(t=>{const k=t.dataset.k,c=P.filter(p=>ok(p,k)).length,on=k===fk;
+    t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.disabled=!c&&!on;t.querySelector('sup').textContent=c});
+  sty&&sty.querySelectorAll('.chip').forEach(t=>{const k=t.dataset.s,c=P.filter(p=>ok(p,fk,k)).length,on=k===sk;
+    t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);t.disabled=!c&&!on;t.querySelector('sup').textContent=c});
   grid.querySelectorAll('.pf').forEach(f=>{
-    const show=k==='all'||f.dataset.cat===k;
+    const show=ok(P[+f.dataset.i]);
     f.classList.toggle('hide',!show);
-    if(show){f.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('enter')))}
+    if(show&&anim){f.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('enter')))}
   });
-});
+  const u=new URL(location.href);
+  fk==='all'?u.searchParams.delete('f'):u.searchParams.set('f',fk);
+  sk==='all'?u.searchParams.delete('s'):u.searchParams.set('s',sk);
+  history.replaceState(null,'',u);
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;fk=b.dataset.k;apply(true)});
+sty&&sty.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;
+  const k=b.dataset.s;sk=(k===sk&&k!=='all')?'all':k;apply(true)}); // повторный клик снимает стиль
+apply(false);
+// на телефоне ряды прокручиваются — показать выбранные кнопки
+[[tabs,'.tab.on'],[sty&&sty.querySelector('.sty-row'),'.chip.on']].forEach(([r,sel])=>{const b=r&&r.querySelector(sel);
+  if(b&&r.scrollWidth>r.clientWidth) r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2});
 }
 
 // Кейс
@@ -140,8 +171,7 @@ function render(i){
 }
 function openCase(i,from){
   lastFocus=from;
-  const k=tabs?.querySelector('.tab.on')?.dataset.k||'all';
-  list = from && grid && grid.contains(from) && k!=='all' ? P.map((p,j)=>p.cat===k?j:-1).filter(j=>j>=0) : P.map((_,j)=>j);
+  list = from && grid && grid.contains(from) ? P.map((p,j)=>ok(p)?j:-1).filter(j=>j>=0) : P.map((_,j)=>j);
   render(i);cs.hidden=false;document.body.style.overflow='hidden';
   requestAnimationFrame(()=>requestAnimationFrame(()=>cs.classList.add('in')));
   $('csx').focus({preventScroll:true});
