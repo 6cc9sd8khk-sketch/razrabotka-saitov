@@ -20,11 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&family=MonteCarlo&display=swap">
-<link rel="stylesheet" href="styles.css?v=15">
+<script>try{if(localStorage.getItem("noise-inv")==="1")document.documentElement.classList.add("inv")}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=16">
 <link rel="stylesheet" href="works/works.css?v=5">
 </head>
 <body>
-<nav class="top-nav"><a class="btn btn-ghost" href="works/index.html">Портфолио</a><a class="btn btn-ghost" href="about.html">О нас</a></nav>
+<nav class="top-nav"><button class="btn btn-ghost inv-btn" id="invBtn" type="button" aria-pressed="false" aria-label="Режим инверсии" title="Режим инверсии"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><a class="btn btn-ghost" href="works/index.html">Портфолио</a><a class="btn btn-ghost" href="about.html">О нас</a></nav>
 <main id="top">
 
 <!-- фоновые формы металла, связывают первые секции -->
@@ -279,7 +280,7 @@
 
 <a class="fab" id="fab" href="https://t.me/sscod2010fr" aria-label="Обсудить проект в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 L21 4 L17.5 20 L11.5 15.5 Z M11.5 15.5 L21 4"/></svg><span>Обсудить проект</span></a>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 <script src="works/works.js?v=15"></script>
 </body>
 </html>

@@ -375,3 +375,13 @@ $$('.btn').forEach(b=>{
 
 });
 }
+
+/* режим инверсии */
+(()=>{const b=document.getElementById('invBtn');if(!b)return;const R=document.documentElement;
+ const sync=()=>b.setAttribute('aria-pressed',R.classList.contains('inv'));sync();
+ b.addEventListener('click',()=>{
+  const r=b.getBoundingClientRect();R.style.setProperty('--ix',(r.left+r.width/2)+'px');R.style.setProperty('--iy',(r.top+r.height/2)+'px');
+  const flip=()=>{R.classList.toggle('inv');sync();try{localStorage.setItem('noise-inv',R.classList.contains('inv')?'1':'0')}catch(e){}};
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(flip);else flip();
+ });
+})();

@@ -578,3 +578,15 @@ main{position:relative;overflow:clip}
 .top-nav{position:fixed;top:clamp(16px,1.6vw,28px);right:var(--m);z-index:70;display:flex;gap:10px}
 .top-nav .btn{height:46px;padding:0 26px}
 @media (max-width:560px){.top-nav .btn{height:42px;padding:0 16px;font-size:13px}}
+
+/* режим инверсии — по приколу: весь сайт выворачивается в светлую тему */
+.inv-btn{width:46px;padding:0!important;gap:0}
+.inv-btn svg{transition:transform .7s var(--ease)}
+html.inv .inv-btn svg{transform:rotate(180deg)}
+html.inv{filter:invert(1) hue-rotate(180deg);background:#fff}
+/* скриншоты работ и фото возвращаем в нормальные цвета */
+html.inv img.real,html.inv .shot img,html.inv video{filter:invert(1) hue-rotate(180deg)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:invReveal .9s cubic-bezier(.7,0,.2,1)}
+@keyframes invReveal{from{clip-path:circle(0 at var(--ix,90%) var(--iy,6%))}to{clip-path:circle(150vmax at var(--ix,90%) var(--iy,6%))}}
+@media (max-width:560px){.inv-btn{width:42px}}
