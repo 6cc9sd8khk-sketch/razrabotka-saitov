@@ -85,41 +85,13 @@ function mock(k){
   return `<div class="mk">${bar}<div class="mk-w">${w}</div></div>`;
 }
 
-/* ================= 2. ЗАЧЕМ ВАМ САЙТ ================= */
-const why=$('#why'); watch(why);
-const fds=$('#fds'), fdList=$$('.fd',fds);
-const desktopFd=()=>root.clientWidth>900;
-let hoverUsed=false, closeT=null;
-
-function openFd(fd,on){
-  if(on){ fdList.forEach(o=>{if(o!==fd)setFd(o,false)}); }
-  setFd(fd,on);
-}
-function setFd(fd,on){fd.classList.toggle('on',on);$('.fd-art',fd).setAttribute('aria-expanded',on)}
-function stopHint(){ if(!hoverUsed){hoverUsed=true;fds.classList.add('used');} }
-fdList.forEach(fd=>{
-  const art=$('.fd-art',fd);
-  art.addEventListener('click',()=>{ stopHint(); if(!desktopFd()){ openFd(fd,true); return; } openFd(fd,!fd.classList.contains('on')); });
-});
-document.addEventListener('pointerdown',e=>{ if(desktopFd() && !e.target.closest('.fd')) fdList.forEach(f=>setFd(f,false)); });
-/* телефон: папки — вкладки, одна всегда открыта */
-let introDone=false;
-function tabsMode(){ if(!desktopFd()){ fds.classList.remove('hinting'); if(introDone && !fdList.some(f=>f.classList.contains('on'))) openFd(fdList[0],true); } }
-/* один раз при докрутке: папки по очереди подпрыгивают, затем открывается первая */
-fds.addEventListener('reveal',async()=>{
-  if(desktopFd()||reduce){ introDone=true; tabsMode(); return; }
-  fds.classList.add('intro');
-  await wait(800); fds.classList.remove('intro');
-  introDone=true; if(!fdList.some(f=>f.classList.contains('on'))) openFd(fdList[0],true);
-});
-watch(fds); addEventListener('resize',tabsMode);
-document.addEventListener('keydown',e=>{ if(e.key==='Escape' && desktopFd()) fdList.forEach(f=>setFd(f,false)); });
+/* ================= ФОРМА ЗАЯВКИ (блок «Обсудим») ================= */
 /* форма заявки: статического бэкенда нет — собираем текст, копируем и открываем Telegram */
 $('#lead').addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target, st=$('.lead-st',f), c=f.contact, n=f.name;
   c.parentElement.classList.toggle('err',!c.value.trim());
-  if(!c.value.trim()){ st.className='lead-st'; st.textContent='Укажите Telegram или телефон, чтобы я мог ответить.'; c.focus(); return; }
+  if(!c.value.trim()){ st.className='lead-st'; st.textContent='Укажите Telegram или телефон, чтобы мы могли ответить.'; c.focus(); return; }
   const msg=`Здравствуйте! Хочу обсудить сайт.\nИмя: ${n.value.trim()||'—'}\nКонтакт: ${c.value.trim()}`;
   let copied=false; try{ await navigator.clipboard.writeText(msg); copied=true; }catch(_){}
   st.className='lead-st ok';
@@ -127,85 +99,18 @@ $('#lead').addEventListener('submit',async e=>{
   window.open(TG,'_blank','noopener');
 });
 
-/* ================= 3. ПУТЬ КЛИЕНТА ================= */
-const flow=$('#flowbox'), svg=$('#flowsvg'), NS='http://www.w3.org/2000/svg';
-let paths={}, flowOn=false;
-const node=k=>$(`.fn[data-n="${k}"]`,flow);
-function layoutFlow(){
-  const b=flow.getBoundingClientRect();
-  const R=k=>{const r=node(k).getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top,cx:(r.left+r.right)/2-b.left,cy:(r.top+r.bottom)/2-b.top}};
-  const site=R('site'), lead=R('lead'), cl=R('client');
-  const vertical=site.t>R('s0').b-2;
-  svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
-  const d={};
-  ['s0','s1','s2'].forEach((k,i)=>{const s=R(k);
-    if(vertical){const x2=site.cx+(i-1)*site.r*.0+ (i-1)*Math.min(60,(site.r-site.l)/4), y2=site.t; d[k]=`M${s.cx} ${s.b} C${s.cx} ${(s.b+y2)/2} ${x2} ${(s.b+y2)/2} ${x2} ${y2}`;}
-    else{const y2=site.cy+(i-1)*Math.min(46,(site.b-site.t)/6), x1=s.r, x2=site.l, mx=(x1+x2)/2; d[k]=`M${x1} ${s.cy} C${mx} ${s.cy} ${mx} ${y2} ${x2} ${y2}`;}
-  });
-  d.sl=vertical?`M${site.cx} ${site.b} V${lead.t}`:`M${site.r} ${site.cy} H${lead.l}`;
-  d.lc=vertical?`M${lead.cx} ${lead.b} V${cl.t}`:`M${lead.r} ${lead.cy} H${cl.l}`;
-  svg.innerHTML='';paths={};
-  const heads=[];
-  for(const k in d){
-    const base=document.createElementNS(NS,'path'); base.setAttribute('d',d[k]); base.setAttribute('class','fpath'); svg.appendChild(base);
-    const a=document.createElementNS(NS,'path'); a.setAttribute('d',d[k]); a.setAttribute('class','fpath-a'); svg.appendChild(a);
-    const len=a.getTotalLength(); a.style.strokeDasharray=len; a.style.strokeDashoffset=flowOn?0:len; if(flowOn) a.style.opacity=.28;
-    a.dataset.len=len; paths[k]=a;
-  }
-  // наконечники-стрелки у входов
-  const arrow=(x,y,dir)=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','fhead');p.setAttribute('d',dir==='r'?`M${x-7} ${y-5} L${x} ${y} L${x-7} ${y+5}`:`M${x-5} ${y-7} L${x} ${y} L${x+5} ${y-7}`);svg.appendChild(p);heads.push(p);};
-  if(vertical){arrow(site.cx,site.t,'d');arrow(lead.cx,lead.t,'d');arrow(cl.cx,cl.t,'d');}
-  else{arrow(site.l,site.cy,'r');arrow(lead.l,lead.cy,'r');arrow(cl.l,cl.cy,'r');}
-  heads.forEach(h=>h.style.opacity=flowOn?1:0);
-  flow._heads=heads;
-}
-function drawFlow(){
-  flowOn=true;
-  const seq=[['s0',0],['s1',120],['s2',240],['sl',1050],['lc',1450]];
-  seq.forEach(([k,dl])=>{const p=paths[k];p.style.transition=`stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) ${dl+350}ms`;p.style.strokeDashoffset=0;});
-  flow._heads.forEach((h,i)=>{h.style.transition=`opacity .4s ${[1300,1700,2100][i]||0}ms`;h.style.opacity=1;});
-  setTimeout(()=>{ for(const k in paths){paths[k].style.transition='opacity 1s';paths[k].style.opacity=.28;} startPulses(); },2600);
-}
-let pulseRAF=null;
-function startPulses(){
-  if(reduce) return;
-  const g=document.createElementNS(NS,'g'), glow=document.createElementNS(NS,'circle'), dot=document.createElementNS(NS,'circle');
-  glow.setAttribute('r',9);glow.setAttribute('class','pkt-g');dot.setAttribute('r',3.2);dot.setAttribute('class','pkt');g.append(glow,dot);
-  let src=0, leg=0, t0=performance.now(); const legs=()=>[`s${src}`,'sl','lc'], dur=[1100,700,700], hold=900;
-  const hit=k=>{const n=node(k);n.classList.add('hit');setTimeout(()=>n.classList.remove('hit'),700);};
-  hit(`s${src}`);
-  function tick(now){
-    if(!svg.contains(g)) svg.appendChild(g);
-    const L=legs(); let e=now-t0;
-    if(leg<3){
-      const p=paths[L[leg]], len=+p.dataset.len, k=Math.min(e/dur[leg],1), ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-      const pt=p.getPointAtLength(len*ease); g.setAttribute('transform',`translate(${pt.x} ${pt.y})`); g.style.opacity=1;
-      if(k>=1){ hit(['site','lead','client'][leg]); leg++; t0=now; }
-    } else {
-      g.style.opacity=0;
-      if(e>hold){ src=(src+1)%3; leg=0; t0=now; hit(`s${src}`); }
-    }
-    pulseRAF=requestAnimationFrame(tick);
-  }
-  pulseRAF=requestAnimationFrame(tick);
-}
-layoutFlow();
-let rT; addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{layoutFlow();},120)});
-document.fonts&&document.fonts.ready.then(()=>layoutFlow());
-flow.addEventListener('reveal',()=>setTimeout(drawFlow,200)); watch(flow);
-
 /* ---------- открытая папка (форматы и частые вопросы) ---------- */
 const ov=$('#ov'), ovBack=$('.ov-back',ov), ovFW=$('.ov-front-wrap',ov), ovFold=$('#ovfold'), panel=$('#ovpanel');
 let cur=-1, mode='type', busy=false, lastFocus=null;
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const FAQ=[
- ['Что нужно от меня для старта?','Короткий бриф: чем Вы занимаетесь, кто Ваши клиенты и какой результат нужен. Плюс ссылки на сайты, которые нравятся, логотип и фото, если они есть. Если текстов нет — помогу написать: в пакетах Business и Premium это входит, в остальных считается отдельно.'],
- ['Сколько стоит содержание сайта после запуска?','Домен и хостинг оплачиваются напрямую сервисам, без наценки: обычно это от нескольких сотен до пары тысяч рублей в месяц — зависит от формата. Помогу выбрать и всё подключу.'],
- ['Смогу ли я сам менять тексты и фото?','Да. На сайтах с панелью управления (CMS) — сами, через удобный редактор, я передам инструкцию. Для простых визиток внесу правки по запросу или подключу простой редактор.'],
+ ['Что нужно от меня для старта?','Короткий бриф: чем Вы занимаетесь, кто Ваши клиенты и какой результат нужен. Плюс ссылки на сайты, которые нравятся, логотип и фото, если они есть. Если текстов нет — поможем написать: в пакетах Business и Premium это входит, в остальных считается отдельно.'],
+ ['Сколько стоит содержание сайта после запуска?','Домен и хостинг оплачиваются напрямую сервисам, без наценки: обычно это от нескольких сотен до пары тысяч рублей в месяц — зависит от формата. Поможем выбрать и всё подключим.'],
+ ['Смогу ли я сам менять тексты и фото?','Да. На сайтах с панелью управления (CMS) — сами, через удобный редактор, мы передадим инструкцию. Для простых визиток внесём правки по запросу или подключим простой редактор.'],
  ['Что если мне не понравится дизайн?','Сначала согласуем структуру, потом макет — и только после Вашего «да» начинается разработка. В стоимость входят 1–3 круга правок в зависимости от пакета.'],
  ['Как проходит оплата?','По договору: 50% аванс перед стартом, 50% после приёмки готового сайта. Состав работ, сроки и цена фиксируются в смете заранее — сумма не меняется без Вашего согласия.'],
  ['Сколько времени займёт проект?','От 1–2 недель для визитки до 3–6 месяцев для веб-платформы. Точный срок фиксируется в смете и отсчитывается с момента получения аванса и материалов.'],
- ['Что будет после запуска?','14–30 дней бесплатно исправляю ошибки, если они найдутся. Дальше — по желанию: техническая поддержка от 10 000 ₽ в месяц или разовые доработки.'],
+ ['Что будет после запуска?','14–30 дней бесплатно исправляем ошибки, если они найдутся. Дальше — по желанию: техническая поддержка от 10 000 ₽ в месяц или разовые доработки.'],
  ['Сайт будет полностью моим?','Да. Домен, хостинг и все доступы оформляются на Вас. Сайт — Ваша собственность, Вы ни от кого не зависите.'],
  ['Нужно ли созваниваться?','Не обязательно. Всё можно обсудить в переписке — так удобнее фиксировать договорённости. Созвон — если Вам так комфортнее.']
 ];
@@ -226,7 +131,7 @@ function fillFaq(){
   mode='faq'; ov.classList.add('faq');
   $('#ov-o').textContent='Частые вопросы';
   $('#ov-t').textContent='Ответы на главные вопросы';
-  $('#ov-lead').textContent='Не нашли свой вопрос — напишите, отвечу в течение дня.';
+  $('#ov-lead').textContent='Не нашли свой вопрос — напишите, ответим в течение дня.';
   $('#ov-rows').innerHTML=''; $('#ov-mock').innerHTML=''; $('#ov-note').textContent='';
   btnText($('#ov-cta'),'Задать свой вопрос');
   $('#ovflabel').textContent='Вопросы';
@@ -304,16 +209,19 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ================= «Какая у Вас задача?» и список цен ================= */
-const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Описать компанию и несколько услуг',2],['Показать компанию, кейсы и команду',3],['Подчеркнуть уровень бренда',4],['Показать ассортимент и принимать заявки',5],['Принимать онлайн-запись и бронирования',6],['Продавать онлайн с оплатой и доставкой',7],['Связать магазин с 1С, складом и CRM',8],['Обновить устаревший сайт',9],['Дать клиентам личные кабинеты и сервис',10]];
+/* на главной — 4 самых частых задачи, остальные форматы открываются списком (меньше выбора — легче решить) */
+const CH=[['Коротко рассказать о себе и услугах',0],['Запустить рекламу одной услуги или товара',1],['Описать компанию и несколько услуг',2],['Обновить устаревший сайт',9]];
 $('#tasks').innerHTML=CH.map(([t,i],k)=>`<button class="task" type="button" data-open="${i}" data-reveal style="--i:${k}"><span class="tk">${t}</span><span class="tf">${TYPES[i].n}<img src="assets/folder-small.png?v=2" alt=""></span></button>`).join('');
 $$('#tasks .task').forEach(b=>{watch(b);b.addEventListener('click',()=>openType(+b.dataset.open,b));});
 const plist=$('#plist'), plT=$('#plToggle');
 plist.innerHTML=TYPES.map((t,i)=>`<button class="pl-row" type="button" data-open="${i}"><span class="pl-n">${String(i+1).padStart(2,'0')}</span><span class="pl-nm">${t.n}<small>${t.t}</small></span><span class="pl-t">${t.t}</span><span class="pl-p">${t.p}</span></button>`).join('');
 $$('.pl-row',plist).forEach(b=>b.addEventListener('click',()=>openType(+b.dataset.open,b)));
-plT.addEventListener('click',()=>{const o=plist.hidden; plist.hidden=!o; plT.setAttribute('aria-expanded',o); plT.textContent=o?'Скрыть список':'Все цены списком'; if(o){plist.classList.remove('show');plist.offsetWidth;plist.classList.add('show');}});
+plT.addEventListener('click',()=>{const o=plist.hidden; plist.hidden=!o; plT.setAttribute('aria-expanded',o); plT.textContent=o?'Скрыть список':'Все 11 форматов и цены'; if(o){plist.classList.remove('show');plist.offsetWidth;plist.classList.add('show');}});
 
 /* ================= Частые вопросы и плавающая кнопка ================= */
+const faqList=$('#faqlist');
 const faqf=$('#faqf'); faqf.addEventListener('click',()=>openFaq(faqf));
+faqList.innerHTML=FAQ.map(([q,a],k)=>`<details class="fq"${k<2?' open':''}><summary><span>${q}</span><i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
 const fab=$('#fab'), heroEl=$('.hero'), contactEl=$('#contact');
 function updateFab(){
   if(!ov.hidden){fab.classList.remove('show');return;}
@@ -334,7 +242,7 @@ $('#inclist').innerHTML=INC.map(([d,h,p],k)=>`<div class="tile" data-reveal styl
 $$('#inclist [data-reveal]').forEach(watch);
 
 /* ================= 7. ШАГИ ================= */
-const ST=[['Бриф','Вы рассказываете о задаче и присылаете сайты-референсы, которые нравятся.'],['Структура','Предлагаю план страниц и смету с учётом Ваших пожеланий.'],['Дизайн','Показываю макет и вношу правки по Вашим комментариям.'],['Разработка','Собираю сайт, подключаю формы и аналитику.'],['Запуск','Публикую сайт и передаю все доступы.']];
+const ST=[['Бриф','Вы рассказываете о задаче и присылаете сайты-референсы, которые нравятся.'],['Структура','Предлагаем план страниц и смету с учётом Ваших пожеланий.'],['Дизайн','Показываем макет и вносим правки по Вашим комментариям.'],['Разработка','Собираем сайт, подключаем формы и аналитику.'],['Запуск','Публикуем сайт и передаём все доступы.']];
 const stepsEl=$('#steps');
 stepsEl.insertAdjacentHTML('beforeend',ST.map(([h,p],k)=>`<div class="st"><span class="st-pt"></span><span class="st-n">ШАГ ${k+1}</span><h3>${h}</h3><p>${p}</p></div>`).join(''));
 const stEls=$$('.st',stepsEl), fillEl=$('#stepsfill');

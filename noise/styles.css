@@ -590,3 +590,22 @@ html.inv img.real,html.inv .shot img,html.inv video{filter:invert(1) hue-rotate(
 ::view-transition-new(root){animation:invReveal .9s cubic-bezier(.7,0,.2,1)}
 @keyframes invReveal{from{clip-path:circle(0 at var(--ix,90%) var(--iy,6%))}to{clip-path:circle(150vmax at var(--ix,90%) var(--iy,6%))}}
 @media (max-width:560px){.inv-btn{width:42px}}
+
+/* ===== v17: структура по вопросам клиента ===== */
+/* строка доверия под кнопками первого экрана — снимает тревогу сразу */
+.hero-trust{font-size:clamp(12px,.8vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+/* частые вопросы открытым списком */
+.faq-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:48px}
+.faq-list{border-top:1px solid rgba(255,255,255,.12)}
+.faq-list .fq summary{padding:22px 0;font-size:clamp(17px,1.2vw,21px);font-weight:300}
+.faq-list .fq p{max-width:820px;font-size:clamp(15px,1vw,17px)}
+/* кто делает */
+.tile-o{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-top:28px}
+.tile-o+h3{margin-top:8px}
+.tile-link{text-decoration:none;color:inherit;transition:border-color .3s,background .3s}
+.tile-link:hover{border-color:rgba(130,196,237,.5);background:var(--accent-subtle)}
+/* форма в блоке «Обсудим» */
+.ct-form{width:100%;max-width:460px;justify-self:end;padding:clamp(26px,2.2vw,40px);border-radius:26px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 1px 0 rgba(255,255,255,.06) inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ct-form-t{font-size:clamp(18px,1.3vw,22px);font-weight:300;color:#fff}
+.ct-next{margin-top:14px;font-size:14px;line-height:22px;color:var(--text-3)}
+@media (max-width:900px){ .ct-form{justify-self:start;max-width:none} .faq-in{grid-template-columns:minmax(0,1fr);gap:56px} }
