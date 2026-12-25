@@ -54,7 +54,7 @@ const TYPES=[
   lead:'Интернет-магазин, связанный с Вашими учётными системами: остатки, цены и заказы синхронизируются сами.',
   who:'Магазины с большим ассортиментом и складом',in:'Интернет-магазин + обмен с 1С/CRM, остатки, логистика',
   note:'Смета — после проверки API и учётных систем.'},
- {n:'Редизайн сайта',sh:'Редизайн',p:'от 80 000 ₽',t:'3–7 недель',mk:'redesign',
+ {n:'Редизайн сайта',sh:'Редизайн',p:'от 40 000 ₽',t:'3–7 недель',mk:'redesign',
   lead:'Новая жизнь действующего сайта, когда он выглядит устаревшим и не приносит заявок.',
   who:'Старый дизайн, неудобно с телефона, мало обращений',in:'Аудит, обновление интерфейса, перенос согласованных страниц',
   note:'Миграция SEO, данных и серверной части — отдельно.'},
@@ -216,7 +216,7 @@ $$('#tasks .task').forEach(b=>{watch(b);b.addEventListener('click',()=>openType(
 const plist=$('#plist'), plT=$('#plToggle');
 plist.innerHTML=TYPES.map((t,i)=>`<button class="pl-row" type="button" data-open="${i}"><span class="pl-n">${String(i+1).padStart(2,'0')}</span><span class="pl-nm">${t.n}<small>${t.t}</small></span><span class="pl-t">${t.t}</span><span class="pl-p">${t.p}</span></button>`).join('');
 $$('.pl-row',plist).forEach(b=>b.addEventListener('click',()=>openType(+b.dataset.open,b)));
-plT.addEventListener('click',()=>{const o=plist.hidden; plist.hidden=!o; plT.setAttribute('aria-expanded',o); plT.textContent=o?'Скрыть список':'Все 11 форматов и цены'; if(o){plist.classList.remove('show');plist.offsetWidth;plist.classList.add('show');}});
+plT.addEventListener('click',()=>{const o=plist.hidden; plist.hidden=!o; plT.setAttribute('aria-expanded',o); $('.pl-lbl',plT).textContent=o?'Скрыть список':'Все 11 форматов и цены'; if(o){plist.classList.remove('show');plist.offsetWidth;plist.classList.add('show');}});
 
 /* ================= Частые вопросы и плавающая кнопка ================= */
 const faqList=$('#faqlist');

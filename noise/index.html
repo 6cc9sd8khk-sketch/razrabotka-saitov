@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..700&family=MonteCarlo&display=swap">
 <script>try{if(localStorage.getItem("noise-inv")==="1")document.documentElement.classList.add("inv")}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 <link rel="stylesheet" href="works/works.css?v=5">
 </head>
 <body>
@@ -93,7 +93,8 @@
   <div class="wrap">
     <div class="sh" data-reveal><h2 class="h2" id="types-h">Какая у Вас задача?</h2><p class="sh-d">Формат определяет задача, а не бюджет. Выберите свою — откроется подходящая папка с ценой и сроками.</p></div>
     <div class="tasks" id="tasks"></div>
-    <div class="range" data-reveal><span>Всего 11 форматов</span><span class="dot"></span><span>от <b>40&nbsp;000</b> до <b>750&nbsp;000&nbsp;₽</b></span><span class="dot"></span><span>от 1 недели</span><button class="linkbtn" type="button" id="plToggle" aria-expanded="false" aria-controls="plist">Все 11 форматов и цены</button></div>
+    <button class="task task-all" type="button" id="plToggle" aria-expanded="false" aria-controls="plist" data-reveal><span class="tk">Другая задача? Каталог, магазин, бронирование, корпоративный сайт, платформа</span><span class="tf"><span class="pl-lbl">Все 11 форматов и цены</span><svg class="pl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></span></button>
+    <div class="range" data-reveal><span>11 форматов</span><span class="dot"></span><span>от <b>40&nbsp;000</b> до <b>750&nbsp;000&nbsp;₽</b></span><span class="dot"></span><span>от 1 недели</span></div>
     <div class="plist" id="plist" hidden></div>
     <div class="cta-row" data-reveal><p>Не уверены, какой формат нужен? Опишите задачу — подберём формат и посчитаем смету. Бесплатно.</p><a class="btn btn-pri" href="https://t.me/sscod2010fr">Обсудить проект</a></div>
   </div>
@@ -223,7 +224,7 @@
 
 <a class="fab" id="fab" href="https://t.me/sscod2010fr" aria-label="Обсудить проект в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 L21 4 L17.5 20 L11.5 15.5 Z M11.5 15.5 L21 4"/></svg><span>Обсудить проект</span></a>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 <script src="works/works.js?v=20"></script>
 </body>
 </html>

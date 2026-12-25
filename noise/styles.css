@@ -609,3 +609,10 @@ html.inv img.real,html.inv .shot img,html.inv video{filter:invert(1) hue-rotate(
 .ct-form-t{font-size:clamp(18px,1.3vw,22px);font-weight:300;color:#fff}
 .ct-next{margin-top:14px;font-size:14px;line-height:22px;color:var(--text-3)}
 @media (max-width:900px){ .ct-form{justify-self:start;max-width:none} .faq-in{grid-template-columns:minmax(0,1fr);gap:56px} }
+/* кнопка «Все 11 форматов» — такая же заметная, как карточки задач */
+.task-all{width:100%;margin-top:12px;border-style:dashed;border-color:rgba(130,196,237,.35)}
+.task-all .tk{color:var(--text-2)}
+.task-all .tf{color:var(--accent);font-size:15px}
+.pl-chev{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s var(--ease)}
+.task-all[aria-expanded="true"] .pl-chev{transform:rotate(180deg)}
+.task-all:hover .tk{color:var(--gray-100)}
